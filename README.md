@@ -60,15 +60,26 @@ shuffle null distribution at a conformal quantile threshold. Report a risk-cover
 | Kircher et al. (2019) saturation mutagenesis MPRA | [satMutMPRA portal](https://kircherlab.bihealth.org/satMutMPRA/) | 44,647 measured variant effects in 21 human regulatory elements (29 experiments) |
 | Synthetic probe suite | `scripts/make_synthetic_suite.py` | 2,210 sequences testing composition, motif identity, position, spacing, strand |
 
-See `data/README.md` for how to obtain and prepare both.
+See `data/README.md` for how to obtain and prepare both, and `data/VERIFICATION.md` for the
+rebuild check: the MPRA table was prepared by two independent routes and compared cell by
+cell, 4 differing cells out of 580,411, all of them clipped sequence context at an element
+edge on deletion rows.
 
 ## Repository layout
 
 ```
-predictions.md      pre-registered predictions (commit BEFORE running experiments)
-experiment_log.md   dated log: what changed, why, what happened
-scripts/            data preparation
-data/               datasets (large third-party files are gitignored)
+predictions.md          pre-registered predictions (commit BEFORE running experiments)
+experiment_log.md       dated log: what changed, why, what happened
+scripts/
+  shuffle.py            k-let preserving Euler shuffle, with self-tests
+  build_reference.py    builds and cross-checks data/elements_hg38.fasta
+  prepare_kircher.py    portal download -> annotated variant table
+  make_synthetic_suite.py
+data/
+  elements_hg38.fasta   committed hg38 reference, so the pipeline runs offline
+  synthetic_suite.csv   2,210 probe sequences
+  VERIFICATION.md       how the dataset was checked, and against what
+  (the prepared MPRA tables are gitignored; see data/README.md)
 ```
 
 ## Reproducing the data
@@ -79,8 +90,12 @@ pip install -r requirements.txt
 # synthetic suite (no download needed)
 python scripts/make_synthetic_suite.py --out data --seed 2026
 
-# Kircher MPRA: download GRCh38 / .tsv from the portal first, then
-python scripts/prepare_kircher.py --input GRCh38_ALL.tsv --out data
+# Kircher MPRA: download GRCh38 / .tsv from the portal first, then (no network needed)
+python scripts/prepare_kircher.py --input GRCh38_ALL.tsv --out data \
+    --reference data/elements_hg38.fasta --flank 5
+
+# checks
+python scripts/shuffle.py                       # six self-tests on the shuffle
 ```
 
 ## Citation and data terms

@@ -33,14 +33,16 @@ whose download link is session-bound.
 3. Genome release **GRCh38**, Format **.tsv**.
 4. Click **Download All Elements**. The file arrives as `GRCh38_ALL.tsv` (about 2.2 MB).
 
-**Step 2 — prepare.**
+**Step 2 — prepare.** No internet needed: the hg38 reference is committed as
+`elements_hg38.fasta`.
 
 ```bash
-python scripts/prepare_kircher.py --input GRCh38_ALL.tsv --out data
+python scripts/prepare_kircher.py --input GRCh38_ALL.tsv --out data \
+    --reference data/elements_hg38.fasta --flank 5
 ```
 
-This needs internet access: it fetches each element's hg38 reference sequence from the UCSC
-Genome Browser REST API (fallback: Ensembl REST) and caches it in `data/hg38_cache.json`.
+Pass `--reference none` to fetch from the UCSC REST API instead (then it also caches to
+`data/hg38_cache.json`). See `VERIFICATION.md` for the comparison of the two routes.
 
 Outputs:
 
@@ -51,7 +53,13 @@ Outputs:
 | `kircher_hg38_elements.fasta` | the same sequences in FASTA |
 | `kircher_qc_report.md` | counts, reference-match rate per experiment, warnings |
 
-## What the raw file contains (verified 28 Nov 2026)
+## elements_hg38.fasta (committed)
+
+The 21 element sequences, construct plus 5 bp of hg38 flank each, 10,051 bp in total.
+Rebuild or re-check with `scripts/build_reference.py`. Keeping it in the repository is
+what lets the pipeline, and anyone verifying the submission, run without network access.
+
+## What the raw file contains (verified 28-29 Nov 2026)
 
 - 44,647 rows, 29 experiments, 21 distinct regulatory elements.
 - Columns: `Chromosome, Position, Ref, Alt, Tags, DNA, RNA, Value, P-Value, Element`.

@@ -42,3 +42,31 @@ any result and record it in `predictions.md`.
 ---
 
 ## Next entry
+
+## 2026-11-29 — dataset closed and verified
+
+Who: Prachya
+
+Changed: Committed the hg38 reference (`data/elements_hg38.fasta`, construct +-5 bp) and
+added `scripts/build_reference.py`, which rebuilds it from the `context_11` column of a
+prepared variants table and can cross-check that against the UCSC REST API. Gave
+`prepare_kircher.py` a `--reference` option so it no longer needs the network. Added
+`scripts/shuffle.py`, the k-let preserving Euler shuffle, with self-tests.
+
+Why: The MPRA table had been prepared once in a browser, so nothing in the repository
+proved the submitted code reproduces it, and the pipeline depended on a live API that a
+judge running the archive offline would not have.
+
+Result: Re-ran the pipeline from the raw portal file with no network access and compared
+it to the earlier copy cell by cell: 4 differing cells out of 580,411, all of them a
+sequence-context string clipped by one base at an element edge on deletion rows. Every SNV
+matches in every column. SNV reference-allele match against hg38 is 1.000 in all 29
+experiments. Full detail in `data/VERIFICATION.md`.
+
+The shuffle's uniformity test is the one worth noting: over 20,000 draws it hits all 12
+valid rearrangements of a test sequence evenly (chi-square 5.2, 11 degrees of freedom). A
+biased shuffler would quietly bias the null baseline and break the cancellation argument.
+
+Decision: Data work is finished. Next is scoring: load a genomic language model, score the
+construct sequences and their shuffles, and compute calibrated variant scores. Fill in
+`predictions.md` before any scoring run.

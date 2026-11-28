@@ -188,6 +188,10 @@ def main():
     ap.add_argument("--out", default="data", help="output folder")
     ap.add_argument("--flank", type=int, default=0,
                     help="extra hg38 bases to add on each side of the element sequence (default 0 = construct only)")
+    ap.add_argument("--reference", default="data/elements_hg38.fasta",
+                    help="committed hg38 FASTA to read reference sequence from; the script "
+                         "falls back to the UCSC REST API when the file is absent or does "
+                         "not cover a requested interval. Pass 'none' to always use the API.")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
 
@@ -196,8 +200,62 @@ def main():
     print(f"Loaded {len(df):,} rows from {df['source_file'].nunique()} file(s); "
           f"{df['experiment'].nunique()} experiment(s).")
 
+    # local reference, if one is available: {element: (chrom, lo_1based, seq)}
+    local = {}
+    if args.reference and args.reference.lower() != "none" and os.path.exists(args.reference):
+        name, buf = None, []
+        with open(args.reference) as fh:
+            for line in list(fh) + [">EOF"]:
+                line = line.strip()
+                if not line:
+                    continue
+                if line.startswith(">"):
+                    if name:
+                        local[name[0]] = (name[1], name[2], "".join(buf))
+                    head = line[1:].split()
+                    region = next((t for t in head[1:] if t.startswith("chr") and "-" in t), "")
+                    if ":" in region:
+                        ch, span = region.split(":", 1)
+                        name, buf = (head[0], ch, int(span.split("-")[0])), []
+                    else:
+                        name, buf = None, []
+                else:
+                    buf.append(line)
+        print(f"Reference: {args.reference} ({len(local)} elements)")
+    else:
+        print("Reference: UCSC REST API (no local FASTA found)")
+
     cache_path = os.path.join(args.out, "hg38_cache.json")
     cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
+
+    def reference_seq(element, chrom, lo, hi, must_cover=None):
+        """Sequence for chrom:lo-hi (1-based inclusive).
+
+        Prefers the committed FASTA. If that file covers the construct but not the whole
+        requested window (the committed reference carries a fixed flank), the window is
+        clipped to what it holds and the caller is told, rather than silently reaching for
+        the network. Only when the FASTA is missing the element, or cannot cover
+        must_cover, does this fall back to the UCSC API.
+        Returns (sequence, source, lo_used, hi_used).
+        """
+        got = local.get(element)
+        if got and got[0] == chrom:
+            _, f_lo, fseq = got
+            f_hi = f_lo + len(fseq) - 1
+            c_lo, c_hi = max(lo, f_lo), min(hi, f_hi)
+            covers = must_cover is None or (f_lo <= must_cover[0] and must_cover[1] <= f_hi)
+            if covers and c_lo <= c_hi:
+                if (c_lo, c_hi) != (lo, hi):
+                    warnings.append(
+                        f"{element}: committed reference spans {chrom}:{f_lo}-{f_hi}; "
+                        f"requested {chrom}:{lo}-{hi} was clipped to {chrom}:{c_lo}-{c_hi}")
+                return fseq[c_lo - f_lo: c_hi - f_lo + 1], os.path.basename(args.reference), c_lo, c_hi
+        key = f"{chrom}:{lo}-{hi}"
+        if key not in cache:
+            fetched, src = fetch_hg38(chrom, lo, hi)
+            cache[key] = {"seq": fetched, "source": src}
+            json.dump(cache, open(cache_path, "w"))
+        return cache[key]["seq"], cache[key]["source"], lo, hi
 
     # assign every row to the portal element it falls in (works for one combined file
     # or one file per element)
@@ -217,12 +275,7 @@ def main():
         name, etype, c, s, e, cell, bp = by_name[g["element"].iat[0]]
         lo = min(s, int(g["pos"].min())) - args.flank
         hi = max(e, int(g["pos"].max())) + args.flank
-        key = f"{c}:{lo}-{hi}"
-        if key not in cache:
-            seq, src = fetch_hg38(c, lo, hi)
-            cache[key] = {"seq": seq, "source": src}
-            json.dump(cache, open(cache_path, "w"))
-        seq = cache[key]["seq"]
+        seq, ref_src, lo, hi = reference_seq(name, c, lo, hi, must_cover=(min(s, int(g["pos"].min())), max(e, int(g["pos"].max()))))
         if e - s + 1 != bp:
             warnings.append(f"{exp}: portal coordinates span {e - s + 1} bp but construct size is listed as {bp} bp")
 
@@ -244,6 +297,7 @@ def main():
         g["sub_type"] = ["transition" if (r, a) in TRANSITIONS else ("transversion" if ok else "not_snv")
                          for r, a, ok in zip(g["ref"], g["alt"], snv)]
         g["context_11"] = [seq[max(0, o - 5): o + 6] for o in g["offset"]]
+        g["construct_offset"] = g["pos"].astype(int) - s  # 0-based within the construct
         rows.append(g)
 
         elem_gc = sum(ch in GC for ch in seq) / len(seq)
@@ -252,13 +306,13 @@ def main():
             "chrom": c, "start_1based": lo, "end_1based": hi, "length": len(seq),
             "gc_fraction": round(elem_gc, 4), "n_rows": len(g), "n_snv": int(snv.sum()),
             "ref_match_rate_plus": round(float(match_plus), 4),
-            "ref_source": cache[key]["source"], "sequence": seq,
+            "ref_source": ref_src, "construct_start_1based": s, "construct_end_1based": e, "sequence": seq,
         })
 
     if not rows:
         raise SystemExit("Nothing to write; see warnings above.")
     var = pd.concat(rows, ignore_index=True)
-    cols = ["experiment", "element", "element_type", "cell_line", "chrom", "pos", "offset",
+    cols = ["experiment", "element", "element_type", "cell_line", "chrom", "pos", "offset", "construct_offset",
             "ref", "alt", "is_snv", "ref_matches_genome", "gc_class", "delta_gc", "sub_type",
             "context_11", "tags", "dna", "rna", "effect_log2", "pvalue", "source_file"]
     var = var[[c for c in cols if c in var.columns]]
