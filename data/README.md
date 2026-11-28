@@ -1,0 +1,79 @@
+# Data
+
+## 1. Synthetic probe suite (in this repository)
+
+`synthetic_suite.csv` and `synthetic_suite.fasta`, 2,210 sequences of 200 bp, built with
+`python scripts/make_synthetic_suite.py --out data --seed 2026`.
+
+| task | n | design |
+|---|---|---|
+| `at_titration` | 550 | random background, AT fraction 0.30-0.80 in steps of 0.05, no motif inserted |
+| `motif_vs_scrambled` | 400 | TATA / CCAAT / GC box / Inr at the centre versus the same letters scrambled, same background per pair |
+| `position_scan` | 360 | TATA or GC box at positions 10, 30, ... 170 in the same background |
+| `spacing` | 400 | Inr fixed at position 150, TATA box 16-46 bp upstream (`spacing_bp`) |
+| `strand_flip` | 500 | motif forward versus reverse complement at the same place |
+
+Built-in controls: the two members of a `motif_vs_scrambled` pair have identical base
+composition; the E-box (CACGTG) in `strand_flip` is palindromic, so its forward and
+reverse-complement versions are the same sequence and must receive the same score.
+
+The motifs are textbook consensus sequences used as probes of model behaviour. They are not
+measured regulatory activity and must not be described as ground-truth function.
+
+## 2. Kircher saturation-mutagenesis MPRA (not in this repository)
+
+Third-party data under the Fort Lauderdale principle, and the prepared variant table is
+about 5.7 MB, so it is gitignored. Regenerate it in two steps.
+
+**Step 1 — download once, by hand.** The portal has no direct file link; it is a Shiny app
+whose download link is session-bound.
+
+1. Open <https://kircherlab.bihealth.org/satMutMPRA/>
+2. Go to the **Download** tab.
+3. Genome release **GRCh38**, Format **.tsv**.
+4. Click **Download All Elements**. The file arrives as `GRCh38_ALL.tsv` (about 2.2 MB).
+
+**Step 2 — prepare.**
+
+```bash
+python scripts/prepare_kircher.py --input GRCh38_ALL.tsv --out data
+```
+
+This needs internet access: it fetches each element's hg38 reference sequence from the UCSC
+Genome Browser REST API (fallback: Ensembl REST) and caches it in `data/hg38_cache.json`.
+
+Outputs:
+
+| file | contents |
+|---|---|
+| `kircher_hg38_variants.csv` | one row per variant, with GC class and hg38 context |
+| `kircher_hg38_elements.tsv` | one row per element, with the hg38 sequence plus flank |
+| `kircher_hg38_elements.fasta` | the same sequences in FASTA |
+| `kircher_qc_report.md` | counts, reference-match rate per experiment, warnings |
+
+## What the raw file contains (verified 28 Nov 2026)
+
+- 44,647 rows, 29 experiments, 21 distinct regulatory elements.
+- Columns: `Chromosome, Position, Ref, Alt, Tags, DNA, RNA, Value, P-Value, Element`.
+  All elements are in one file; `Element` is the last column.
+- Every row maps to one of the 21 elements, and in all 29 experiments 100% of SNV `Ref`
+  alleles match the hg38 forward strand. Orientation and coordinates are therefore correct.
+- SNVs by GC class: GC_loss 14,082, GC_neutral 13,046, GC_gain 12,042.
+  Deletions (`Alt == "-"`): 5,477.
+- Every GC_neutral SNV is a transversion, because a transition always changes GC content.
+  Use the transversion-only contrast described in `predictions.md`.
+
+**Elements with more than one experiment:** TERT (4), SORT1 (3, one a reverse-orientation
+construct), LDLR (2), PKLR (2, at 24 h and 48 h), ZRS (2). Choose the primary one per
+element in `predictions.md` before looking at results.
+
+**Naming note:** the data file calls the GP1BB experiment `GP1BA`. The coordinates
+(chr22:19,723,266-19,723,650) identify it as the GP1BB promoter. `prepare_kircher.py`
+matches elements by coordinate, not by name.
+
+## Citation
+
+Kircher M, Xiong C, Martin B, Schubach M, Inoue F, Bell RJA, Costello JF, Shendure J,
+Ahituv N. "Saturation mutagenesis of twenty disease-associated regulatory elements at single
+base-pair resolution." *Nature Communications* 10, 3583 (2019).
+doi:10.1038/s41467-019-11526-w. Raw sequencing data: GEO GSE126550.

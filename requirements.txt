@@ -1,0 +1,10 @@
+# Data preparation (CPU, no GPU needed)
+pandas>=2.0
+numpy>=1.24
+tabulate>=0.9        # optional: nicer tables in the QC report
+
+# Scoring (GPU). Pin exact versions once the environment is confirmed.
+# torch
+# transformers
+# einops
+# scipy

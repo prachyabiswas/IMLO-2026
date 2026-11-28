@@ -1,0 +1,33 @@
+# Third-party MPRA data (regenerate with scripts/prepare_kircher.py — see data/README.md)
+data/GRCh38_ALL.tsv
+data/GRCh37_ALL.tsv
+data/kircher_hg38_variants.csv
+data/kircher_hg38_elements.tsv
+data/kircher_hg38_elements.fasta
+data/kircher_qc_report.md
+data/hg38_cache.json
+
+# Model weights and caches
+weights/
+*.safetensors
+*.ckpt
+*.pt
+.cache/
+hf_cache/
+
+# Results that are rebuilt by running the pipeline
+results/
+figures/
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
