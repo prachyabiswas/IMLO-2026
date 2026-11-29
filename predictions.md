@@ -151,3 +151,39 @@ shows `part_order` near zero, the result is that these models score variants
 with little beyond composition. With the replicate ceiling at 0.958 and the
 composition-only baseline at 0.536 both already measured, that is a bounded,
 interpretable negative result and is reported as the main finding.
+
+### 2026-11-30 (later) — K measured, before the scoring run started
+
+A4 fixed the *rule* for choosing K (smallest K in {2,4,8,16,32} with null-mean
+noise under 10% of the typical signal). This entry records the *value* that rule
+returned, measured on a Kaggle T4 before `03_score_glm.py` was started.
+
+HyenaDNA, 12 positions of HBB, probe K = 16:
+
+```
+median |strand delta| (signal)      : 0.6891
+median sd across backgrounds (noise): 0.3646
+
+   K   noise(K)   noise/signal
+   2   0.2578        0.374
+   4   0.1823        0.265
+   8   0.1289        0.187
+  16   0.09115       0.132
+  32   0.06445       0.094   <- smallest K under target
+```
+
+**K = 32.** This is the value the original file assumed, so P1-P8 are unaffected.
+It also contradicts the working assumption of the past day, that K = 8 would do:
+at K = 8 the null mean still carries 19% of the signal. The measured run time at
+K = 32 is 2.1 h for HyenaDNA over all 21 elements (9,831 positions), not the
+2-14 h that had been guessed from assumed throughput, so there was never a reason
+to trade accuracy for time.
+
+Also measured on the same probe, relevant to P6: HyenaDNA's forward-vs-RC
+correlation of the raw delta is **0.6916**, against the predicted < 0.9. This is
+12 positions of one element, not the full test, and does not settle P6.
+
+Caduceus-Ph and Caduceus-PS require `mamba_ssm`, which is not in the Kaggle image.
+The run attempts the install and skips those models if it fails; if they are
+skipped, the structural RC-equivariance control of P6 is unavailable and the paper
+must say so rather than quietly dropping it.

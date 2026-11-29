@@ -11,9 +11,14 @@ reports
 
     noise(K) / signal  =  median(sd) / sqrt(K) / median(|strand delta|)
 
-for a range of K and names the smallest K that brings it under --target. This is
-the same reasoning as the elbow plot that picks the number of principal
-components: keep the components that carry signal, stop where the curve flattens.
+for a range of K and names the smallest K that brings it under --target.
+
+Note on what this curve is. It falls as 1/sqrt(K) by construction, so it has no
+bend: unlike a PCA elbow, there is no point where signal stops and noise begins.
+What the measurement supplies is the *scale* -- the size of the null spread
+relative to the score we are trying to resolve, which is a property of the model
+and cannot be guessed. The target then picks K off that curve. Measured on
+HyenaDNA, K = 8 leaves the null mean at 19% of the signal and K = 32 at 9%.
 
 Usage: python scripts/00_smoke_test.py --model hyena
 """
