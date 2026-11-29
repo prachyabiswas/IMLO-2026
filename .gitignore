@@ -15,8 +15,11 @@ weights/
 .cache/
 hf_cache/
 
-# Results that are rebuilt by running the pipeline
-results/
+# Large pipeline outputs. The small summary tables in results/ ARE committed:
+# they are the evidence that the composition baselines and the replicate
+# ceiling were computed before any gLM scoring run.
+results/deltas/
+results/scores_*.tsv.gz
 figures/
 *.npz
 

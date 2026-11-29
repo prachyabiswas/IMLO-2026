@@ -1,0 +1,14 @@
+{
+  "n_primary_snv": 29404,
+  "n_functional": 4039,
+  "n_nonfunctional": 17202,
+  "p_func_gc_preserving": 0.15987808257134942,
+  "p_func_gc_changing": 0.20573343792341153,
+  "median_abs_effect_gc_preserving": 0.0682180325317117,
+  "median_abs_effect_gc_changing": 0.0609685788734634,
+  "sort1_flip_rho": 0.7999983686361117,
+  "sort1_flip_rho_abs": 0.7151729799068437,
+  "sort1_flip_n": 1781,
+  "sort1_replicate_rho": 0.8512142242461104,
+  "ceiling_auroc_median": 0.9580952177989644
+}

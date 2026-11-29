@@ -1,5 +1,36 @@
 # Data
 
+## 0. Which build is primary, and the provenance record
+
+The scoring pipeline runs on **GRCh37**. The GRCh38 lift-over of the portal table
+reverses MSMB, and an independently built GRCh38 reference flagged the same element on
+length (591 bp against the stated 593). Two routes, one anomaly. Mixing assemblies
+between a variant file and an annotation file is a well-known silent failure in
+genomics — the same gene sits almost two million bases apart in the two builds — so the
+build is fixed here, stated in the paper, and not left to inference.
+
+The GRCh38 path in sections 2-3 below is kept as an **independent cross-check**, not as
+the primary route. `VERIFICATION.md` records the comparison: 4 differing cells out of
+580,411, all of them clipped `context_11` values at element edges on deletion rows.
+
+Provenance of the committed primary data:
+
+```
+Source:      satMutMPRA portal (Kircher et al. 2019)
+Record:      GRCh37 all-experiments table, 44,647 rows, 29 experiments, 21 elements
+Query:       Download tab -> genome release GRCh37, format .tsv, "Download All Elements"
+Retrieved:   2026-11-28
+Assembly:    GRCh37 (GRCh38 lift-over reverses MSMB)
+Processing:  SNVs only (deletions excluded); 21 primary elements per PRIMARY_ELEMENTS in
+             src/nullcal/data.py; element sequences reconstructed from the Ref column and
+             asserted to match at every position; minimum barcode threshold 10 and
+             exclusion of position i = 0 applied at evaluation, see predictions.md A2, A3
+Files:       data/elements.fa (21 sequences), data/variants.tsv (29,404 SNVs)
+Rebuild:     python scripts/01_prepare_data.py
+```
+
+The test: could a teammate understand this dataset months from now without asking anyone?
+
 ## 1. Synthetic probe suite (in this repository)
 
 `synthetic_suite.csv` and `synthetic_suite.fasta`, 2,210 sequences of 200 bp, built with

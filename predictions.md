@@ -1,94 +1,153 @@
-# Pre-registered predictions
+# Pre-registered predictions — NullCal-gLM (IMLO Fall 2026)
 
-**Commit this file before running the main experiments.** The commit timestamp is the
-evidence that the predictions came first. Once committed, do not edit a prediction; add a
-dated entry under "Amendments" instead.
+**Frozen:** 2026-11-29, before any genomic-language-model (gLM) scoring was run.
+Composition-only baselines (no gLM) were computed on the same day, after this file
+was written. Any change after gLM scoring must be logged in the "Amendments"
+section at the bottom with a date and reason; the original text stays.
 
-> Every number below is a DRAFT placeholder. Replace each one with the value the team
-> actually commits to, then commit. These are our research decisions, not borrowed ones.
+> Draft prepared with AI assistance (see AI-use note). Authors: review, edit to
+> match your own expectations, and commit/timestamp it (e.g. git commit, or
+> e-mail it to yourself) **before** running `scripts/03_score_glm.py`.
 
----
+## Data and units (fixed)
 
-## Fixed before any result is examined
+- Kircher et al. 2019 saturation-mutagenesis MPRA, GRCh37 table from the
+  official portal repository. SNVs only (deletions excluded).
+- Primary set: 21 elements, one measurement per locus (`PRIMARY_ELEMENTS` in
+  `src/nullcal/data.py`), 29,404 SNVs.
+- Functional variant: p < 1e-5 and |log2 effect| ≥ 0.1 (n = 4,039).
+  Non-functional: p > 0.1 (n = 17,202). Others are excluded from AUROC.
+- Unit of replication for confidence intervals: the element (bootstrap over the
+  21 elements, 2,000 resamples). Headline = median per-element value.
 
-**Primary experiment per element.** Five elements have more than one experiment. The
-primary experiment for each is:
+## Scores compared (fixed)
 
-| Element | Experiments available | Primary (chosen) |
-|---|---|---|
-| TERT | TERT-HEK, TERT-GBM, TERT-GAa, TERT-GSc | TERT-HEK |
-| SORT1 | SORT1, SORT1.2, SORT1-flip | SORT1 |
-| LDLR | LDLR, LDLR.2 | LDLR |
-| PKLR | PKLR-24h, PKLR-48h | PKLR-24h |
-| ZRS | ZRSh-13, ZRSh-13h2 | ZRSh-13 |
+For each model M ∈ {HyenaDNA-small-32k (causal), Caduceus-Ph (masked, not
+RC-equivariant), Caduceus-PS (masked, RC-equivariant)}:
 
-The others are reported as robustness checks, not as independent elements.
+1. `raw`: Δ = log p(alt sequence) − log p(ref sequence) (causal), or masked
+   marginal log p(alt|context) − log p(ref|context) (masked), forward strand.
+2. `strand`: mean of forward and reverse-complement Δ.
+3. `mono-null`: strand score minus the mean Δ of the same substitution in K
+   mononucleotide-shuffled backgrounds.
+4. `nullcal` (proposed): strand score minus the mean Δ of the same
+   substitution, with its trinucleotide context fixed, in K
+   dinucleotide-preserving (Altschul–Erickson) shuffled backgrounds; reported
+   as z = (Δ − mean_null) / sd_null.
+5. `random-shift` control: strand score minus the null mean of a *different*,
+   randomly chosen position of the same element (tests whether any subtraction
+   helps).
 
-**Inclusion rule.** SNVs only (`is_snv == true`), `ref_matches_hg38 == true`,
-`tags >= ___` (fill in). Deletions are excluded from the primary analysis.
+K = 32 for all elements. Variant ranking uses |score| (direction of an
+expression change is not predicted from likelihood).
 
-**Composition-controlled comparison.** Because every GC-neutral SNV is a transversion, the
-primary contrast is:
+Baselines without a gLM: GC-change indicator, CpG gain/loss, 1st/2nd-order
+Markov Δ fit on the element itself.
 
-- GC-changing transversions (A<->C, G<->T)
-- versus GC-neutral transversions (A<->T, C<->G)
+## Predictions (falsifiable)
 
-Transitions are analysed separately so that substitution type is not confounded with GC change.
+P1 (shortcut exists). For HyenaDNA and Caduceus-Ph, |raw Δ| is larger for
+GC-changing substitutions than GC-preserving ones: the median |raw Δ| ratio
+(GC-changing / GC-preserving) is ≥ 1.3.
 
-**Models.** Primary: HyenaDNA (`hyenadna-small-32k`), autoregressive, character-level.
-Secondary: ____ (fill in once confirmed to run on the available GPU).
+P2 (calibration removes it). For `nullcal`, the same ratio falls to between 0.8
+and 1.2 for every model.
 
-**Shuffles.** K = 20 dinucleotide-preserving shuffles per sequence, seed 2026.
+P3 (accuracy). Median per-element AUROC (functional vs non-functional) of
+`nullcal` exceeds `raw` by ≥ 0.02 for at least 2 of the 3 models, and the
+bootstrap 95% CI of the paired difference excludes 0 for at least one model.
 
-**Context window.** Element sequence with ___ bp of hg38 flank on each side (the prepared
-FASTA provides 100 bp).
+P4 (dinucleotide > mononucleotide). `nullcal` ≥ `mono-null` in median AUROC for
+all 3 models.
 
-**Primary metric.** Spearman correlation between the model score and the MPRA `effect_log2`,
-computed within each element and then summarised across elements.
+P5 (control). `random-shift` does not beat `strand` by more than 0.01 AUROC.
 
----
+P6 (strand, negative control). For Caduceus-PS, |raw − strand| is ≤ 1e-3 of
+the score scale (it is RC-equivariant by construction), so strand
+symmetrization changes its AUROC by < 0.005. For HyenaDNA and Caduceus-Ph,
+forward-vs-RC Spearman of Δ is < 0.9.
 
-## Predictions
+P7 (abstention). Abstaining on variants with |z| < 1.0 raises precision among
+the top-10% ranked accepted variants by ≥ 5 percentage points over the same
+model's `raw` score at equal coverage.
 
-Mark each as supported / not supported / inconclusive after the experiments, without editing
-the original text.
+P8 (honest ceiling). All gLM zero-shot AUROCs stay below 0.70; our claim is
+about removing a confound and knowing when not to trust a score, not about
+matching supervised predictors.
 
-**P1 — the shortcut is present in raw scores.**
-Across all primary-experiment SNVs, the raw HyenaDNA variant score correlates with
-`delta_gc` at |Spearman rho| > ____ . After null calibration this falls below ____ .
+## What would count as failure
 
-**P2 — calibration helps where composition changes, and does not hurt elsewhere.**
-For GC-changing transversions, the Spearman correlation with MPRA effect improves in at
-least ___ of the ___ primary elements, with a median gain of at least ____ . For GC-neutral
-transversions, the median change is no worse than ____ .
-
-**P3 — the synthetic AT titration separates the two scores.**
-On `at_titration`, raw score versus AT fraction gives |Pearson r| > ____ . The calibrated
-score gives |Pearson r| < ____ .
-
-**P4 — motif identity survives calibration.**
-On `motif_vs_scrambled`, the calibrated score still distinguishes the real motif from its
-scramble for at least ___ of the 4 motifs (paired test, p < ____ ), showing that calibration
-removes composition rather than all signal.
-
-**P5 — abstention buys accuracy.**
-Deferring the ___% of variants whose calibrated score is least separated from its own
-shuffle null raises the Spearman correlation on the retained variants by at least ____ .
-
----
-
-## What would falsify the central claim
-
-- If P1 fails, there is no composition shortcut to remove on this data, and the project
-  becomes a negative result: the audit's finding does not transfer to human MPRA scoring.
-- If P2 fails while P1 holds, the shortcut exists but removing it does not improve agreement
-  with measured effects, which would mean the shortcut is not what limits the score.
-- If P4 fails, the correction removes real signal along with composition.
-
-All three outcomes are reportable. Record whichever happens.
-
----
+If P3 and P7 both fail, the paper reports a negative result: the composition
+shortcut is real (P1) but correcting it does not improve variant ranking on
+human MPRA data. That outcome is still reported in full.
 
 ## Amendments
+### 2026-11-30 — before any gLM scoring run
 
-(Dated entries only. Never rewrite a prediction above.)
+No `scripts/03_score_glm.py` run has been executed. The predictions above are
+unchanged; the entries below add decisions that were open on 2026-11-29 and one
+new pair of predictions. Reason for each is given. Authors: review, edit to your
+own expectations, then commit **before** scoring.
+
+**A1. Primary metric is now AUROC computed within GC strata.**
+P3 compares `nullcal` against `raw` pooled over all variants. In this dataset
+GC-changing substitutions are functional more often than GC-preserving ones
+(26.1% against 19.5%; chi-square = 149.5, p = 2.2e-34; same direction in 28 of
+29 experiments). A pooled AUROC therefore pays any score that tracks GC, which
+is precisely the signal `nullcal` removes by design. The pooled comparison stays
+in the report for continuity, but the headline comparison is now made inside
+each stratum, where every variant moves GC the same way.
+Implementation: `evaluate.summarize_by_gc`, written to
+`results/summary_by_gc_<model>.tsv`.
+
+**A2. Minimum barcode count: 10.**
+505 SNVs (1.7% of the primary set) are measured from fewer than 10 barcodes; the
+lowest is 1. Those are measurements in name only. The threshold is fixed at 10
+and applied before any metric is computed.
+
+**A3. Variants at position i = 0 are reported and excluded.**
+The causal scorer sums token log-probabilities from index 1, so the 61 variants
+at the first position of an element are invisible on the forward strand and are
+half-counted after strand averaging. They are excluded from the primary metrics
+and their count is reported.
+
+**A4. K is chosen from a measurement, not asserted.**
+`scripts/00_smoke_test.py` now measures the spread of the score change across
+composition-matched backgrounds and reports the ratio of null-mean noise,
+sd/sqrt(K), to the typical signal. K is the smallest value in {2, 4, 8, 16, 32}
+that brings that ratio below 0.10 for the model in question. The chosen K is
+recorded per model in `results/` before scoring. This replaces the flat "K = 32"
+above, which was a guess; the measured value may be smaller or larger.
+
+**A5. New predictions P9 and P10.**
+
+P9 (the confound-free form of P3). Within both GC strata separately, the median
+per-element AUROC of `nullcal` is at least that of `raw` for at least 2 of the 3
+models. P9 is the prediction the paper leads with; P3 is kept as the pooled
+comparison it was.
+
+P10 (k-level decomposition). Each variant's strand-averaged score is split
+across nested preserving sets — mononucleotide inside dinucleotide inside
+trinucleotide — into four parts that sum to it exactly:
+
+    part_mono  = m1                  explained by base composition alone
+    part_di    = m2 - m1             added by dinucleotide structure
+    part_tri   = m3 - m2             added by trinucleotide structure
+    part_order = Delta - m3          true positional information
+
+We predict that `part_order` carries less than 25% of the total absolute score
+for every model: that is, most of a zero-shot gLM's variant signal is explained
+at or below the trinucleotide level. If `part_order` is large, the models know
+more about sequence grammar than we expect and the paper says so.
+Implementation: `src/nullcal/decompose.py`, written to
+`results/decomposition_<model>.tsv`.
+
+**What A5 costs.** Three levels of background instead of two: the number of
+forward passes per position goes from 1 + 2K to 1 + 3K, about 47% more compute
+at the same K.
+
+**What would count as failure, updated.** If P9 fails in both strata and P10
+shows `part_order` near zero, the result is that these models score variants
+with little beyond composition. With the replicate ceiling at 0.958 and the
+composition-only baseline at 0.536 both already measured, that is a bounded,
+interpretable negative result and is reported as the main finding.

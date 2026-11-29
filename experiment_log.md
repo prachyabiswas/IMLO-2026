@@ -70,3 +70,36 @@ biased shuffler would quietly bias the null baseline and break the cancellation 
 Decision: Data work is finished. Next is scoring: load a genomic language model, score the
 construct sequences and their shuffles, and compute calibrated variant scores. Fill in
 `predictions.md` before any scoring run.
+
+## 2026-11-30 — merged the two codebases and implemented the k-level decomposition
+
+What: Adopted the teammate's `src/nullcal/` package as the project's codebase and merged
+the earlier reference-build work into it. Generalised the shuffle to any k and moved it
+into the package. Implemented Proposal 4, the nested k-level decomposition. Added
+GC-stratified evaluation. Replaced the asserted K with a measured one. Amended
+`predictions.md` with five dated entries, before any gLM scoring run.
+
+Why: Three things were open. First, two codebases meant two shuffles that could drift
+apart. Second, the headline comparison was confounded: GC-changing substitutions are
+functional more often than GC-preserving ones (26.1% against 19.5%, chi-square 149.5,
+p = 2.2e-34, same direction in 28 of 29 experiments), so a pooled AUROC pays any score
+that tracks GC — which is exactly what the correction removes. Third, "subtract a
+dinucleotide null" is a decades-old control; on its own it is a thin contribution.
+
+The decomposition is what turns that last point around. The preserving sets nest, so
+
+    Delta = part_mono + part_di + part_tri + part_order
+
+holds exactly, and each term is attributable to one level of sequence statistics. The
+claim becomes "we measured how far up the k-hierarchy a gLM's variant scores are
+explained", which is a statement about the model rather than about our correction.
+
+Result: Ten tests pass, six of them new. The end-to-end check is the one worth naming: a
+scorer that only counts GC puts 100% of its score in `part_mono` and exactly zero in
+`part_di`, `part_tri` and `part_order`, which tests the mathematics and the background
+plumbing at once. Compute cost rises from 1+2K to 1+3K forward passes per position, about
+47% at the same K.
+
+Decision: Commit `predictions.md` before running `scripts/03_score_glm.py`. Run the smoke
+test first to fix K per model from the measured noise-to-signal ratio rather than assuming
+K = 32.

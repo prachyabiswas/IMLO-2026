@@ -106,11 +106,15 @@ every sequence is 200 bp over the alphabet ACGT; the two members of each
 
 ## Shuffle module
 
-`python scripts/shuffle.py` runs six self-tests, all passing: exact k-let preservation for
-k = 1, 2, 3; endpoints fixed for k >= 2; **uniformity over all 12 valid rearrangements of a
-test sequence (chi-square 5.2 on 11 degrees of freedom, 20,000 draws)**; edge cases
-including a homopolymer and a 5 kb sequence; shuffles differ from the original; identical
-seeds reproduce identical shuffles.
+`python -m pytest -q tests` covers the shuffle, all passing: exact k-let preservation for
+k = 1, 2, 3; endpoints fixed for k >= 2; **nesting, so a trinucleotide-preserving shuffle
+also preserves dinucleotide and mononucleotide counts**; **uniformity over all 12 valid
+rearrangements of a test sequence (chi-square on 11 degrees of freedom, 20,000 draws)**;
+matched backgrounds preserving their own level with the window around the variant fixed.
+
+(The shuffle moved from a standalone `scripts/shuffle.py` into the package at
+`src/nullcal/shuffle.py` on 30 Nov 2026, generalised to any k; its self-tests moved into
+`tests/test_core.py`.)
 
 The uniformity test is the one that matters for the method: a biased shuffler would make
 the null baseline biased, and the cancellation argument in the README would no longer hold.
