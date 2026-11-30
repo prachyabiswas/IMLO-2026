@@ -26,8 +26,10 @@ authors:
     affiliation: "BRAC University"
   - family-names: Kumar
     given-names: Apurbo
+    affiliation: "Bangladesh University of Engineering and Technology"
   - family-names: Chakraborty
     given-names: "Siddhartha Hrishit"
+    affiliation: "Bangladesh University of Engineering and Technology"
 
 references:
   - type: article
