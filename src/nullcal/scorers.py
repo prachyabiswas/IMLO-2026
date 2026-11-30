@@ -79,14 +79,47 @@ class CausalScorer(_HF):
         return np.concatenate(out)
 
 
+def load_masked_lm(repo: str, dtype):
+    """Load a masked LM from the Hub, tolerating one known incompatibility.
+
+    Caduceus ships its modeling code with the checkpoint, written against a
+    transformers whose `tie_weights()` took no arguments. Newer transformers
+    calls `tie_weights(recompute_mapping=...)`, so loading raises
+
+        TypeError: CaduceusForMaskedLM.tie_weights() got an unexpected
+        keyword argument 'recompute_mapping'
+
+    Pinning transformers down to match would risk the other models, so the
+    narrower fix is taken: resolve the class, and only if its `tie_weights`
+    really cannot accept the argument, wrap it to swallow extras. If the
+    checkpoint is ever updated the signature check makes this a no-op.
+    """
+    import inspect
+    from transformers import AutoConfig, AutoModelForMaskedLM
+    try:
+        return AutoModelForMaskedLM.from_pretrained(
+            repo, trust_remote_code=True, torch_dtype=dtype)
+    except TypeError as e:
+        if "tie_weights" not in str(e):
+            raise
+    from transformers.dynamic_module_utils import get_class_from_dynamic_module
+    cfg = AutoConfig.from_pretrained(repo, trust_remote_code=True)
+    cls = get_class_from_dynamic_module(cfg.auto_map["AutoModelForMaskedLM"], repo)
+    sig = inspect.signature(cls.tie_weights)
+    takes_kwargs = any(p.kind is inspect.Parameter.VAR_KEYWORD
+                       for p in sig.parameters.values())
+    if "recompute_mapping" not in sig.parameters and not takes_kwargs:
+        old = cls.tie_weights
+        cls.tie_weights = lambda self, *a, **kw: old(self)
+    return cls.from_pretrained(repo, trust_remote_code=True, torch_dtype=dtype)
+
+
 class MaskedScorer(_HF):
     kind = "masked"
 
     def __init__(self, name="caduceus_ph", **kw):
         super().__init__(name, **kw)
-        from transformers import AutoModelForMaskedLM
-        self.model = AutoModelForMaskedLM.from_pretrained(
-            self.repo, trust_remote_code=True, torch_dtype=self.dtype).to(self.device).eval()
+        self.model = load_masked_lm(self.repo, self.dtype).to(self.device).eval()
         self.mask_id = self.tok.mask_token_id
         assert self.mask_id is not None
 
@@ -128,9 +161,7 @@ class KmerMaskedScorer(_HF):
 
     def __init__(self, name="nt500", **kw):
         super().__init__(name, single_nt=False, **kw)
-        from transformers import AutoModelForMaskedLM
-        self.model = AutoModelForMaskedLM.from_pretrained(
-            self.repo, trust_remote_code=True, torch_dtype=self.dtype).to(self.device).eval()
+        self.model = load_masked_lm(self.repo, self.dtype).to(self.device).eval()
         self.mask_id = self.tok.mask_token_id
         self.cls_id = self.tok.cls_token_id
         self.pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else 0
