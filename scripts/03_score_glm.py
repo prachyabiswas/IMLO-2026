@@ -8,6 +8,11 @@ Usage (Colab T4):
   python scripts/03_score_glm.py --model caduceus_ph --fp16
   python scripts/03_score_glm.py --model caduceus_ps --fp16
 Options: --K 32 (pre-registered), --elements F9 HBB (subset), --batch 64
+
+Progress lines are flushed as each element finishes, so a long run can be
+followed from the log. Run it under `python -u` if any other output still
+looks like it is stalling: a buffered pipe makes a working job and a hung
+job look exactly the same, which is worse than useless on a two-hour run.
 """
 import argparse
 import sys
@@ -42,11 +47,12 @@ log = open(out / "timing.tsv", "a")
 for n, el in enumerate(a.elements):
     f = out / f"{el}.npz"
     if f.exists():
-        print(f"skip {el}")
+        print(f"skip {el}", flush=True)
         continue
+    print(f"[{n + 1}/{len(a.elements)}] {el} (L={len(seqs[el])}) ...", flush=True)
     t0 = time.time()
     D = element_deltas(scorer, seqs[el], a.K, seed=a.seed + n)
     dt = time.time() - t0
     np.savez_compressed(f, D=D, K=a.K, seq=seqs[el])
     log.write(f"{el}\t{len(seqs[el])}\t{a.K}\t{dt:.1f}\n"); log.flush()
-    print(f"{el:15s} L={len(seqs[el])}  {dt/60:.1f} min")
+    print(f"{el:15s} L={len(seqs[el])}  {dt/60:.1f} min", flush=True)
