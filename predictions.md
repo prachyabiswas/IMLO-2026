@@ -434,3 +434,98 @@ wrapper added in bc4b7c0 still calls the original `tie_weights(self)`, so the
 tying happens. This should nonetheless be verified directly before the numbers
 are quoted, since a randomly initialised LM head would make every masked
 marginal meaningless.
+
+### 2026-12-01 — Caduceus evaluated: PS works, Ph does not, and the finding replicates
+
+The 21-element deltas from both Caduceus runs were evaluated in a separate
+CPU notebook that takes the scoring run's output as an input, so no model was
+re-scored. The two checkpoints behaved completely differently.
+
+**Caduceus-Ph is unusable: every score is non-finite.**
+
+| file | rows | raw | strand | mono_null | random_shift | nullcal | tri_null |
+|---|---|---|---|---|---|---|---|
+| scores_caduceus_ph | 29,404 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| scores_caduceus_ps | 29,404 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+(fraction non-finite). Not a few bad positions: 100% against 0%. The load
+report is the likely explanation. Both checkpoints list `lm_head` as missing
+and newly initialised, but Caduceus-PS ties its head through the
+reverse-complement-equivariant wrapper and so receives real weights, while
+Caduceus-Ph's head is left as it was initialised. Without a pretrained masked
+head there is no masked marginal to compute, which is a property of the
+released checkpoint rather than a bug in this code. **This must be verified
+against the checkpoint's config before it is stated in the paper.** Until then
+Caduceus-Ph is excluded and the reason is recorded here, not quietly dropped.
+
+**Caduceus-PS: the structural negative control passes exactly.**
+
+`raw` and `strand` are identical to every digit (0.4917547834843907) in all
+three GC strata, and the paired difference is exactly 0.0. The
+forward-vs-reverse-complement Spearman of the raw delta is **1.0**. Caduceus-PS
+is reverse-complement equivariant by parameter sharing, so strand
+symmetrisation cannot change its score, and it does not. This is the cleanest
+evidence we have that the scoring pipeline does what it claims: where there
+must be no difference, there is none.
+
+**Caduceus-PS, median per-element AUROC (n = 29,404, 21 elements):**
+
+| score | AUROC | d vs raw | 95% CI | wins |
+|---|---|---|---|---|
+| raw | 0.4918 | — | — | — |
+| strand | 0.4918 | 0.0000 | exact | 0 |
+| mono_null | 0.5009 | 0.0117 | -0.0107 to 0.0296 | 12 |
+| random_shift | 0.5116 | **-0.0033** | -0.0548 to 0.0230 | 10 |
+| nullcal | 0.5266 | 0.0202 | -0.0127 to 0.0534 | 12 |
+| tri_null | 0.5449 | 0.0219 | -0.0247 to 0.0589 | 13 |
+
+The paired difference and the difference of medians disagree for
+`random_shift` (AUROC higher than raw, paired difference negative). The paired
+value is the one that matters, and it says **the negative control does not help
+on Caduceus-PS** — unlike on HyenaDNA, where it gained 0.015 and beat the
+dinucleotide correction. P5 therefore passes here and fails there.
+
+**On GC-changing variants, one correction is significant:**
+
+| stratum | score | AUROC | d vs raw | 95% CI | wins |
+|---|---|---|---|---|---|
+| gc_changing | mono_null | 0.5204 | 0.0224 | **0.0070 to 0.0481** | 16/21 |
+| gc_changing | nullcal | 0.5250 | 0.0257 | -0.0009 to 0.0657 | 12/21 |
+| gc_changing | tri_null | 0.5481 | 0.0253 | -0.0055 to 0.0648 | 14/21 |
+
+This is the first interval in the project that excludes zero on a stratum that
+matters, and it is the mononucleotide level, not the dinucleotide one.
+
+**Abstention (P7) passes clearly:** coverage 0.529, precision@10% of 0.2029 for
+nullcal against 0.1000 for raw at the same coverage — a gain of 10.3
+percentage points against a threshold of 5.
+
+**Predictions scored for Caduceus-PS:** P1 passes (the GC shortcut is present
+at the predicted strength, unlike HyenaDNA where it failed at 1.174), P2
+passes, P5 passes, P6 passes on its PS half (equivariance confirmed), P7
+passes, P10 passes (order share 0.2161 < 0.25).
+
+### The decomposition replicates across architectures
+
+This is the result the paper rests on, and it now has two models behind it.
+
+| stratum | model | mono | di | tri | order | order, renormalised |
+|---|---|---|---|---|---|---|
+| all | HyenaDNA | 0.3464 | 0.3051 | 0.1083 | 0.2321 | **0.2340** |
+| all | Caduceus-PS | 0.3080 | 0.3057 | 0.0933 | 0.2161 | **0.2341** |
+| gc_preserving | HyenaDNA | 0.2770 | 0.2985 | 0.1219 | 0.2739 | 0.2820 |
+| gc_preserving | Caduceus-PS | 0.2921 | 0.3020 | 0.1060 | 0.2447 | 0.2590 |
+| gc_changing | HyenaDNA | 0.3520 | 0.3036 | 0.0972 | 0.2216 | 0.2274 |
+| gc_changing | Caduceus-PS | 0.3593 | 0.3095 | 0.0835 | 0.2135 | 0.2211 |
+
+A causal implicit-convolution model and a masked bidirectional state-space
+model, scored by different readouts, put the same share of their variant score
+in order and position.
+
+Two cautions for the write-up. The agreement on the pooled stratum (0.2340
+against 0.2341) is closer than 21 elements can support and should be presented
+as a coincidence of rounding, not as precision. **The durable claim is the
+direction**: in both models the order share is *higher* on GC-preserving
+variants and *lower* on GC-changing ones, so composition dominates most
+exactly where the GC shortcut is available. That pattern is a prediction the
+mechanism makes, and both models show it.
