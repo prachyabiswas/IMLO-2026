@@ -1,0 +1,21 @@
+# Exact versions the test suite was verified under.
+#
+# requirements.txt uses >= so the project installs anywhere, including the
+# Kaggle image. This file records what was actually run, which is the version
+# information a reproduction attempt needs. Install it with:
+#
+#     pip install -r requirements-lock.txt
+#
+# Python 3.13.18
+
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pytest==9.1.1
+
+# The GPU scoring run was executed on Kaggle with two Tesla T4s on the Latest
+# Container Image, whose torch and transformers versions are printed in the
+# notebook log for that run. The models are pinned by repository name in
+# src/nullcal/scorers.py and downloaded at run time.

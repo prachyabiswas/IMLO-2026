@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "NullCal-gLM: composition-matched null calibration and k-level decomposition of genomic language model variant scores"
+abstract: >-
+  Zero-shot variant scores from genomic language models are confounded by base
+  composition. NullCal subtracts the mean score over k-let-preserving shuffles,
+  which removes the composition-dependent part of a log-likelihood exactly, and
+  decomposes what remains across nested mononucleotide, dinucleotide and
+  trinucleotide preserving sets to show at which order of sequence statistics a
+  model's variant signal is explained.
+type: software
+license: MIT
+repository-code: "https://github.com/prachyabiswas/IMLO-2026"
+date-released: "2026-12-06"
+keywords:
+  - genomic language models
+  - variant effect prediction
+  - null models
+  - sequence composition
+  - regulatory genomics
+  - MPRA
+
+authors:
+  - family-names: Biswas
+    given-names: Prachya
+    affiliation: "BRAC University"
+  # TODO before submitting: add the other two team members here, in the order
+  # the report lists them, each with family-names, given-names and affiliation.
+  # A single-author CITATION.cff on a three-person project misrepresents the
+  # work, so this must not be left as it stands.
+
+references:
+  - type: article
+    title: "Saturation mutagenesis of twenty disease-associated regulatory elements at single base-pair resolution"
+    authors:
+      - family-names: Kircher
+        given-names: Martin
+      - family-names: Ahituv
+        given-names: Nadav
+    journal: "Nature Communications"
+    volume: 10
+    start: 3583
+    year: 2019
+    doi: "10.1038/s41467-019-11526-w"
+    notes: "Source of the MPRA measurements used here. Released under the Fort Lauderdale principle; cite for any use of the data."

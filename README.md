@@ -3,6 +3,9 @@
 
 **Sequences that only count nucleotides: compositional shortcuts in genomic language models, and a training-free null calibration**
 
+[![tests](https://github.com/prachyabiswas/IMLO-2026/actions/workflows/tests.yml/badge.svg)](https://github.com/prachyabiswas/IMLO-2026/actions/workflows/tests.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 IMLO Fall 2026 submission. Submission deadline 6 December 2026, 11:59 pm AoE.
 
 ## Research question
