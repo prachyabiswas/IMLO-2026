@@ -125,4 +125,10 @@ for mdir in sorted((res / "deltas").glob("*")):
     print("GC ratio:", report[model]["gc_ratio"], " fwd/RC rho:", round(fr, 3))
     print(f"abstain |z|<1: coverage {cov:.2f}; precision@10% nullcal {p_nc:.3f} vs raw(same cov) {p_raw_cov:.3f}")
 
+if not report:
+    # No model has saved deltas yet. Writing an empty glm_report.json would put
+    # a file in results/ that looks like a gLM result and is not one.
+    print("No deltas found under results/deltas/. Nothing evaluated, nothing written.")
+    raise SystemExit(0)
+
 json.dump(report, open(res / "glm_report.json", "w"), indent=2, default=bool)
