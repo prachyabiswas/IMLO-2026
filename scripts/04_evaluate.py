@@ -132,3 +132,20 @@ if not report:
     raise SystemExit(0)
 
 json.dump(report, open(res / "glm_report.json", "w"), indent=2, default=bool)
+
+# Echo every small result file verbatim to stdout. On a hosted runner the
+# output directory is awkward to retrieve byte-for-byte, and a rounded table in
+# the log is not the file. Printing them means the run's own log is a faithful
+# copy, so the repository can be updated from it without transcription.
+print("\n" + "=" * 72)
+print("VERBATIM RESULT FILES (copy between the BEGIN/END markers)")
+print("=" * 72)
+for f in sorted(res.glob("*")):
+    if not f.is_file() or f.suffix not in {".tsv", ".csv", ".json"}:
+        continue
+    if f.stat().st_size > 64_000:
+        print(f"\n--- SKIPPED {f.name} ({f.stat().st_size} bytes, too large to echo) ---")
+        continue
+    print(f"\n--- BEGIN {f.name} ---")
+    print(f.read_text().rstrip("\n"))
+    print(f"--- END {f.name} ---")

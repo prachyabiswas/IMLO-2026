@@ -19,9 +19,11 @@ parts that sum exactly to the observed value: what mononucleotide composition ex
 what dinucleotide composition adds, what trinucleotide composition adds, and what is left
 over for order and position.
 
-**Headline result (HyenaDNA, 21 elements, 29,404 SNVs).** 76% of the score magnitude is
-k-let composition — 34.6% mono, 30.5% di, 10.8% tri — and only **23.2%** is order and
-position. The raw score's AUROC is 0.495, indistinguishable from chance, which is what a
+**Headline result (HyenaDNA, 21 elements, 29,404 SNVs).** About three-quarters of the
+score magnitude is k-let composition — 34.6% mono, 30.5% di, 10.8% tri — against **23.2%**
+for order and position. These are *median per-element shares*, so they sum to 0.99 rather
+than exactly 1.0; the four parts themselves sum to the observed score exactly, per variant
+(see `results/PROVENANCE.md`). The raw score's AUROC is 0.495, indistinguishable from chance, which is what a
 score made mostly of composition should give. On GC-changing substitutions the composition
 share rises to 75.3% and the raw score falls *below* chance, to 0.483.
 

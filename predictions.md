@@ -365,3 +365,25 @@ reported with its failures (P3, P5) stated plainly.
 Not changed: the decomposition identity, the shuffle machinery, K = 32, the GC
 stratification, the element-level bootstrap, and every number above. Only the
 claim built on top of them has changed.
+
+### 2026-11-30 (late) — two corrections to how the decomposition is reported
+
+**1. The shares are medians, and medians of ratios do not sum to one.** The four
+parts of the decomposition sum to the observed score exactly, per variant, and
+`check_sums` enforces it. But `decomposition_hyena.tsv` reports the median
+across the 21 elements of each level's share, and those medians sum to 0.9918
+(all), 0.9712 (gc_preserving) and 0.9744 (gc_changing). Any sentence of the form
+"76% of the score is composition" must be labelled as a median per-element
+share. Renormalising the shares to sum to 1.0 would be a different claim and is
+not done.
+
+**2. The run's result files are now echoed to stdout.** `04_evaluate.py` prints
+every result file under 64 kB verbatim between BEGIN/END markers at the end of a
+run. Recovering the first run's tables from a hosted output browser was slow and
+would have been easy to get wrong; the log should be a faithful copy of the
+small files, not a rounded summary of them.
+
+`results/summary_by_gc_hyena.tsv` and `results/decomposition_hyena.tsv` are now
+committed, with their recovery and verification recorded in
+`results/PROVENANCE.md`. All 18 AUROC values agree with the log to three
+decimal places.

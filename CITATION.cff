@@ -24,10 +24,10 @@ authors:
   - family-names: Biswas
     given-names: Prachya
     affiliation: "BRAC University"
-  # TODO before submitting: add the other two team members here, in the order
-  # the report lists them, each with family-names, given-names and affiliation.
-  # A single-author CITATION.cff on a three-person project misrepresents the
-  # work, so this must not be left as it stands.
+  - family-names: Kumar
+    given-names: Apurbo
+  - family-names: Chakraborty
+    given-names: "Siddhartha Hrishit"
 
 references:
   - type: article
