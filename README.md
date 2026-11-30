@@ -10,9 +10,20 @@ IMLO Fall 2026 submission. Submission deadline 6 December 2026, 11:59 pm AoE.
 
 ## Research question
 
-For labs triaging human non-coding variants, how much of a zero-shot genomic language
-model's (gLM) variant score is explained by base composition alone, and how much survives
-a composition-matched null?
+Zero-shot genomic language model (gLM) variant scores are known to perform poorly on
+saturation-mutagenesis data. **Why?**
+
+We answer by splitting the score itself. A nested hierarchy of count-preserving shuffles
+(mononucleotide ⊂ dinucleotide ⊂ trinucleotide) divides any gLM variant score into four
+parts that sum exactly to the observed value: what mononucleotide composition explains,
+what dinucleotide composition adds, what trinucleotide composition adds, and what is left
+over for order and position.
+
+**Headline result (HyenaDNA, 21 elements, 29,404 SNVs).** 76% of the score magnitude is
+k-let composition — 34.6% mono, 30.5% di, 10.8% tri — and only **23.2%** is order and
+position. The raw score's AUROC is 0.495, indistinguishable from chance, which is what a
+score made mostly of composition should give. On GC-changing substitutions the composition
+share rises to 75.3% and the raw score falls *below* chance, to 0.483.
 
 The comparison is made **within GC strata**, not pooled. In this dataset GC-changing
 substitutions are functional more often than GC-preserving ones (26.1% against 19.5%, the
@@ -29,12 +40,26 @@ and that the models separate functional motif arrangements from scrambled contro
 weakly. That audit evaluated bacterial sigma-70 promoters and synthetic sequences, proposed
 no correction, and did not test human sequence.
 
-This project does three things the audit did not:
+Two 2025 papers establish the failure this project explains. Tang, Somia, Yu and Koo
+(*Genome Biology* 26:203) scored zero-shot gLMs on the CAGI5 subset of this same Kircher
+dataset and reported Pearson *r* of 0.064 for HyenaDNA and 0.002 for GPN, against 0.510
+for supervised Enformer. Tomaz da Silva et al. (*Nature Genetics* 57:2589) occupy the same
+post-hoc, no-retraining slot as this work, on the same dataset, and beat the reconstruction
+score — using a *distance*-matched background rather than a composition-matched one.
+
+What is new here is not that the score fails, nor that one can subtract a background from
+a language-model score (inverse-folding stability scores already carry a global
+amino-acid-frequency term). It is the **decomposition**: an exact, additive split of the
+score by the order of sequence statistics it depends on. Nobody has reported how much of
+a gLM variant score is composition. This repository reports that number.
 
 1. States a precise condition under which a shuffle-based correction removes a
    composition shortcut, and proves it.
 2. Measures the shortcut on real human regulatory variants with measured effects.
-3. Tests a training-free correction and an abstention rule, with ablations.
+3. Tests a training-free correction and an abstention rule, with ablations — and reports
+   where both fail. The dinucleotide-level correction did **not** reach its pre-registered
+   accuracy threshold, and a random-shift control that should not have helped did. See
+   `predictions.md`.
 
 ## Method
 

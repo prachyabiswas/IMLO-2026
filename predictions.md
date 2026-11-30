@@ -240,3 +240,128 @@ states this limitation plainly rather than reporting numbers we cannot defend.
 
 There is a positive reading worth making in the discussion: a diagnostic that
 only runs on an H100 is one most labs cannot apply. This one runs on a free T4.
+
+### 2026-11-30 (evening) — first scoring run complete: HyenaDNA, K = 32
+
+The HyenaDNA run finished in 16,055 s (4.46 h) on a Kaggle Tesla T4, covering
+all 21 elements and 29,404 SNVs. Both Caduceus checkpoints failed to load:
+`mamba-ssm` could not build a wheel under pip's default build isolation. A
+re-run with `--no-build-isolation` is queued. Everything below is therefore
+**HyenaDNA only**, and any prediction quantified over "all 3 models" is scored
+provisionally.
+
+Measured run time also confirms the estimator fix in 9d1295a: HBB (L = 187)
+took 1.9 min and UC88 (L = 591) took 18.9 min. (591/187)^2 = 9.99, and
+1.9 x 9.99 = 19.0 min. Cost scales as L^2, as the corrected estimator assumes.
+
+**Headline numbers (median per-element, bootstrap over 21 elements):**
+
+| score | AUROC | 95% CI | d_AUROC vs raw | 95% CI | wins |
+|---|---|---|---|---|---|
+| raw | 0.495 | 0.454–0.541 | — | — | — |
+| strand | 0.494 | 0.456–0.518 | -0.000 | -0.004–0.013 | 10/21 |
+| mono_null | 0.497 | 0.461–0.512 | 0.012 | -0.023–0.029 | 12/21 |
+| random_shift | 0.506 | 0.473–0.523 | 0.015 | -0.011–0.028 | 11/21 |
+| nullcal (di) | 0.503 | 0.483–0.529 | 0.006 | -0.021–0.036 | 11/21 |
+| tri_null | 0.514 | 0.494–0.553 | 0.023 | 0.004–0.049 | 15/21 |
+
+**k-level decomposition (share of total |score|):**
+
+| stratum | part_mono | part_di | part_tri | part_order |
+|---|---|---|---|---|
+| all | 0.346 | 0.305 | 0.108 | 0.232 |
+| gc_preserving | 0.277 | 0.298 | 0.122 | 0.274 |
+| gc_changing | 0.352 | 0.304 | 0.097 | 0.222 |
+
+**By GC stratum (AUROC):** gc_preserving (n = 9,795) raw 0.500, tri_null 0.503.
+gc_changing (n = 19,609) raw 0.483, tri_null 0.522.
+
+Other measured quantities: GC ratio raw 1.174 -> nullcal 1.071; forward-vs-RC
+Spearman 0.813; abstention at |z| < 1 gives coverage 0.43 with precision@10%
+of 0.143 for nullcal against 0.087 for raw at the same coverage.
+
+**Scoring the pre-registered predictions (HyenaDNA):**
+
+- **P1 — FAILED.** Predicted a GC-changing / GC-preserving |raw Δ| ratio of
+  >= 1.3. Measured 1.174. The shortcut is real but weaker than we asserted.
+- **P2 — passed**, but weakly informative: nullcal gives 1.071, inside the
+  0.8–1.2 band, yet raw at 1.174 was already inside it because P1 failed.
+- **P3 — FAILED.** Predicted nullcal beats raw by >= 0.02 AUROC with a CI
+  excluding 0. Measured +0.006, CI -0.021–0.036. The pre-registered
+  dinucleotide-level correction does not improve accuracy. The
+  trinucleotide-level score added in the amendment above does: +0.023, CI
+  0.004–0.049, winning on 15 of 21 elements.
+- **P4 — passed.** nullcal 0.503 >= mono_null 0.497.
+- **P5 — FAILED.** Predicted the random-shift control would not beat `strand`
+  by more than 0.01 AUROC. Measured 0.506 against 0.494, a gap of 0.012, and
+  larger than nullcal's own gain. Part of what we attributed to
+  composition matching is ordinary variance reduction from averaging over K
+  backgrounds. This is the single most important negative finding and it must
+  be reported in the paper, not buried.
+- **P6 — passed** (HyenaDNA half). Forward-vs-RC Spearman 0.813 < 0.9. The
+  Caduceus-PS half is pending.
+- **P7 — passed.** +5.6 percentage points (0.087 -> 0.143), against a
+  threshold of 5.
+- **P8 — passed.** Highest AUROC observed is 0.514, far below 0.70.
+- **P9 — passed** for HyenaDNA, with small margins: nullcal >= raw in both
+  strata (0.503 vs 0.500; 0.501 vs 0.483).
+- **P10 — passed.** part_order share 0.232 < 0.25.
+
+Three failures out of ten, including P3, which was the accuracy claim. The
+"what would count as failure" clause required P3 *and* P7 to fail for a full
+negative result; P7 passed, so that clause is not triggered. But P3 and P5
+together mean the paper cannot claim that composition-matched calibration
+improves zero-shot variant effect prediction at the dinucleotide level.
+
+### 2026-11-30 (evening) — change of primary claim, with reasons
+
+The result above, plus a literature review that should have been done earlier,
+changes what this paper argues. Recorded here because it is a change of claim
+after seeing data, and must be visible as such.
+
+What the literature already establishes:
+
+- Tang, Somia, Yu and Koo (Genome Biology 2025, 26:203) evaluated zero-shot
+  gLMs on the CAGI5 saturation-mutagenesis MPRA, which is the Kircher data, on
+  four elements. HyenaDNA reached Pearson r of 0.064 in HepG2 and 0.021 in
+  K562; GPN reached 0.002; the best gLM, NT 2.5B, reached 0.125. Supervised
+  Enformer reached 0.510 and 0.685. They also showed a CLS-token probe is only
+  marginally better than bag-of-dinucleotide frequencies, and they used 300
+  dinucleotide-shuffled backgrounds — but only for global importance analysis,
+  never for variant scores.
+- Tomaz da Silva et al. (Nature Genetics 2025, 57:2589–2602) occupy the same
+  methodological slot as us: post-hoc, no retraining, any pretrained gLM, and
+  evaluated on the Kircher data (nine promoters, 8,635 variants). Their variant
+  influence score beats the reconstruction score we are correcting. Their
+  background is distance-matched, not composition-matched.
+- A composition correction of a zero-shot score already exists on the protein
+  side: inverse-folding stability scores carry a term for the frequency of the
+  substituted amino acid, using a global position-independent background.
+
+So "subtract a composition background from a language-model score" is not new,
+and "zero-shot gLM variant scores are poor on this dataset" is not new either.
+Our AUROC of 0.495 is an independent replication of a known result, extended
+from 4 elements to 21.
+
+What is new is the decomposition. Nobody has reported how much of a gLM
+variant score is composition. We now have the number: 76% of the score
+magnitude is mononucleotide, dinucleotide and trinucleotide composition, and
+only 23% is order and position. The nested shuffle hierarchy makes the four
+parts sum exactly to the observed score, so the split is an identity, not a
+regression fit.
+
+Primary claim, from this point on:
+
+> Prior work shows **that** zero-shot gLM variant scores fail on saturation
+> mutagenesis data. We show **why**: about three-quarters of the score is
+> k-let composition, which carries no variant-specific functional information.
+> The composition share is higher, and the raw score drops below chance
+> (0.483), precisely on the GC-changing substitutions that are enriched for
+> true function.
+
+Demoted to a secondary result: NullCal as an accuracy improvement. It will be
+reported with its failures (P3, P5) stated plainly.
+
+Not changed: the decomposition identity, the shuffle machinery, K = 32, the GC
+stratification, the element-level bootstrap, and every number above. Only the
+claim built on top of them has changed.
