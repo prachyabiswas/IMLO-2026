@@ -208,3 +208,35 @@ Nothing about K changes: the noise-to-signal measurement that chose K = 32 was
 made per position and is unaffected. What changes is only the schedule.
 
 The estimator has been fixed to weight each element by its length.
+
+### 2026-11-30 — why Evo 2 is not in the model set
+
+Evo 2 is the model a reader will ask about: it is the current open-weights
+frontier and set a new state of the art on BRCA1 noncoding SNVs without
+task-specific training. It is not included here, and the reason is hardware,
+not preference.
+
+Evo 2's own documentation states that the 40B, 20B and **1B** checkpoints
+require FP8 via Transformer Engine for numerical accuracy, which needs a GPU of
+compute capability >= 8.9 (Ada or Hopper). Only the 7B checkpoints run in
+bfloat16 without it. NVIDIA's BioNeMo documentation is more explicit: below 8.9,
+without FP8, "the output that you get from scoring sequences with sensitive
+checkpoints may not be biologically meaningful", and it names the 7B checkpoint
+as the one that does not suffer from this.
+
+Our compute is a Kaggle Tesla T4, compute capability 7.5.
+
+- evo2_1b: needs FP8. Would run, but the scores are documented as possibly not
+  biologically meaningful. Excluded on those grounds, not on compute.
+- evo2_7b: runs without FP8, but in bfloat16, which needs compute capability
+  >= 8.0. In fp16 the weights alone are about 14 GB on a 16 GB card.
+- Unofficial Transformers ports exist but have no FP8 path, which reproduces the
+  first problem.
+- The NVIDIA hosted API would need roughly 5.7 million sequence scorings for the
+  full design (29,404 variants x 97 backgrounds x 2 strands).
+
+So the paper reports three models that run correctly on commodity hardware, and
+states this limitation plainly rather than reporting numbers we cannot defend.
+
+There is a positive reading worth making in the discussion: a diagnostic that
+only runs on an H100 is one most labs cannot apply. This one runs on a free T4.
