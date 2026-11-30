@@ -529,3 +529,46 @@ direction**: in both models the order share is *higher* on GC-preserving
 variants and *lower* on GC-changing ones, so composition dominates most
 exactly where the GC shortcut is available. That pattern is a prediction the
 mechanism makes, and both models show it.
+
+### 2026-12-01 (later) — why Caduceus-Ph fails, as far as the code shows
+
+Caduceus's own `tie_weights`, read from the checkpoint's `modeling_caduceus.py`:
+
+```python
+def tie_weights(self):
+    """Tie weights, accounting for RCPS."""
+    self.maybe_weight_tie_mamba()
+    if self.config.rcps:
+        self.lm_head.set_weight(self.get_input_embeddings().weight)
+    else:
+        super().tie_weights()
+```
+
+The two checkpoints take different branches. Caduceus-PS has `rcps=True`, so
+its head is filled explicitly from the input embeddings and is a real
+pretrained head. Caduceus-Ph has `rcps=False` and falls through to the
+transformers base method. The class never references `tie_word_embeddings`.
+The `mamba_rev` tensors in both load reports are benign: the model ties the
+reverse Mamba's projections to the forward ones when
+`bidirectional_weight_tie` is set.
+
+That explains why PS works. It does **not** yet prove why Ph produced
+non-finite scores for every variant, and the paper must not claim it does.
+Two candidate explanations remain:
+
+1. **The head.** Ph's `lm_head` never receives usable weights, so the masked
+   marginal is computed from an untrained or uninitialised projection.
+2. **Numerics.** Ph was run in float16, as PS was, but Ph combines forward and
+   reverse Mamba outputs by addition (`bidirectional_strategy: add`) while PS
+   uses the RCPS channel split. Addition of two Mamba outputs is the more
+   likely place for a half-precision overflow to become inf and then NaN.
+
+**The deciding experiment is small.** Score Caduceus-Ph on one short element
+(HBB, L = 187) in float32 and count non-finite values. Finite means the cause
+was precision and the model can be recovered by rescoring in float32; still
+NaN means the head, and Ph is excluded on a property of the released
+checkpoint. The scoring itself takes about three minutes; the cost is the
+`mamba-ssm` build the run has to pay first, about 75 minutes unattended.
+
+Until that runs, the paper reports two models and records Ph as excluded with
+both candidate reasons stated, rather than asserting either.
