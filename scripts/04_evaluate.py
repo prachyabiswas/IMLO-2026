@@ -42,6 +42,21 @@ for mdir in sorted((res / "deltas").glob("*")):
     df.to_csv(res / f"scores_{model}.tsv.gz", sep="\t", index=False)
     n_el = df.Element.nunique()
 
+    # Non-finite scores are a scoring failure. Report the rate loudly before
+    # any metric, because a metric computed on the surviving rows of a run that
+    # mostly produced NaN would look publishable and mean nothing.
+    bad = {s: float((~np.isfinite(df[s].to_numpy(float))).mean()) for s in SCORES}
+    worst = max(bad.values())
+    print(f"\n--- {model}: non-finite score rate per column ---")
+    print("  " + "  ".join(f"{s}={bad[s]:.4f}" for s in SCORES))
+    if worst > 0:
+        n_any = int((~np.isfinite(df[SCORES].to_numpy(float))).any(axis=1).sum())
+        print(f"  {n_any} of {len(df)} variants have at least one non-finite score "
+              f"({n_any / len(df):.2%}); worst column {worst:.2%}.")
+    if worst > 0.05:
+        print(f"  WARNING: more than 5% non-finite. Treat {model}'s numbers as "
+              f"provisional and check the dtype used for scoring before quoting them.")
+
     summ = summarize(df, SCORES, ref="raw")
     summ.to_csv(res / f"summary_{model}.tsv", sep="\t", index=False)
     pe = {s: per_element(df, s).set_index("Element").auroc for s in SCORES}

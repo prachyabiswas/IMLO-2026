@@ -387,3 +387,50 @@ small files, not a rounded summary of them.
 committed, with their recovery and verification recorded in
 `results/PROVENANCE.md`. All 18 AUROC values agree with the log to three
 decimal places.
+
+### 2026-12-01 — Caduceus scored, evaluation crashed, and a numerical warning
+
+Both Caduceus checkpoints scored all 21 elements. The run took 37,696 s
+(10.47 h) and stayed inside Kaggle's 12 h limit. `mamba-ssm` built with
+`--no-build-isolation` and the `tie_weights` wrapper let both models load.
+
+Measured per-element times (BCL11A, L = 600, as the common reference):
+
+| model | readout | BCL11A | whole run |
+|---|---|---|---|
+| HyenaDNA | causal, 776 seq/position | 18.5 min | 4.46 h |
+| Caduceus-Ph | masked, 194 seq/position | 12.9 min | 3.07 h |
+| Caduceus-PS | masked, RC-equivariant | 26.0 min | 6.17 h |
+
+Caduceus-PS costs almost exactly twice Caduceus-Ph, which is what
+reverse-complement equivariance by parameter sharing should cost: the model
+carries both strands through the network.
+
+**`04_evaluate.py` then crashed**: `ValueError: Input contains NaN` inside
+`roc_auc_score`. The deltas are saved; only the evaluation failed.
+
+Two things follow, and the second matters more than the first.
+
+**1. Non-finite scores are now handled and counted, not silently dropped.**
+`per_element` excludes non-finite scores from each metric and reports `n_bad`
+and `frac_bad` per element; `04_evaluate.py` prints the rate per score column
+before any metric and warns above 5%. A metric computed on the surviving rows
+of a mostly-NaN run would look publishable and mean nothing.
+
+**2. The likely cause is dtype, and the two model families were not run the
+same way.** HyenaDNA was scored in float32; both Caduceus runs used `--fp16`.
+Mamba in half precision is a plausible source of non-finite values, and
+HyenaDNA produced none. Until the rate is known, Caduceus's numbers are
+provisional. If the rate is small the affected variants are dropped and
+reported; if it is large the models must be rescored in float32, which on the
+measured times would cost roughly 6 h and 12 h.
+
+**On the load report.** Both checkpoints logged `lm_head.weight` and the
+sixteen `mixer.mamba_rev` projections as MISSING and newly initialised. This is
+expected rather than alarming: Caduceus ties its LM head to the token
+embeddings and ties the reverse Mamba to the forward one, so those tensors are
+absent from the checkpoint by design and are filled by `tie_weights()`. The
+wrapper added in bc4b7c0 still calls the original `tie_weights(self)`, so the
+tying happens. This should nonetheless be verified directly before the numbers
+are quoted, since a randomly initialised LM head would make every masked
+marginal meaningless.

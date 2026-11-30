@@ -17,13 +17,22 @@ def per_element(df: pd.DataFrame, score: str, seed: int = 0) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     rows = []
     for e, g in df.groupby("Element"):
-        s = _tiebreak(g[score].abs().to_numpy(), rng)
+        raw = g[score].to_numpy(float)
+        # A non-finite score is a scoring failure, not a weak prediction. It is
+        # excluded from the metric and counted, because the count is the thing
+        # that says whether the model's numbers can be used at all: a handful
+        # of dropped variants is noise, a large fraction invalidates the run.
+        ok = np.isfinite(raw)
+        s = _tiebreak(np.abs(raw), rng)
         lab = g.functional.to_numpy()
-        m = lab >= 0
+        m = (lab >= 0) & ok
         auc = roc_auc_score(lab[m], s[m]) if 0 < lab[m].sum() < m.sum() else np.nan
-        rho = spearmanr(s, g.effect.abs()).statistic
+        eff = g.effect.abs().to_numpy(float)
+        f = ok & np.isfinite(eff)
+        rho = spearmanr(s[f], eff[f]).statistic if f.sum() > 2 else np.nan
         rows.append({"Element": e, "auroc": auc, "spearman_abs": rho, "n": len(g),
-                     "n_func": int((lab == 1).sum())})
+                     "n_func": int((lab == 1).sum()),
+                     "n_bad": int((~ok).sum()), "frac_bad": float((~ok).mean())})
     return pd.DataFrame(rows)
 
 
