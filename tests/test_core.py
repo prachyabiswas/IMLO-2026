@@ -4,6 +4,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -14,7 +15,7 @@ from itertools import permutations  # noqa: E402
 from nullcal.data import read_fasta  # noqa: E402
 from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
 from nullcal.nullcal import element_deltas, variant_scores  # noqa: E402
-from nullcal.scorers import CompositionMockScorer  # noqa: E402
+from nullcal.scorers import CompositionMockScorer, KmerMaskedScorer  # noqa: E402
 from nullcal.shuffle import (  # noqa: E402
     FIXED_HALF_WIDTH, KIND_K, dinuc_counts, dinuc_shuffle, klet_counts,
     klet_shuffle, matched_background,
@@ -22,6 +23,11 @@ from nullcal.shuffle import (  # noqa: E402
 
 SEQS = read_fasta(ROOT / "data" / "elements.fa")
 SNV = pd.read_csv(ROOT / "data" / "variants.tsv", sep="\t")
+
+
+def rng_seq(n, seed=0):
+    """A random ACGT string of length n, for arithmetic-only tests."""
+    return np.random.default_rng(seed).choice(list("ACGT"), n)
 
 
 def test_dinuc_shuffle_preserves_counts():
@@ -156,3 +162,57 @@ def test_pure_composition_model_has_no_order_part():
         assert np.allclose(out[c], 0, atol=1e-5), f"{c} should vanish for a pure GC counter"
     share = explained_fraction({c: out[c].to_numpy() for c in PART_COLUMNS})
     assert share["part_mono"] > 0.99
+
+
+# --- k-mer tokenised models (Nucleotide Transformer) ------------------------
+# These exercise the position-to-token arithmetic only. They must not download
+# a model, so the HF __init__ is bypassed deliberately.
+
+class _StubKmer(KmerMaskedScorer):
+    def __init__(self, k=6):
+        self.K_TOK = k
+
+
+@pytest.mark.parametrize("L", [187, 259, 600, 601, 11, 6, 5])
+def test_kmer_locate_points_at_the_base_it_should(L):
+    s = "".join(rng_seq(L))
+    sc = _StubKmer()
+    toks = sc._kmers(s)
+    assert "".join(toks) == s, "tokenisation must be a partition of the sequence"
+    for p in range(L):
+        idx, off = sc._locate(L, p)
+        assert toks[idx][off] == s[p], f"position {p} maps to the wrong base"
+
+
+@pytest.mark.parametrize("L", [187, 600, 601])
+def test_kmer_token_fits_inside_the_required_window(L):
+    """The whole token containing the variant must lie within the fixed window,
+    or a shuffle could change the candidate tokens by more than the variant."""
+    sc = _StubKmer()
+    w = KmerMaskedScorer.required_half_width
+    starts = [0]
+    for t in sc._kmers("N" * L)[:-1]:
+        starts.append(starts[-1] + len(t))
+    for p in range(L):
+        idx, _ = sc._locate(L, p)
+        lo = starts[idx]
+        hi = lo + len(sc._kmers("N" * L)[idx]) - 1
+        assert p - w <= lo and hi <= p + w, f"token for {p} spans [{lo},{hi}], window is +/-{w}"
+
+
+def test_wider_window_still_preserves_its_level_and_the_whole_token():
+    s = "".join(rng_seq(300))
+    rng = np.random.default_rng(3)
+    w = KmerMaskedScorer.required_half_width
+    i = 151
+    for kind, k in KIND_K.items():
+        b = matched_background(s, i, rng, kind, half_width=w)
+        assert len(b) == len(s)
+        assert b[i - w:i + w + 1] == s[i - w:i + w + 1], "fixed window changed"
+        assert klet_counts(b, k) == klet_counts(s, k), f"{kind} counts not preserved"
+
+
+def test_half_width_below_the_minimum_is_refused():
+    s = "".join(rng_seq(60))
+    with pytest.raises(ValueError):
+        matched_background(s, 30, np.random.default_rng(0), "tri", half_width=1)

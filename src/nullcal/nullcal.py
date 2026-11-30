@@ -34,21 +34,28 @@ def alts_of(ref: str) -> list[str]:
     return [b for b in BASES if b != ref]
 
 
-def backgrounds(seq: str, i: int, K: int, rng: np.random.Generator) -> list[str]:
+def backgrounds(seq: str, i: int, K: int, rng: np.random.Generator,
+                half_width: int | None = None) -> list[str]:
     """Reference first, then K shuffles at each level in LEVELS_ORDER."""
     out = [seq]
     for kind in LEVELS_ORDER:
-        out += [matched_background(seq, i, rng, kind) for _ in range(K)]
+        out += [matched_background(seq, i, rng, kind, half_width) for _ in range(K)]
     return out
 
 
-def element_deltas(scorer, seq: str, K: int, seed: int = 0, positions=None) -> np.ndarray:
+def element_deltas(scorer, seq: str, K: int, seed: int = 0, positions=None,
+                   half_width: int | None = None) -> np.ndarray:
+    """`half_width` defaults to the scorer's own requirement, so a k-mer
+    tokenised model automatically gets a window wide enough to keep the token
+    containing the variant intact."""
     rng = np.random.default_rng(seed)
     L = len(seq)
+    if half_width is None:
+        half_width = getattr(scorer, "required_half_width", None)
     positions = range(L) if positions is None else positions
     D = np.full((L, 1 + 3 * K, 2, 3), np.nan, np.float32)
     for i in positions:
-        bgs = backgrounds(seq, i, K, rng)
+        bgs = backgrounds(seq, i, K, rng, half_width)
         ref = seq[i]
         alts = alts_of(ref)
         if scorer.kind == "causal":

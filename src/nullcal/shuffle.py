@@ -143,7 +143,8 @@ def dinuc_shuffle(s: str, rng: np.random.Generator) -> str:
     return klet_shuffle(s, 2, rng)
 
 
-def matched_background(seq: str, i: int, rng: np.random.Generator, kind: str = "di") -> str:
+def matched_background(seq: str, i: int, rng: np.random.Generator, kind: str = "di",
+                       half_width: int | None = None) -> str:
     """Null background for position i, with the window around i held fixed.
 
     `kind` selects the level that is preserved: "mono", "di" or "tri". The fixed
@@ -155,11 +156,23 @@ def matched_background(seq: str, i: int, rng: np.random.Generator, kind: str = "
     keeps its own first and last (k-1) letters and the k-lets spanning the
     junctions with the fixed window are preserved. At the mono level the flanks
     are shuffled jointly, which preserves the base composition and nothing else.
+
+    `half_width` overrides FIXED_HALF_WIDTH. A model whose tokeniser groups
+    several bases into one token needs the whole token containing i to survive
+    the shuffle, or the candidate tokens compared at i would differ from the
+    reference by more than the variant. Such a model asks for a wider window
+    through `scorer.required_half_width`. The window must be the same across
+    the three levels within a run, or the decomposition stops being exact; it
+    does not have to be the same across models, but it must be reported.
     """
     if kind not in KIND_K:
         raise ValueError(f"kind must be one of {sorted(KIND_K)}")
     k = KIND_K[kind]
-    w = FIXED_HALF_WIDTH
+    w = FIXED_HALF_WIDTH if half_width is None else int(half_width)
+    if w < FIXED_HALF_WIDTH:
+        raise ValueError(
+            f"half_width must be at least {FIXED_HALF_WIDTH} so that every k-let "
+            f"touching the variant stays inside the fixed window; got {w}")
     lo, hi = max(i - w, 0), min(i + w + 1, len(seq))
     left, mid, right = seq[:lo], seq[lo:hi], seq[hi:]
     if k == 1:

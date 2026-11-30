@@ -29,7 +29,8 @@ from nullcal.nullcal import element_deltas  # noqa: E402
 from nullcal.scorers import load_scorer  # noqa: E402
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", required=True, choices=["hyena", "caduceus_ph", "caduceus_ps"])
+ap.add_argument("--model", required=True,
+                choices=["hyena", "caduceus_ph", "caduceus_ps", "nt500"])
 ap.add_argument("--K", type=int, default=32)
 ap.add_argument("--elements", nargs="*", default=PRIMARY_ELEMENTS)
 ap.add_argument("--batch", type=int, default=64)
@@ -42,6 +43,11 @@ seqs = read_fasta(ROOT / "data" / "elements.fa")
 out = ROOT / "results" / "deltas" / a.model
 out.mkdir(parents=True, exist_ok=True)
 scorer = load_scorer(a.model, device=a.device, batch_size=a.batch, fp16=a.fp16)
+# The window the shuffle holds fixed is a property of the tokeniser, not a free
+# choice, so record it: a k-mer model needs a wider one and the two are then not
+# directly comparable across models.
+print(f"model={a.model} kind={scorer.kind} K={a.K} "
+      f"fixed_half_width={getattr(scorer, 'required_half_width', 2)}", flush=True)
 
 log = open(out / "timing.tsv", "a")
 for n, el in enumerate(a.elements):

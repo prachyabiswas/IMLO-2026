@@ -21,12 +21,22 @@ MODELS = {
     "hyena": ("LongSafari/hyenadna-small-32k-seqlen-hf", "causal"),
     "caduceus_ph": ("kuleshov-group/caduceus-ph_seqlen-131k_d_model-256_n_layer-16", "masked"),
     "caduceus_ps": ("kuleshov-group/caduceus-ps_seqlen-131k_d_model-256_n_layer-16", "masked"),
+    "nt500": ("InstaDeepAI/nucleotide-transformer-v2-500m-multi-species", "masked_kmer"),
 }
 BASES = "ACGT"
 
+# Half-width of the window the shuffle must leave untouched around a variant.
+# Two is enough for a single-nucleotide tokeniser: it keeps every k-let up to
+# k = 3 that touches the variant. A k-mer tokeniser needs the whole token
+# containing the variant, which spans at most k-1 bases either side.
+DEFAULT_HALF_WIDTH = 2
+
 
 class _HF:
-    def __init__(self, name: str, device: str = "cuda", batch_size: int = 64, fp16: bool = False):
+    required_half_width = DEFAULT_HALF_WIDTH
+
+    def __init__(self, name: str, device: str = "cuda", batch_size: int = 64,
+                 fp16: bool = False, single_nt: bool = True):
         import torch
         from transformers import AutoTokenizer
         self.torch = torch
@@ -35,10 +45,11 @@ class _HF:
         self.bs = batch_size
         self.dtype = torch.float16 if fp16 else torch.float32
         self.tok = AutoTokenizer.from_pretrained(self.repo, trust_remote_code=True)
-        ids = self._ids(["ACGTACGT"])[0]
-        assert len(ids) == 8, f"tokenizer is not single-nucleotide: {ids}"
-        self.base_ids = [self._ids([b])[0][0] for b in BASES]
-        assert len(set(self.base_ids)) == 4
+        if single_nt:
+            ids = self._ids(["ACGTACGT"])[0]
+            assert len(ids) == 8, f"tokenizer is not single-nucleotide: {ids}"
+            self.base_ids = [self._ids([b])[0][0] for b in BASES]
+            assert len(set(self.base_ids)) == 4
 
     def _ids(self, seqs):
         return [self.tok(s, add_special_tokens=False)["input_ids"] for s in seqs]
@@ -95,9 +106,90 @@ class MaskedScorer(_HF):
         return np.concatenate(out)
 
 
+class KmerMaskedScorer(_HF):
+    """Masked scorer for a model whose tokeniser groups K_TOK bases into one
+    token. Nucleotide Transformer splits a sequence into non-overlapping
+    6-mers from the left, with any trailing bases kept as single-nucleotide
+    tokens.
+
+    A single substitution changes exactly one token, so the masked marginal is
+    taken over the four tokens that differ only at the variant's offset inside
+    that token. The score is therefore the token-level log-likelihood ratio,
+    renormalised over those four candidates -- the direct analogue of the
+    four-base renormalisation used for a single-nucleotide tokeniser.
+
+    Because the token spans up to K_TOK-1 bases either side of the variant, the
+    shuffle must hold that whole token fixed; `required_half_width` says so and
+    `element_deltas` reads it.
+    """
+    kind = "masked"
+    K_TOK = 6
+    required_half_width = K_TOK - 1
+
+    def __init__(self, name="nt500", **kw):
+        super().__init__(name, single_nt=False, **kw)
+        from transformers import AutoModelForMaskedLM
+        self.model = AutoModelForMaskedLM.from_pretrained(
+            self.repo, trust_remote_code=True, torch_dtype=self.dtype).to(self.device).eval()
+        self.mask_id = self.tok.mask_token_id
+        self.cls_id = self.tok.cls_token_id
+        self.pad_id = self.tok.pad_token_id if self.tok.pad_token_id is not None else 0
+        assert self.mask_id is not None, "tokeniser has no mask token"
+        probe = self.tok.convert_tokens_to_ids([b * self.K_TOK for b in BASES])
+        assert len(set(probe)) == 4 and self.tok.unk_token_id not in probe, (
+            f"tokeniser does not carry {self.K_TOK}-mer tokens: {probe}")
+
+    def _kmers(self, s: str) -> list[str]:
+        k = self.K_TOK
+        nfull = len(s) - len(s) % k
+        return [s[j:j + k] for j in range(0, nfull, k)] + list(s[nfull:])
+
+    def _locate(self, L: int, p: int) -> tuple[int, int]:
+        """(token index, offset of p inside that token)."""
+        k = self.K_TOK
+        nfull = L - L % k
+        return (p // k, p % k) if p < nfull else (nfull // k + (p - nfull), 0)
+
+    def masked_logprobs(self, seqs: list[str], pos: list[int]) -> np.ndarray:
+        torch = self.torch
+        out = []
+        with torch.inference_mode():
+            for k0 in range(0, len(seqs), self.bs):
+                chunk, ps = seqs[k0:k0 + self.bs], pos[k0:k0 + self.bs]
+                rows, tgt, cand = [], [], []
+                for s, p in zip(chunk, ps):
+                    toks = self._kmers(s)
+                    idx, off = self._locate(len(s), p)
+                    ids = self.tok.convert_tokens_to_ids(toks)
+                    if self.cls_id is not None:
+                        ids, idx = [self.cls_id] + ids, idx + 1
+                    t = toks[idx - 1] if self.cls_id is not None else toks[idx]
+                    rows.append(ids)
+                    tgt.append(idx)
+                    cand.append(self.tok.convert_tokens_to_ids(
+                        [t[:off] + b + t[off + 1:] for b in BASES]))
+                n = max(len(r) for r in rows)
+                x = torch.full((len(rows), n), self.pad_id, dtype=torch.long, device=self.device)
+                am = torch.zeros((len(rows), n), dtype=torch.long, device=self.device)
+                for j, r in enumerate(rows):
+                    x[j, :len(r)] = torch.tensor(r, device=self.device)
+                    am[j, :len(r)] = 1
+                p_idx = torch.tensor(tgt, device=self.device)
+                ar = torch.arange(len(rows), device=self.device)
+                x[ar, p_idx] = self.mask_id
+                logits = self.model(input_ids=x, attention_mask=am).logits.float()[ar, p_idx]
+                c = torch.tensor(cand, device=self.device)
+                out.append(torch.log_softmax(logits.gather(-1, c), -1).cpu().numpy())
+        return np.concatenate(out)
+
+
 def load_scorer(name: str, **kw):
     kind = MODELS[name][1]
-    return CausalScorer(name, **kw) if kind == "causal" else MaskedScorer(name, **kw)
+    if kind == "causal":
+        return CausalScorer(name, **kw)
+    if kind == "masked_kmer":
+        return KmerMaskedScorer(name, **kw)
+    return MaskedScorer(name, **kw)
 
 
 class CompositionMockScorer:
