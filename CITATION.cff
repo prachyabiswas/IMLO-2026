@@ -21,12 +21,12 @@ keywords:
   - MPRA
 
 authors:
-  - family-names: Biswas
-    given-names: Prachya
-    affiliation: "BRAC University"
   - family-names: Kumar
     given-names: Apurbo
     affiliation: "Bangladesh University of Engineering and Technology"
+  - family-names: Biswas
+    given-names: Prachya
+    affiliation: "BRAC University"
   - family-names: Chakraborty
     given-names: "Siddhartha Hrishit"
     affiliation: "Bangladesh University of Engineering and Technology"
