@@ -187,3 +187,24 @@ Caduceus-Ph and Caduceus-PS require `mamba_ssm`, which is not in the Kaggle imag
 The run attempts the install and skips those models if it fails; if they are
 skipped, the structural RC-equivariance control of P6 is unavailable and the paper
 must say so rather than quietly dropping it.
+
+### 2026-11-30 (later still) — correction to the run-time estimate
+
+The 2.1 h figure recorded above is wrong, and the error is worth writing down
+because it nearly caused a second bad decision.
+
+`00_smoke_test.py` probed on HBB, the **shortest** of the 21 elements (187 bp,
+against a median of 486 and a maximum of 601), then multiplied the measured
+per-position cost by the total number of positions. For a causal model every
+forward pass reads the whole sequence, so one position of a 600 bp element costs
+about three times one position of a 187 bp element. The work scales as sum(L^2),
+not sum(L), and the estimator understated it by **2.73x**.
+
+Corrected estimate for HyenaDNA at K = 32: **about 5.7 h**, not 2.1 h. The
+scoring run started at 05:50 was still going at 08:50 and was roughly halfway,
+which matches the corrected figure.
+
+Nothing about K changes: the noise-to-signal measurement that chose K = 32 was
+made per position and is unaffected. What changes is only the schedule.
+
+The estimator has been fixed to weight each element by its length.

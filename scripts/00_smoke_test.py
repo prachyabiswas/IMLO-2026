@@ -93,9 +93,21 @@ else:
     print(f"\nChoose K = {chosen} for this model (noise/signal < {a.target}).")
 
 # --- 3. what will the full run cost? ----------------------------------------
-# per-position cost scales with the number of backgrounds, 1 + 3K
-L = sum(len(seqs[e]) for e in PRIMARY_ELEMENTS)
-print(f"\nfull run over {len(PRIMARY_ELEMENTS)} elements ({L} positions):")
+# Two things scale the cost, and an earlier version of this script got the
+# second one wrong:
+#   * the number of backgrounds per position, 1 + 3K
+#   * the element's LENGTH. Every forward pass reads the whole sequence, so one
+#     position of a 600 bp element costs about three times one position of a
+#     187 bp element. Total work therefore goes as sum(L^2), not as sum(L).
+# Probing on HBB (the shortest of the 21) and multiplying by the total position
+# count understated the real run by 2.7x.
+Ls = [len(seqs[e]) for e in PRIMARY_ELEMENTS]
+probe_L = len(s)
+work = sum(x * x for x in Ls) / probe_L      # positions, weighted by length
+print(f"\nfull run over {len(PRIMARY_ELEMENTS)} elements "
+      f"({sum(Ls)} positions, lengths {min(Ls)}-{max(Ls)}):")
 for K in (4, 8, 16, 32):
-    est = dt * (1 + 3 * K) / (1 + 3 * a.probe_k) * L / 3600
+    est = dt * (1 + 3 * K) / (1 + 3 * a.probe_k) * work / 3600
     print(f"  K = {K:2d}: {est:5.1f} h on this device")
+print(f"  (probe element {a.element} is {probe_L} bp; "
+      f"length weighting raises the estimate {work / sum(Ls):.2f}x)")
