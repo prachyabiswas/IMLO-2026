@@ -12,6 +12,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from collections import Counter  # noqa: E402
 from itertools import permutations  # noqa: E402
 
+from nullcal.cost import (  # noqa: E402
+    MEASURED_RUNS, build_cost_table, decision_rule_summary,
+    gpu_seconds_per_1k, selective_gating_fraction,
+)
 from nullcal.data import read_fasta  # noqa: E402
 from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
 from nullcal.evaluate import benjamini_hochberg, fdr_table, per_element, summarize_by_gc  # noqa: E402
@@ -250,3 +254,21 @@ def test_per_element_and_fdr_table():
     ft = fdr_table(sub, ["s_zero", "s_signal"], ref="s_zero")
     assert {"n_auroc_p_lt_05", "n_auroc_fdr_within", "n_auroc_fdr_global", "q_vs_ref"}.issubset(ft.columns)
     assert (ft.loc[ft.score == "s_signal", "n_auroc_fdr_global"] == 3).all()
+
+
+def test_cost_scaling_and_decision_rule():
+    hy = MEASURED_RUNS["hyena"]
+    # Exact measured full-run reconstruction at K=32, 3 levels
+    s_full = gpu_seconds_per_1k(hy, K=32, n_levels=3, sparse=False)
+    assert np.isclose(s_full * hy.n_snv / 1000.0, hy.wall_seconds, rtol=1e-6)
+    # K=0 uses 1 background vs 1+3*32=97
+    s_raw = gpu_seconds_per_1k(hy, K=0, n_levels=1, sparse=False)
+    assert np.isclose(s_raw, s_full / 97.0, rtol=1e-6)
+    # Selective gating saves compute compared to universal K=32 di-NullCal
+    gate = selective_gating_fraction()
+    assert 0.25 < gate < 0.40
+    tbl = build_cost_table()
+    assert {"gpu_sec_per_1k", "total_gpu_hours", "est_cloud_usd_t4"}.issubset(tbl.columns)
+    assert len(tbl) == 36
+    rule = decision_rule_summary()
+    assert len(rule["failure_modes_requiring_human_review"]) >= 5

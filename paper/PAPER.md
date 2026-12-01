@@ -409,6 +409,57 @@ positively with composition share across the 21 elements. If it holds in both mo
 composition share becomes a label-free diagnostic for whether a zero-shot score can be
 trusted on a given element. If it does not hold, that is reported as a failure.
 
+### 5.5 Compute cost, scalability, and clinical decision rule
+
+`[TEAM]` Rewrite in our own words. Numbers trace to `results/cost_and_decision_rule.tsv` and
+`results/cost_and_decision_rule.json` (`scripts/07_cost_and_decision_rule.py`).
+
+**Measured runtime and cloud cost estimates.** Scaling from the Kaggle Tesla T4 runs
+(29,404 SNVs across 21 elements: HyenaDNA `16,055 s`, Caduceus-PS `22,212 s` at `K = 32`
+across 3 nested levels; estimated on-demand T4 cloud rate `$0.35 / GPU-hr`):
+
+| regime | HyenaDNA (s / 1k SNVs) | HyenaDNA (21 el, est. USD) | Caduceus-PS (s / 1k SNVs) | Caduceus-PS (21 el, est. USD) |
+|---|---|---|---|---|
+| `K = 0` raw (+RC) | 5.63 s | 0.046 h (`$0.02`) | 7.79 s | 0.064 h (`$0.02`) |
+| `K = 8` NullCal (di) | 50.66 s | 0.414 h (`$0.14`) | 70.09 s | 0.572 h (`$0.20`) |
+| `K = 20` NullCal (di) | 118.21 s | 0.966 h (`$0.34`) | 163.54 s | 1.336 h (`$0.47`) |
+| `K = 32` NullCal (di) | 185.76 s | 1.517 h (`$0.53`) | 256.99 s | 2.099 h (`$0.73`) |
+| `K = 32` 3-level decomp | 546.01 s | 4.460 h (`$1.56`) | 755.41 s | 6.170 h (`$2.16`) |
+| Selective 2-stage gate (di) | 58.18 s | 0.475 h (`$0.17`) | 80.50 s | 0.657 h (`$0.23`) |
+
+For sparse clinical scoring (1 observed alt allele per locus rather than 3 saturation
+alts; `1.5x` causal, `3.0x` masked per-SNV cost):
+- **Targeted 1,000-SNV regulatory panel (`K = 32` di-NullCal):** `0.077 h` (`$0.03` est.)
+  on HyenaDNA; `0.024 h` (`$0.01` est.) under the two-stage gate.
+- **50,000-variant clinical WES triage (`K = 32` di-NullCal):** `3.87 h` (`$1.35` est.) on
+  HyenaDNA and `10.71 h` (`$3.75` est.) on Caduceus-PS; reduced to `1.21 h` (`$0.42` est.)
+  and `3.35 h` (`$1.17` est.) with the selective two-stage gate (`68.7%` compute savings).
+
+**Actionable decision rule.**
+1. *Primary triage verdict:* Do not deploy zero-shot HyenaDNA or Caduceus-PS likelihood
+   deltas alone for clinical variant classification (AUROCs `0.495` and `0.492`, below the
+   single-feature `comp_gc` baseline `0.536` and far below the `0.958` ceiling).
+2. *Conditional calibration + abstention gate (when a pipeline already uses gLM scores):*
+   Compute `K = 0` raw+RC (`~5.6–7.8 s / 1k` saturated); restrict `K = 8` dinucleotide
+   NullCal (`19%` noise/signal) to **GC-changing** variants (`66.7%` of SNVs, where
+   mono+dinucleotide shares reach `65.6%` in HyenaDNA and `66.9%` in Caduceus-PS); escalate
+   to `K = 32` (`9%` noise/signal) only on borderline candidates near `|z| = 1.0`; and
+   **abstain whenever `|z_nullcal| < 1.0`** (`52.9%` coverage, raising HyenaDNA top-10%
+   precision from `0.1000` to `0.2029`, passing P7).
+
+**Failure modes requiring human or automated QC checks.**
+1. *Degenerate LM head (`Caduceus-Ph`):* `100%` NaN in `fp16`, or `part_di = 0.0` and
+   identical `mono_null` / `random_shift` / `nullcal` in `fp32` (`00_smoke_test.py` requires
+   `med_sd > 0`; `04_evaluate.py` flags non-finite rate `> 5%`).
+2. *Causal index-0 blindness (`i = 0`):* `61` SNVs at element start are invisible on the
+   forward strand of causal gLMs (excluded in Amendment A3).
+3. *Strand asymmetry:* Non-equivariant models disagree across strands (`P6`); always average
+   forward and RC deltas or use RC-equivariant architectures.
+4. *Window-width leakage:* Wider fixed windows (`±w`) retain local motifs in shuffles and
+   pull `m3` toward `Delta`; report `required_half_width` explicitly.
+5. *Low-barcode assay noise & assembly mismatch:* Filter `< 10` barcodes (`505` SNVs, `1.7%`,
+   A2) and verify reference match `1.000` against lift-over inversions (`MSMB`).
+
 ---
 
 ## 6. What we got wrong

@@ -1,0 +1,37 @@
+model_key	model	config	K	n_levels	gated	workload	n_variants	sparse	gpu_sec_per_1k	total_gpu_sec	total_gpu_hours	est_cloud_usd_t4
+hyena	HyenaDNA	K=0 raw (+RC)	0	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	5.63	165.5	0.046	0.02
+hyena	HyenaDNA	K=0 raw (+RC)	0	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	8.44	8.4	0.002	0.0
+hyena	HyenaDNA	K=0 raw (+RC)	0	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	8.44	422.2	0.117	0.04
+hyena	HyenaDNA	K=8 NullCal (di)	8	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	50.66	1489.6	0.414	0.14
+hyena	HyenaDNA	K=8 NullCal (di)	8	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	75.99	76.0	0.021	0.01
+hyena	HyenaDNA	K=8 NullCal (di)	8	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	75.99	3799.6	1.055	0.37
+hyena	HyenaDNA	K=20 NullCal (di)	20	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	118.21	3475.8	0.966	0.34
+hyena	HyenaDNA	K=20 NullCal (di)	20	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	177.31	177.3	0.049	0.02
+hyena	HyenaDNA	K=20 NullCal (di)	20	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	177.31	8865.7	2.463	0.86
+hyena	HyenaDNA	K=32 NullCal (di)	32	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	185.76	5462.0	1.517	0.53
+hyena	HyenaDNA	K=32 NullCal (di)	32	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	278.64	278.6	0.077	0.03
+hyena	HyenaDNA	K=32 NullCal (di)	32	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	278.64	13931.8	3.87	1.35
+hyena	HyenaDNA	K=32 Full 3-level decomp	32	3	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	546.01	16055.0	4.46	1.56
+hyena	HyenaDNA	K=32 Full 3-level decomp	32	3	False	Targeted panel (1,000 SNVs, sparse)	1000	True	819.02	819.0	0.228	0.08
+hyena	HyenaDNA	K=32 Full 3-level decomp	32	3	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	819.02	40951.1	11.375	3.98
+hyena	HyenaDNA	Selective 2-stage gate (di)	32	1	True	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	58.18	1710.8	0.475	0.17
+hyena	HyenaDNA	Selective 2-stage gate (di)	32	1	True	Targeted panel (1,000 SNVs, sparse)	1000	True	87.28	87.3	0.024	0.01
+hyena	HyenaDNA	Selective 2-stage gate (di)	32	1	True	Clinical WES triage (50,000 SNVs, sparse)	50000	True	87.28	4363.8	1.212	0.42
+caduceus_ps	Caduceus-PS	K=0 raw (+RC)	0	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	7.79	229.0	0.064	0.02
+caduceus_ps	Caduceus-PS	K=0 raw (+RC)	0	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	23.36	23.4	0.006	0.0
+caduceus_ps	Caduceus-PS	K=0 raw (+RC)	0	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	23.36	1168.2	0.324	0.11
+caduceus_ps	Caduceus-PS	K=8 NullCal (di)	8	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	70.09	2060.9	0.572	0.2
+caduceus_ps	Caduceus-PS	K=8 NullCal (di)	8	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	210.27	210.3	0.058	0.02
+caduceus_ps	Caduceus-PS	K=8 NullCal (di)	8	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	210.27	10513.4	2.92	1.02
+caduceus_ps	Caduceus-PS	K=20 NullCal (di)	20	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	163.54	4808.8	1.336	0.47
+caduceus_ps	Caduceus-PS	K=20 NullCal (di)	20	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	490.63	490.6	0.136	0.05
+caduceus_ps	Caduceus-PS	K=20 NullCal (di)	20	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	490.63	24531.3	6.814	2.38
+caduceus_ps	Caduceus-PS	K=32 NullCal (di)	32	1	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	256.99	7556.7	2.099	0.73
+caduceus_ps	Caduceus-PS	K=32 NullCal (di)	32	1	False	Targeted panel (1,000 SNVs, sparse)	1000	True	770.98	771.0	0.214	0.07
+caduceus_ps	Caduceus-PS	K=32 NullCal (di)	32	1	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	770.98	38549.1	10.708	3.75
+caduceus_ps	Caduceus-PS	K=32 Full 3-level decomp	32	3	False	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	755.41	22212.0	6.17	2.16
+caduceus_ps	Caduceus-PS	K=32 Full 3-level decomp	32	3	False	Targeted panel (1,000 SNVs, sparse)	1000	True	2266.22	2266.2	0.63	0.22
+caduceus_ps	Caduceus-PS	K=32 Full 3-level decomp	32	3	False	Clinical WES triage (50,000 SNVs, sparse)	50000	True	2266.22	113311.1	31.475	11.02
+caduceus_ps	Caduceus-PS	Selective 2-stage gate (di)	32	1	True	MPRA 21 elements (29,404 SNVs, saturated)	29404	False	80.5	2366.9	0.657	0.23
+caduceus_ps	Caduceus-PS	Selective 2-stage gate (di)	32	1	True	Targeted panel (1,000 SNVs, sparse)	1000	True	241.49	241.5	0.067	0.02
+caduceus_ps	Caduceus-PS	Selective 2-stage gate (di)	32	1	True	Clinical WES triage (50,000 SNVs, sparse)	50000	True	241.49	12074.5	3.354	1.17

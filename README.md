@@ -147,12 +147,14 @@ src/nullcal/
   nullcal.py            background construction and the per-variant score columns
   scorers.py            HyenaDNA, Caduceus-Ph, Caduceus-PS, and a composition mock
   composition.py        gLM-free baselines: GC, CpG, Markov 0/1/2
-  evaluate.py           per-element metrics, bootstrap, GC strata, abstention
+  evaluate.py           per-element metrics, bootstrap, BH FDR, GC strata, abstention
+  cost.py               Proposal 3: GPU-second scaling, cloud cost estimates, decision rule
   data.py               loading, element reconstruction, primary-experiment choices
 scripts/
   00_smoke_test.py      model check, K chosen by measurement, run-time estimate
   01_prepare_data.py .. 05_figures.py    the pipeline, in order
   06_figure_decomposition.py   headline figures, runs from committed data alone
+  07_cost_and_decision_rule.py   Proposal 3 cost table and decision rule JSON/TSV
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py
