@@ -28,10 +28,17 @@ score made mostly of composition should give. On GC-changing substitutions the c
 share rises to 75.3% and the raw score falls *below* chance, to 0.483.
 
 The comparison is made **within GC strata**, not pooled. In this dataset GC-changing
-substitutions are functional more often than GC-preserving ones (26.1% against 19.5%, the
-same direction in 28 of 29 experiments), so a pooled metric rewards any score that tracks
-GC — exactly the signal the correction removes. Comparing inside a stratum removes that
-confound, and keeps the result interpretable whichever way it falls.
+substitutions are functional more often than GC-preserving ones — **20.6% against 16.0%**
+on the 21 primary elements (`results/composition_and_ceiling.json`), the same direction in
+28 of 29 experiments — so a pooled metric rewards any score that tracks GC, exactly the
+signal the correction removes. Comparing inside a stratum removes that confound, and keeps
+the result interpretable whichever way it falls.
+
+> The rates 26.1% / 19.5% quoted in `predictions.md` are the same quantity computed over
+> **all 39,140 rows** of `data/variants.tsv`, which include the replicate and
+> reverse-orientation elements used only for the ceiling. The analysis set is the 21
+> primary elements (29,404 SNVs), so **20.6% / 16.0% are the figures the paper must use**.
+> Both are correct on their own row set; only one matches the analysis.
 
 ## Background
 
@@ -130,8 +137,11 @@ edge on deletion rows.
 ## Repository layout
 
 ```
+HANDOFF.md              who does what before the deadline -- read this first
+paper/PAPER.md          paper scaffold: every real number in place, prose to be rewritten
 predictions.md          pre-registered predictions (commit BEFORE running experiments)
 experiment_log.md       dated log: what changed, why, what happened
+figures/                committed: the submission needs them
 src/nullcal/
   shuffle.py            k-let preserving Euler shuffle at any k, matched backgrounds
   decompose.py          the nested k-level decomposition
@@ -143,6 +153,7 @@ src/nullcal/
 scripts/
   00_smoke_test.py      model check, K chosen by measurement, run-time estimate
   01_prepare_data.py .. 05_figures.py    the pipeline, in order
+  06_figure_decomposition.py   headline figures, runs from committed data alone
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py
@@ -160,6 +171,9 @@ results/                small summary tables are committed; large tensors are no
 ```bash
 pip install -r requirements.txt
 python -m pytest -q tests                       # CPU tests, no model weights needed
+
+# headline figures, from committed results -- no model, no GPU, runs in seconds
+python scripts/06_figure_decomposition.py
 
 # gLM-free baselines and the replicate ceiling (CPU)
 python scripts/02_composition_and_ceiling.py

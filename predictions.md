@@ -572,3 +572,65 @@ checkpoint. The scoring itself takes about three minutes; the cost is the
 
 Until that runs, the paper reports two models and records Ph as excluded with
 both candidate reasons stated, rather than asserting either.
+
+### 2026-12-01 — correction: which functional rate belongs to the analysis set
+
+Two different values for P(functional | GC stratum) are committed in this
+repository, and until now the wrong one was quoted in the README.
+
+| row set | n | GC-preserving | GC-changing |
+| --- | --- | --- | --- |
+| all of `data/variants.tsv` | 39,140 | 0.1947 | 0.2606 |
+| the 21 primary elements | 29,404 | **0.1599** | **0.2057** |
+
+Both are correct on their own row set. The full file includes the replicate and
+reverse-orientation elements (SORT1.2, LDLR.2, PKLR-48h, ZRSh-13h2, TERT-GBM,
+TERT-GSc, TERT-GAa), which exist only to measure the experimental ceiling and
+are not scored. `scripts/02_composition_and_ceiling.py` computes the rate on
+`prim`, the primary subset, and writes 0.1599 / 0.2057 to
+`results/composition_and_ceiling.json`.
+
+The entry of 2026-11-30 above quotes 26.1% / 19.5% with chi-square 149.5. That
+computation is reproducible and was not wrong, but it answers a question about a
+row set the paper does not analyse. **The paper must use 20.6% against 16.0%.**
+The README has been corrected and now states both with the reason.
+
+The direction and the argument are unchanged: GC-changing substitutions are
+functional more often, so a pooled metric rewards any score that tracks GC, and
+the comparison stays inside GC strata.
+
+Recorded here rather than fixed silently, because a reviewer recomputing either
+number from the committed data would find the other one and be entitled to
+distrust everything else.
+
+### 2026-12-01 — pre-registration: does composition share predict where the correction helps?
+
+Written **before** the analysis is run, on data already collected. This is a new
+prediction on existing deltas, not a new experiment, and is labelled as such.
+
+The mechanism says the correction removes a composition shortcut. If an
+element's score is mostly composition, there is more shortcut to remove, so
+nulling should help more there. If an element's score is mostly order, there is
+little to remove and nulling should do little.
+
+**P11.** Across the 21 elements, the per-element gain `d_auroc` of `nullcal`
+over `raw` correlates **positively** with the per-element composition share
+(`part_mono + part_di + part_tri`), equivalently **negatively** with the
+`part_order` share. Threshold: Spearman rho <= -0.3 against the order share, in
+both HyenaDNA and Caduceus-PS.
+
+**What would count as failure.** |rho| < 0.3 in either model, or opposite signs
+across the two models. Either outcome is reported.
+
+**Why it matters.** If P11 holds, the composition share is a label-free
+diagnostic: it predicts, without ground truth, whether a zero-shot score can be
+trusted on a given element. That is a usable tool rather than a measurement, and
+it recovers a conditional form of the accuracy claim that P3 killed — not
+"calibration improves prediction", but "calibration improves prediction exactly
+where the decomposition says it will".
+
+Evidence that already points this way, and which P11 generalises from a
+two-bin split to a continuous relationship: in both models the order share is
+higher on GC-preserving variants and lower on GC-changing ones, and the only
+interval excluding zero on Caduceus-PS is `mono_null` on GC-changing variants
+(+0.0224, 16/21).
