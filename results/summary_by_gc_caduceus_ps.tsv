@@ -1,0 +1,10 @@
+stratum	score	auroc	d_auroc	d_lo	d_hi	wins
+all	raw	0.4918	NA	NA	NA	NA
+all	strand	0.4918	0.0000	0.0000	0.0000	0
+all	mono_null	0.5009	0.0117	-0.0107	0.0296	12
+all	random_shift	0.5116	-0.0033	-0.0548	0.0230	10
+all	nullcal	0.5266	0.0202	-0.0127	0.0534	12
+all	tri_null	0.5449	0.0219	-0.0247	0.0589	13
+gc_changing	mono_null	0.5204	0.0224	0.0070	0.0481	16
+gc_changing	nullcal	0.5250	0.0257	-0.0009	0.0657	12
+gc_changing	tri_null	0.5481	0.0253	-0.0055	0.0648	14

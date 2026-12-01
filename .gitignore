@@ -20,8 +20,10 @@ hf_cache/
 # ceiling were computed before any gLM scoring run.
 results/deltas/
 results/scores_*.tsv.gz
-figures/
 *.npz
+
+# figures/ IS committed: the submission needs them, they are small, and a
+# reviewer should see the same images the paper does without a rerun.
 
 # Python
 __pycache__/
