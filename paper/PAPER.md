@@ -16,7 +16,9 @@ IMLO Fall 2026 · Draft of 2026-12-01
 >
 > Markers used:
 > - `[PENDING]` — a number or claim that depends on a run that has not finished.
-> - `[TEAM]` — a decision or a piece of writing assigned to a person in `HANDOFF.md`.
+> - `[TEAM]` — a decision or a piece of writing assigned to one of the authors. The
+>   assignments, priorities and deadline live outside this repository, in the team's
+>   working doc.
 > - `[CHECK]` — a claim that must be verified against a source before it is submitted.
 
 ---

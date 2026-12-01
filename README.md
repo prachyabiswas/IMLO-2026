@@ -137,7 +137,6 @@ edge on deletion rows.
 ## Repository layout
 
 ```
-HANDOFF.md              who does what before the deadline -- read this first
 paper/PAPER.md          paper scaffold: every real number in place, prose to be rewritten
 predictions.md          pre-registered predictions (commit BEFORE running experiments)
 experiment_log.md       dated log: what changed, why, what happened
