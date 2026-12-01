@@ -39,22 +39,43 @@ if _dropped:
               f"This looks like a diagnostic run, not a result. Not plotting it.")
     glm = {m: r for m, r in glm.items() if m not in _dropped}
 
-# Fig 1: AUROC of every score family against chance and the replicate ceiling
+# Fig 1 (Paper Fig 4): AUROC of every score family against chance and the replicate ceiling
 comp = pd.read_csv(RES / "composition_summary.tsv", sep="\t")
 ceil = json.load(open(RES / "composition_and_ceiling.json"))["ceiling_auroc_median"]
 label = {"comp_gc": "GC changed (yes/no)", "comp_cpg": "CpG gained or lost",
          "comp_markov0": "Base frequency", "comp_markov1": "1st-order Markov",
          "comp_markov2": "2nd-order Markov"}
 rows = [(label[r.score], r.auroc, r.auroc_lo, r.auroc_hi, GRAY) for r in comp.itertuples()]
-for m, rep in glm.items():
+
+# Use glm_report.json when available; fall back to committed summary_by_gc_<model>.tsv
+# (never fabricating CIs when only point estimates are committed).
+for m_key in ("hyena", "caduceus_ps"):
+    if m_key in glm:
+        rep = glm[m_key]
+        for sc, col in (("raw", ORANGE), ("nullcal", BLUE)):
+            lo, hi = rep["auroc_ci"][sc]
+            rows.append((f"{MODEL_NAMES.get(m_key, m_key)}: {'raw' if sc == 'raw' else 'NullCal'}",
+                         rep["auroc"][sc], lo, hi, col))
+        continue
+    s_path = RES / f"summary_by_gc_{m_key}.tsv"
+    if not s_path.exists():
+        continue
+    sgc = pd.read_csv(s_path, sep="\t")
+    sub = sgc[sgc.stratum == "all"].set_index("score")
     for sc, col in (("raw", ORANGE), ("nullcal", BLUE)):
-        lo, hi = rep["auroc_ci"][sc]
-        rows.append((f"{MODEL_NAMES.get(m, m)}: {'raw' if sc == 'raw' else 'NullCal'}",
-                     rep["auroc"][sc], lo, hi, col))
+        if sc not in sub.index:
+            continue
+        v = float(sub.loc[sc, "auroc"])
+        lo = float(sub.loc[sc, "auroc_lo"]) if "auroc_lo" in sub.columns else v
+        hi = float(sub.loc[sc, "auroc_hi"]) if "auroc_hi" in sub.columns else v
+        rows.append((f"{MODEL_NAMES.get(m_key, m_key)}: {'raw' if sc == 'raw' else 'NullCal'}",
+                     v, lo, hi, col))
+
 fig, ax = plt.subplots(figsize=(6.2, 0.32 * len(rows) + 1.0))
 y = np.arange(len(rows))[::-1]
 for yy, (n, v, lo, hi, c) in zip(y, rows):
-    ax.plot([lo, hi], [yy, yy], color=c, lw=2, solid_capstyle="round")
+    if hi > lo:
+        ax.plot([lo, hi], [yy, yy], color=c, lw=2, solid_capstyle="round")
     ax.plot(v, yy, "o", ms=8, color=c, mec="white", mew=2)
 ax.axvline(0.5, color=INK2, lw=1, ls=":")
 ax.axvline(ceil, color=AQUA, lw=1.5)
@@ -84,46 +105,51 @@ fig.savefig(FIG / "figS1_sort1_orientation.png"); plt.close(fig)
 
 if glm:
     # Fig 3: GC shortcut ratio before and after calibration
-    models = list(glm)
-    fig, ax = plt.subplots(figsize=(5.0, 2.8))
-    w = 0.38
-    x = np.arange(len(models))
-    for k, (sc, col, nm) in enumerate((("raw", ORANGE, "Raw score"), ("nullcal", BLUE, "NullCal"))):
-        v = [glm[m]["gc_ratio"][sc] for m in models]
-        ax.bar(x + (k - 0.5) * w, v, w - 0.03, color=col, label=nm)
-        for xx, vv in zip(x + (k - 0.5) * w, v):
-            ax.text(xx, vv + 0.03, f"{vv:.2f}", ha="center", fontsize=8, color=INK)
-    ax.axhline(1, color=INK2, lw=1, ls=":")
-    ax.set_xticks(x, [MODEL_NAMES.get(m, m) for m in models])
-    ax.set_ylabel("|score| ratio,\nGC-changing / GC-preserving")
-    ax.legend(frameon=False, fontsize=9)
-    fig.savefig(FIG / "figS2_gc_ratio.png"); plt.close(fig)
+    models = [m for m in glm if "gc_ratio" in glm[m]]
+    if models:
+        fig, ax = plt.subplots(figsize=(5.0, 2.8))
+        w = 0.38
+        x = np.arange(len(models))
+        for k, (sc, col, nm) in enumerate((("raw", ORANGE, "Raw score"), ("nullcal", BLUE, "NullCal"))):
+            v = [glm[m]["gc_ratio"][sc] for m in models]
+            ax.bar(x + (k - 0.5) * w, v, w - 0.03, color=col, label=nm)
+            for xx, vv in zip(x + (k - 0.5) * w, v):
+                ax.text(xx, vv + 0.03, f"{vv:.2f}", ha="center", fontsize=8, color=INK)
+        ax.axhline(1, color=INK2, lw=1, ls=":")
+        ax.set_xticks(x, [MODEL_NAMES.get(m, m) for m in models])
+        ax.set_ylabel("|score| ratio,\nGC-changing / GC-preserving")
+        ax.legend(frameon=False, fontsize=9)
+        fig.savefig(FIG / "figS2_gc_ratio.png"); plt.close(fig)
 
     # Fig 4: risk-coverage
-    fig, axs = plt.subplots(1, len(models), figsize=(2.4 * len(models), 2.6), sharey=True)
-    axs = np.atleast_1d(axs)
-    for ax, m in zip(axs, models):
-        rc = pd.read_csv(RES / f"risk_coverage_{m}.tsv", sep="\t")
-        for sc, col, nm in (("raw", ORANGE, "Raw"), ("nullcal", BLUE, "NullCal")):
-            r = rc[rc.score == sc]
-            ax.plot(r.coverage, r.precision_top10, "-o", color=col, ms=4, lw=2, label=nm)
-        ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
-        ax.set_xlabel("Coverage (fraction scored)")
-        ax.invert_xaxis()
-    axs[0].set_ylabel("Precision of top-10% calls")
-    axs[0].legend(frameon=False, fontsize=8)
-    fig.savefig(FIG / "fig5_risk_coverage.png"); plt.close(fig)
+    rc_models = [m for m in glm if (RES / f"risk_coverage_{m}.tsv").exists()]
+    if rc_models:
+        fig, axs = plt.subplots(1, len(rc_models), figsize=(2.4 * len(rc_models), 2.6), sharey=True)
+        axs = np.atleast_1d(axs)
+        for ax, m in zip(axs, rc_models):
+            rc = pd.read_csv(RES / f"risk_coverage_{m}.tsv", sep="\t")
+            for sc, col, nm in (("raw", ORANGE, "Raw"), ("nullcal", BLUE, "NullCal")):
+                r = rc[rc.score == sc]
+                ax.plot(r.coverage, r.precision_top10, "-o", color=col, ms=4, lw=2, label=nm)
+            ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
+            ax.set_xlabel("Coverage (fraction scored)")
+            ax.invert_xaxis()
+        axs[0].set_ylabel("Precision of top-10% calls")
+        axs[0].legend(frameon=False, fontsize=8)
+        fig.savefig(FIG / "fig5_risk_coverage.png"); plt.close(fig)
 
     # Fig 5: paired per-element AUROC
-    fig, axs = plt.subplots(1, len(models), figsize=(2.4 * len(models), 2.8), sharey=True)
-    axs = np.atleast_1d(axs)
-    for ax, m in zip(axs, models):
-        pe = pd.read_csv(RES / f"per_element_auroc_{m}.tsv", sep="\t")
-        for r in pe.itertuples():
-            ax.plot([0, 1], [r.raw, r.nullcal], color=BLUE if r.nullcal > r.raw else ORANGE, lw=1, alpha=0.7)
-        ax.set_xticks([0, 1], ["Raw", "NullCal"])
-        ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
-        ax.axhline(0.5, color=INK2, lw=1, ls=":")
-    axs[0].set_ylabel("Per-element AUROC")
-    fig.savefig(FIG / "fig3_paired_auroc.png"); plt.close(fig)
+    pe_models = [m for m in glm if (RES / f"per_element_auroc_{m}.tsv").exists()]
+    if pe_models:
+        fig, axs = plt.subplots(1, len(pe_models), figsize=(2.4 * len(pe_models), 2.8), sharey=True)
+        axs = np.atleast_1d(axs)
+        for ax, m in zip(axs, pe_models):
+            pe = pd.read_csv(RES / f"per_element_auroc_{m}.tsv", sep="\t")
+            for r in pe.itertuples():
+                ax.plot([0, 1], [r.raw, r.nullcal], color=BLUE if r.nullcal > r.raw else ORANGE, lw=1, alpha=0.7)
+            ax.set_xticks([0, 1], ["Raw", "NullCal"])
+            ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
+            ax.axhline(0.5, color=INK2, lw=1, ls=":")
+        axs[0].set_ylabel("Per-element AUROC")
+        fig.savefig(FIG / "fig3_paired_auroc.png"); plt.close(fig)
 print("figures:", sorted(p.name for p in FIG.glob("*.png")))

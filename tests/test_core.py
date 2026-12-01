@@ -348,3 +348,46 @@ def test_window_sweep_decays_order_share():
     all_rows = out[out.stratum == "all"].set_index("half_width")
     assert all_rows.loc[2, "part_order"] > 0.15
     assert all_rows.loc[10, "part_order"] < 0.05
+
+
+def test_recover_from_log_validates_and_merges(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from recover_from_log import recover_blocks
+
+    # 1. Reject diagnostic (<21 elements) and bare-NaN JSON
+    bad_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"caduceus_ph": {"n_elements": 3}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    assert recover_blocks(bad_log, tmp_path) == []
+    assert not (tmp_path / "glm_report.json").exists()
+
+    nan_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"hyena": {"n_elements": 21, "val": NaN}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    assert recover_blocks(nan_log, tmp_path) == []
+
+    # 2. Recover valid 21-element files and merge across two logs
+    good_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"hyena": {"n_elements": 21}}\n'
+        "--- END glm_report.json ---\n"
+        "--- BEGIN per_element_auroc_hyena.tsv ---\n"
+        "Element\traw\tnullcal\nHBB\t0.50\t0.51\n"
+        "--- END per_element_auroc_hyena.tsv ---\n"
+    )
+    written = recover_blocks(good_log, tmp_path)
+    assert set(written) == {"glm_report.json", "per_element_auroc_hyena.tsv"}
+
+    log2 = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"caduceus_ps": {"n_elements": 21}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    recover_blocks(log2, tmp_path)
+    import json
+    merged = json.loads((tmp_path / "glm_report.json").read_text())
+    assert set(merged.keys()) == {"hyena", "caduceus_ps"}
