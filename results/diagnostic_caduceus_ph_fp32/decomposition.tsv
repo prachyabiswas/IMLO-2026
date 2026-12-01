@@ -1,0 +1,4 @@
+stratum	n_elements	part_mono	part_di	part_tri	part_order
+all	3	0.9998859619112783	0.0	5.701904436081651e-05	5.701904436081651e-05
+gc_preserving	3	0.0	0.0	0.5	0.5
+gc_changing	3	1.0	0.0	0.0	0.0

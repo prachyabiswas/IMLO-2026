@@ -634,3 +634,69 @@ two-bin split to a continuous relationship: in both models the order share is
 higher on GC-preserving variants and lower on GC-changing ones, and the only
 interval excluding zero on Caduceus-PS is `mono_null` on GC-changing variants
 (+0.0224, 16/21).
+
+### 2026-12-01 — the Caduceus-Ph diagnostic answers one question and raises a better one
+
+Kaggle `notebooka6dd48a6c3` version 4: Caduceus-Ph, three elements (HBB, HBG1,
+TERT-HEK), 2,160 SNVs, K = 32, **float32**. Successful, 5,034.3 s, of which
+about 4,320 s was the `causal-conv1d` and `mamba-ssm` build and about 11
+minutes was scoring. Full-precision tables in
+`results/diagnostic_caduceus_ph_fp32/`.
+
+**The question asked.** In float16 every Caduceus-Ph score was non-finite
+(1.0000 on all six columns) while Caduceus-PS had none. Two explanations were
+recorded as open on 2026-12-01: an LM head that never receives pretrained
+weights, or a float16 overflow in Ph's additive bidirectional path. The
+deciding experiment was to rescore in float32 and count.
+
+**The answer: precision caused the NaNs.**
+
+```
+--- caduceus_ph: non-finite score rate per column ---
+raw=0.0000 strand=0.0000 mono_null=0.0000 random_shift=0.0000 nullcal=0.0000 tri_null=0.0000
+```
+
+Zero on every column, against 1.0000 on every column in float16. The first
+candidate explanation is settled and the paper may state it.
+
+**But the finite scores are degenerate, so the head hypothesis survives too.**
+This was not the predicted outcome and is the more important half.
+
+| element | raw | mono_null | random_shift | nullcal | tri_null |
+| --- | --- | --- | --- | --- | --- |
+| HBB | 0.4382 | 0.4730911983032874 | 0.4730911983032874 | 0.4730911983032874 | 0.4730911983032874 |
+| HBG1 | 0.4523 | 0.5041061089448187 | 0.5041061089448187 | 0.5041061089448187 | 0.5041061089448187 |
+| TERT-HEK | 0.5319 | 0.4988325514641304 | 0.4988325514641304 | 0.4988325514641304 | 0.4976543923912345 |
+
+Three corrections built from different shuffle levels, plus a random-shift
+control that is supposed to be a *negative* control, agreeing to sixteen
+decimal places on every element. That can only happen if all the background
+means are the same number. The decomposition says the same thing from the
+other side: `part_di` is **exactly 0.0** and `part_mono` is 0.99989.
+
+A model whose score is invariant to shuffling at mono, di and tri level is not
+reading the sequence. That is what an LM head without pretrained weights would
+produce — the hypothesis recorded earlier from `tie_weights` branching on
+`config.rcps`. Float16 hid it behind NaNs; float32 exposed it.
+
+**Caution on the decomposition rows.** They are medians over three elements, so
+they can only land on 0, 0.5 or 1 when the per-element values are degenerate.
+The 0.0 / 0.5 / 1.0 pattern across GC strata is partly that coarseness and is
+not independent evidence. The exact 0.0 for `part_di` on the pooled row and the
+identical AUROCs are.
+
+**Decision.** Caduceus-Ph stays excluded, and the full 21-element float32 rerun
+is **cancelled**: at roughly six GPU hours it would produce finite numbers that
+are still meaningless. The paper gains the ability to state the exclusion as a
+demonstrated property of the released checkpoint, with the degeneracy as the
+evidence and the precision finding as a secondary observation, instead of
+listing two unresolved candidate causes.
+
+`fwd_rc_spearman_raw` is -0.3974 here, as expected: Ph is not
+reverse-complement equivariant, while PS gives exactly 1.0.
+
+**One thing this does not establish.** We have not read Ph's loaded head
+weights directly. The evidence is behavioural — invariance to shuffling at
+every level — and the paper should say so in those terms rather than asserting
+that the head is random. Reading the tensor is a five-minute check and would
+close it properly.

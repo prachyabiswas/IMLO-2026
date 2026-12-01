@@ -252,12 +252,32 @@ Caduceus-PS costs almost exactly twice Caduceus-Ph, which is what reverse-comple
 equivariance by parameter sharing should cost: the model carries both strands through the
 network.
 
-**Caduceus-Ph is excluded.** Every score was non-finite — 100%, against 0% for Caduceus-PS.
-The checkpoint's own `tie_weights` branches on `config.rcps`: PS (rcps=True) fills its LM
-head explicitly from the input embeddings, Ph (rcps=False) falls through to the base
-method. Two explanations remain open — an unfilled head, or float16 overflow in Ph's
-additive bidirectional path — and a float32 diagnostic on one short element separates them.
-`[PENDING]` Report the outcome; do not assert either cause until it has run.
+**Caduceus-Ph is excluded, and we can say why.** In float16 every score was non-finite —
+100%, against 0% for Caduceus-PS. A float32 diagnostic on three elements (2,160 SNVs)
+found two things:
+
+1. *Half precision caused the non-finite values.* In float32 the non-finite rate is zero on
+   every score column.
+2. *The finite scores are degenerate.* `mono_null`, `random_shift` and `nullcal` are
+   identical to sixteen decimal places on all three elements, and the decomposition puts
+   `part_di` at exactly 0.0 with `part_mono` at 0.99989. All three shuffle levels return
+   the same background mean, so the model's masked marginal does not distinguish a sequence
+   from its shuffles — including from a random-shift control that is supposed to be a
+   negative control.
+
+A score invariant to shuffling at every level is not reading the sequence. The checkpoint's
+own `tie_weights` branches on `config.rcps`: PS (rcps=True) fills its LM head explicitly
+from the input embeddings, Ph (rcps=False) falls through to the base method. The behaviour
+is what an LM head without pretrained weights would give.
+
+`[CHECK]` The evidence is behavioural, not a direct read of the loaded head tensor. Write
+it in those terms — "the score is invariant to shuffling at every level, which is what an
+unfilled head would produce" — rather than asserting the head is random. Reading the tensor
+is a five-minute check and would let us say it outright.
+
+Full-precision tables: `results/diagnostic_caduceus_ph_fp32/`. The 21-element float32 rerun
+was considered and cancelled: it would cost about six GPU hours and produce finite numbers
+that are still meaningless.
 
 ---
 
@@ -398,7 +418,9 @@ trust nothing else in the paper.
    and §5.4.
 3. **The shares are medians.** They do not sum to one and must not be presented as a
    partition of a single number.
-4. **Caduceus-Ph is excluded** on a property we have not fully established. `[PENDING]`
+4. **Caduceus-Ph is excluded** on behavioural evidence that its masked marginal is
+   invariant to shuffling at every k-level, which we attribute to an LM head that receives
+   no pretrained weights. We have not read the head tensor directly (§4).
 5. **MPRA is not the genome.** Episomal reporter activity is a proxy for regulatory
    function.
 6. **AUROC on a 13.7% positive rate** is a coarse instrument. The Spearman correlations

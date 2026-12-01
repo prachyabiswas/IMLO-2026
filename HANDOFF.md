@@ -80,7 +80,8 @@ Priority 1 is submission-blocking. Priority 2 raises the grade. Priority 3 only 
 | T4 | Figures 3–5 | Siddhartha | 1 | PNGs in `figures/`, regenerable by one command |
 | T5 | Per-element predictive test | Prachya | 1 | Pre-registered first, then run; result reported either way |
 | T6 | Window sensitivity sweep | Prachya | 2 | Order share plotted against `w`; §3.3 caveat answered |
-| T7 | Caduceus-Ph float32 diagnostic | Prachya | 2 | Cause identified; §4 `[PENDING]` resolved |
+| T7 | ~~Caduceus-Ph float32 diagnostic~~ | Prachya | — | **Done.** See below; the 21-element rerun is cancelled. |
+| T7b | Read Ph's loaded `lm_head` tensor | Prachya | 3 | Five-minute check; turns behavioural evidence into a direct statement |
 | T8 | Two literature checks | Apurbo | 2 | Both `[CHECK]` markers resolved with citations |
 | T9 | PDF build and submission | Prachya | 1 | PDF renders, under the page limit, submitted before 7 Dec 5:59 pm |
 | T10 | Nucleotide Transformer 500M run | Prachya | 3 | Only if T5–T7 are finished |
@@ -187,19 +188,29 @@ Plot order share against `w`.
 This turns a weakness into a result: the curve estimates how far the model's variant-level
 context actually reaches, which is a quantity nobody has reported.
 
-## T7 — Caduceus-Ph float32 diagnostic (Prachya)
+## T7 — Caduceus-Ph float32 diagnostic — DONE
 
-Score Caduceus-Ph on one short element (HBB, L = 187) in float32 and count non-finite
-values.
+Ran as `notebooka6dd48a6c3` version 4 on three elements. The answer was **both** candidate
+causes, not one:
 
-- **Non-finite rate 0.00** → the cause was half precision. Ph is recoverable; a full fp32
-  rerun costs about 6 hours and gives a third model.
-- **Non-finite rate 1.00** → the cause is the LM head. Ph stays excluded, but on a known
-  property of the released checkpoint rather than an unexplained failure, which is a
-  sentence we can defend.
+- **Half precision caused the non-finite scores.** In float32 the rate is 0.0000 on every
+  column, against 1.0000 in float16.
+- **But the finite scores are degenerate.** `mono_null`, `random_shift` and `nullcal` agree
+  to sixteen decimal places on every element, and `part_di` is exactly 0.0. All shuffle
+  levels return the same background, so the model does not distinguish a sequence from its
+  shuffles. That is what an LM head with no pretrained weights would do.
 
-Either outcome resolves the `[PENDING]` in §4. Scoring takes about three minutes; the
-`mamba-ssm` build takes about 75 minutes first.
+**The 21-element float32 rerun is cancelled.** Six GPU hours for finite numbers that are
+still meaningless is not a trade worth making. That compute is better spent on T6.
+
+Details: `results/diagnostic_caduceus_ph_fp32/README.md` and `predictions.md`.
+
+## T7b — read Ph's `lm_head` tensor (Prachya, optional)
+
+Our evidence that the head is unfilled is behavioural, not direct. Loading the checkpoint
+and looking at `lm_head.weight` — its norm, or whether it matches the input embeddings the
+way PS's does — would let the paper state the cause outright instead of describing the
+symptom. Five minutes on CPU. Low priority, high tidiness.
 
 ## T8 — Literature checks (Apurbo)
 
@@ -222,9 +233,9 @@ slack.
 
 ## If time runs short
 
-Cut in this order: T10 first, then T6, then T7. **Never cut T1, T2, T3 or T9.** A paper with
-two models and honest limitations beats a paper with three models and rushed prose, because
-the writing is what the judges actually read.
+Cut in this order: T10 first, then T7b, then T6. **Never cut T1, T2, T3 or T9.** A paper
+with two models and honest limitations beats a paper with three models and rushed prose,
+because the writing is what the judges actually read.
 
 ## Questions
 
