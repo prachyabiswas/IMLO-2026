@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from nullcal.data import PRIMARY_ELEMENTS  # noqa: E402
 from nullcal.decompose import PART_COLUMNS  # noqa: E402
 from nullcal.evaluate import (  # noqa: E402
-    decomposition_shares, fdr_table, gc_ratio, per_element, precision_at_top,
-    risk_coverage, summarize, summarize_by_gc,
+    decomposition_shares, fdr_table, gc_ratio, p11_composition_vs_gain,
+    per_element, precision_at_top, risk_coverage, summarize, summarize_by_gc,
 )
 from nullcal.nullcal import variant_scores  # noqa: E402
 
@@ -72,6 +72,12 @@ for mdir in sorted((res / "deltas").glob("*")):
     fdr = fdr_table(df, SCORES, ref="raw")
     fdr.to_csv(res / f"fdr_{model}.tsv", sep="\t", index=False)
     F = fdr.set_index(["stratum", "score"])
+
+    # Pre-registered P11: does composition share predict where calibration helps?
+    p11_el, p11_sum = p11_composition_vs_gain(df)
+    p11_el.to_csv(res / f"p11_elements_{model}.tsv", sep="\t", index=False)
+    p11_sum.to_csv(res / f"p11_summary_{model}.tsv", sep="\t", index=False)
+    P11 = p11_sum.set_index("stratum") if not p11_sum.empty else pd.DataFrame()
 
     # Proposal 4: how far up the k-hierarchy the score is explained
     shares = decomposition_shares(df)
@@ -140,6 +146,12 @@ for mdir in sorted((res / "deltas").glob("*")):
             # P10 (Proposal 4): most of a gLM's variant signal is explained at
             # or below the trinucleotide level.
             "P10_part_order_share_lt_0.25": bool(sh_all["part_order"] < 0.25),
+            # P11 (2026-12-01): composition share predicts d_auroc across 21 elements
+            "P11_rho_order_vs_d_auroc": (
+                None if ("all" not in P11.index or pd.isna(P11.loc["all", "spearman_rho_order_vs_d"]))
+                else round(float(P11.loc["all", "spearman_rho_order_vs_d"]), 4)
+            ),
+            "P11_order_vs_d_auroc_le_neg0.3": bool("all" in P11.index and P11.loc["all", "p11_pass"]),
         },
     }
     print(f"\n=== {model}: {n_el} elements, {len(df)} SNVs")

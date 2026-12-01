@@ -18,7 +18,10 @@ from nullcal.cost import (  # noqa: E402
 )
 from nullcal.data import read_fasta  # noqa: E402
 from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
-from nullcal.evaluate import benjamini_hochberg, fdr_table, per_element, summarize_by_gc  # noqa: E402
+from nullcal.evaluate import (  # noqa: E402
+    benjamini_hochberg, fdr_table, p11_composition_vs_gain, per_element,
+    summarize_by_gc,
+)
 from nullcal.nullcal import element_deltas, variant_scores  # noqa: E402
 from nullcal.scorers import CompositionMockScorer, KmerMaskedScorer  # noqa: E402
 from nullcal.shuffle import (  # noqa: E402
@@ -28,6 +31,7 @@ from nullcal.shuffle import (  # noqa: E402
 from nullcal.synthetic import (  # noqa: E402
     MotifCompositionMockScorer, evaluate_synthetic_suite, score_synthetic_suite,
 )
+from nullcal.window_sweep import LocalContextMockScorer, run_window_sweep  # noqa: E402
 
 SEQS = read_fasta(ROOT / "data" / "elements.fa")
 SNV = pd.read_csv(ROOT / "data" / "variants.tsv", sep="\t")
@@ -300,3 +304,47 @@ def test_synthetic_suite_scoring_and_palindrome_identity():
     assert rep["motif_vs_scrambled_q05_hits_nullcal"] == 4
     assert rep["ebox_palindrome_max_abs_diff"] == 0.0
     assert {"qval_bh"}.issubset(summ.columns)
+
+
+def test_p11_composition_predicts_gain():
+    # Construct 4 elements where element order share monotonically drops while gain rises
+    els = ["F9", "HBB", "HBG1", "LDLR"]
+    sub = SNV[SNV.Element.isin(els)].copy()
+    sub["raw"] = 0.0
+    sub["nullcal"] = 0.0
+    sub["part_mono"] = 0.0
+    sub["part_di"] = 0.0
+    sub["part_tri"] = 0.0
+    sub["part_order"] = 0.0
+    for idx, el in enumerate(els):
+        m = sub.Element == el
+        order_w = 0.9 - 0.25 * idx        # drops across elements: 0.9, 0.65, 0.4, 0.15
+        sub.loc[m, "part_order"] = order_w
+        sub.loc[m, "part_di"] = 1.0 - order_w
+        # nullcal gain improves monotonically as composition share rises
+        if idx >= 1:
+            frac_good = 0.25 * idx
+            func_mask = m & (sub.functional == 1)
+            n_flip = int(round(frac_good * func_mask.sum()))
+            flip_idx = sub.index[func_mask][:n_flip]
+            sub.loc[flip_idx, "nullcal"] = 2.0
+    el_df, sum_df = p11_composition_vs_gain(sub)
+    assert len(el_df[el_df.stratum == "all"]) == 4
+    row_all = sum_df[sum_df.stratum == "all"].iloc[0]
+    assert row_all["spearman_rho_order_vs_d"] < -0.8
+    assert bool(row_all["p11_pass"]) is True
+
+
+def test_window_sweep_decays_order_share():
+    out = run_window_sweep(
+        LocalContextMockScorer(radius=6),
+        SEQS,
+        SNV,
+        elements=("HBB",),
+        widths=(2, 10),
+        K=4,
+        seed=1,
+    )
+    all_rows = out[out.stratum == "all"].set_index("half_width")
+    assert all_rows.loc[2, "part_order"] > 0.15
+    assert all_rows.loc[10, "part_order"] < 0.05

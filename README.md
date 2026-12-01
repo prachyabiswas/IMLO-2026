@@ -150,6 +150,7 @@ src/nullcal/
   evaluate.py           per-element metrics, bootstrap, BH FDR, GC strata, abstention
   cost.py               Proposal 3: GPU-second scaling, cloud cost estimates, decision rule
   synthetic.py          synthetic probe suite whole-sequence scoring and BH evaluation
+  window_sweep.py       fixed-window sensitivity sweep (`w`) for context reach
   data.py               loading, element reconstruction, primary-experiment choices
 scripts/
   00_smoke_test.py      model check, K chosen by measurement, run-time estimate
@@ -157,6 +158,8 @@ scripts/
   06_figure_decomposition.py   headline figures, runs from committed data alone
   07_cost_and_decision_rule.py   Proposal 3 cost table and decision rule JSON/TSV
   08_score_synthetic.py          score and evaluate the 2,210-seq synthetic suite
+  09_p11_composition_vs_gain.py  test P11 (composition share vs d_auroc across elements)
+  10_window_sweep.py             sweep fixed window half-width w across elements
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py

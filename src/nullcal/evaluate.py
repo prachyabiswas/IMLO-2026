@@ -284,3 +284,74 @@ def risk_coverage(df: pd.DataFrame, score: str, conf: str, grid=None) -> pd.Data
         out.append({"abstain_frac": q, "coverage": acc.mean(),
                     "precision_top10": precision_at_top(df, score, acc)})
     return pd.DataFrame(out)
+
+
+def p11_composition_vs_gain(
+    df: pd.DataFrame,
+    score: str = "nullcal",
+    ref: str = "raw",
+    strata: tuple[str, ...] = GC_STRATA,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Pre-registered P11: test across elements whether per-element composition
+    share (1 - part_order) predicts where calibration helps (d_auroc = score - ref).
+
+    Returns (per_element_df, summary_df). P11 expects Spearman rho(part_order, d_auroc)
+    <= -0.3 across the 21 elements (equivalently rho(comp_share, d_auroc) >= +0.3).
+    """
+    from .decompose import PART_COLUMNS, explained_fraction
+
+    el_rows = []
+    sum_rows = []
+    for st in strata:
+        d = gc_stratum(df, st).reset_index(drop=True)
+        if d.empty or d.Element.nunique() < 2:
+            continue
+        pe_sc = per_element(d, score).set_index("Element")
+        pe_rf = per_element(d, ref).set_index("Element")
+        cur_rows = []
+        for el, g in d.groupby("Element"):
+            ef = explained_fraction({c: g[c].to_numpy() for c in PART_COLUMNS})
+            comp_share = ef["part_mono"] + ef["part_di"] + ef["part_tri"]
+            auc_sc = float(pe_sc.loc[el, "auroc"])
+            auc_rf = float(pe_rf.loc[el, "auroc"])
+            row = {
+                "stratum": st,
+                "Element": el,
+                "n": len(g),
+                "auroc_ref": auc_rf,
+                "auroc_score": auc_sc,
+                "d_auroc": auc_sc - auc_rf,
+                "part_mono": ef["part_mono"],
+                "part_di": ef["part_di"],
+                "part_tri": ef["part_tri"],
+                "part_order": ef["part_order"],
+                "composition_share": comp_share,
+            }
+            cur_rows.append(row)
+            el_rows.append(row)
+
+        edf = pd.DataFrame(cur_rows).dropna(subset=["d_auroc", "part_order", "composition_share"])
+        if len(edf) >= 3 and edf["part_order"].std() > 0 and edf["d_auroc"].std() > 0:
+            sp_ord = spearmanr(edf["part_order"], edf["d_auroc"])
+            sp_cmp = spearmanr(edf["composition_share"], edf["d_auroc"])
+            rho_ord, p_ord = float(sp_ord.statistic), float(sp_ord.pvalue)
+            rho_cmp, p_cmp = float(sp_cmp.statistic), float(sp_cmp.pvalue)
+        else:
+            rho_ord, p_ord, rho_cmp, p_cmp = np.nan, np.nan, np.nan, np.nan
+
+        sum_rows.append({
+            "stratum": st,
+            "n_elements": int(len(edf)),
+            "spearman_rho_order_vs_d": rho_ord,
+            "spearman_pval_order": p_ord,
+            "spearman_rho_comp_vs_d": rho_cmp,
+            "spearman_pval_comp": p_cmp,
+            "p11_pass": bool(np.isfinite(rho_ord) and rho_ord <= -0.3),
+        })
+
+    el_df = pd.DataFrame(el_rows)
+    sum_df = pd.DataFrame(sum_rows)
+    if not sum_df.empty:
+        sum_df["spearman_qval_order"] = benjamini_hochberg(sum_df["spearman_pval_order"].to_numpy(float))
+        sum_df["spearman_qval_comp"] = benjamini_hochberg(sum_df["spearman_pval_comp"].to_numpy(float))
+    return el_df, sum_df
