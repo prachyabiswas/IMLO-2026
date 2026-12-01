@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from nullcal.composition import composition_scores  # noqa: E402
 from nullcal.data import ORIENTATION_PAIR, PRIMARY_ELEMENTS, REPLICATE_PAIRS, read_fasta  # noqa: E402
-from nullcal.evaluate import bootstrap_median, per_element, summarize  # noqa: E402
+from nullcal.evaluate import bootstrap_median, fdr_table, per_element, summarize  # noqa: E402
 
 out = ROOT / "results"
 seqs = read_fasta(ROOT / "data" / "elements.fa")
@@ -29,8 +29,12 @@ comp.to_csv(out / "composition_scores.tsv", sep="\t", index=False)
 cols = ["comp_gc", "comp_cpg", "comp_markov0", "comp_markov1", "comp_markov2"]
 s = summarize(comp, cols)
 s.to_csv(out / "composition_summary.tsv", sep="\t", index=False)
+comp_fdr = fdr_table(comp, cols)
+comp_fdr.to_csv(out / "composition_fdr.tsv", sep="\t", index=False)
 print("Composition-only baselines (median per-element AUROC [95% CI], Spearman):")
 print(s.round(3).to_string(index=False))
+print("\nComposition baselines BH FDR (q < 0.05 across elements / strata):")
+print(comp_fdr.to_string(index=False))
 
 # 2. How often are functional variants GC-changing? -----------------------
 tab = (prim[prim.functional >= 0].assign(gcchg=lambda d: d.gc_change != 0)

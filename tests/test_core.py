@@ -14,6 +14,7 @@ from itertools import permutations  # noqa: E402
 
 from nullcal.data import read_fasta  # noqa: E402
 from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
+from nullcal.evaluate import benjamini_hochberg, fdr_table, per_element, summarize_by_gc  # noqa: E402
 from nullcal.nullcal import element_deltas, variant_scores  # noqa: E402
 from nullcal.scorers import CompositionMockScorer, KmerMaskedScorer  # noqa: E402
 from nullcal.shuffle import (  # noqa: E402
@@ -216,3 +217,36 @@ def test_half_width_below_the_minimum_is_refused():
     s = "".join(rng_seq(60))
     with pytest.raises(ValueError):
         matched_background(s, 30, np.random.default_rng(0), "tri", half_width=1)
+
+
+def test_benjamini_hochberg_exact_and_nan_safe():
+    p = np.array([0.04, 0.01, np.nan, 0.03, 0.50])
+    q = benjamini_hochberg(p)
+    # 4 finite p-values: sorted [0.01, 0.03, 0.04, 0.50]
+    # raw BH: [4*0.01/1=0.04, 4*0.03/2=0.06, 4*0.04/3=0.05333..., 4*0.50/4=0.50]
+    # reverse cummin: [0.04, 0.05333..., 0.05333..., 0.50]
+    assert np.isnan(q[2])
+    assert np.allclose(q[[1, 3, 0, 4]], [0.04, 0.16 / 3, 0.16 / 3, 0.50])
+    assert np.all((q[np.isfinite(q)] >= 0) & (q[np.isfinite(q)] <= 1))
+
+
+def test_per_element_and_fdr_table():
+    sub = SNV[SNV.Element.isin(["F9", "HBB", "HBG1"])].copy()
+    sub["s_zero"] = 0.0
+    sub["s_same"] = 0.0
+    # s_signal tracks true label strongly on every element
+    sub["s_signal"] = np.where(sub.functional == 1, 2.0, 0.1)
+
+    pe = per_element(sub, "s_signal")
+    assert {"auroc_pval", "auroc_qval", "spearman_pval", "spearman_qval"}.issubset(pe.columns)
+    assert (pe["auroc_qval"] >= pe["auroc_pval"] - 1e-12).all()
+    assert (pe["auroc_qval"] < 0.05).all()
+
+    sgc = summarize_by_gc(sub, ["s_zero", "s_same", "s_signal"], ref="s_zero")
+    assert {"p_vs_ref", "q_vs_ref"}.issubset(sgc.columns)
+    assert np.isnan(sgc.loc[sgc.score == "s_zero", "q_vs_ref"]).all()
+    assert np.allclose(sgc.loc[sgc.score == "s_same", "p_vs_ref"], 1.0)
+
+    ft = fdr_table(sub, ["s_zero", "s_signal"], ref="s_zero")
+    assert {"n_auroc_p_lt_05", "n_auroc_fdr_within", "n_auroc_fdr_global", "q_vs_ref"}.issubset(ft.columns)
+    assert (ft.loc[ft.score == "s_signal", "n_auroc_fdr_global"] == 3).all()

@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from nullcal.data import PRIMARY_ELEMENTS  # noqa: E402
 from nullcal.decompose import PART_COLUMNS  # noqa: E402
 from nullcal.evaluate import (  # noqa: E402
-    decomposition_shares, gc_ratio, per_element, precision_at_top, risk_coverage,
-    summarize, summarize_by_gc,
+    decomposition_shares, fdr_table, gc_ratio, per_element, precision_at_top,
+    risk_coverage, summarize, summarize_by_gc,
 )
 from nullcal.nullcal import variant_scores  # noqa: E402
 
@@ -68,6 +68,11 @@ for mdir in sorted((res / "deltas").glob("*")):
     summ_gc.to_csv(res / f"summary_by_gc_{model}.tsv", sep="\t", index=False)
     G = summ_gc.set_index(["stratum", "score"])
 
+    # Benjamini-Hochberg FDR across elements, scores, and GC strata
+    fdr = fdr_table(df, SCORES, ref="raw")
+    fdr.to_csv(res / f"fdr_{model}.tsv", sep="\t", index=False)
+    F = fdr.set_index(["stratum", "score"])
+
     # Proposal 4: how far up the k-hierarchy the score is explained
     shares = decomposition_shares(df)
     shares.to_csv(res / f"decomposition_{model}.tsv", sep="\t", index=False)
@@ -102,6 +107,12 @@ for mdir in sorted((res / "deltas").glob("*")):
                         for st in summ_gc.stratum.unique()},
         "d_auroc_by_gc": {st: {s: round(float(G.d_auroc[st, s]), 4) for s in SCORES}
                           for st in summ_gc.stratum.unique()},
+        "fdr_q_vs_ref": {st: {s: (None if pd.isna(F.q_vs_ref[st, s]) else round(float(F.q_vs_ref[st, s]), 4))
+                              for s in SCORES if (st, s) in F.index}
+                         for st in fdr.stratum.unique()},
+        "fdr_auroc_elements_q05": {st: {s: int(F.n_auroc_fdr_global[st, s])
+                                        for s in SCORES if (st, s) in F.index}
+                                   for st in fdr.stratum.unique()},
         "decomposition_shares": {c: round(float(sh_all[c]), 4) for c in PART_COLUMNS},
         "gc_ratio": {k: round(v, 3) for k, v in ratios.items()},
         "fwd_rc_spearman_raw": round(float(fr), 4), "strand_sym_rel_gap": round(sym_gap, 5),
@@ -137,6 +148,8 @@ for mdir in sorted((res / "deltas").glob("*")):
     print(summ_gc.round(3).to_string(index=False))
     print("\nk-level decomposition (share of total |score|):")
     print(shares.round(3).to_string(index=False))
+    print("\nBenjamini-Hochberg FDR summary:")
+    print(fdr.round(4).to_string(index=False))
     print("GC ratio:", report[model]["gc_ratio"], " fwd/RC rho:", round(fr, 3))
     print(f"abstain |z|<1: coverage {cov:.2f}; precision@10% nullcal {p_nc:.3f} vs raw(same cov) {p_raw_cov:.3f}")
 

@@ -1,10 +1,42 @@
-"""Per-element metrics, element-level bootstrap, and abstention curves."""
+"""Per-element metrics, element-level bootstrap, BH FDR, and abstention curves."""
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
+from scipy.stats import mannwhitneyu, spearmanr, wilcoxon
 from sklearn.metrics import roc_auc_score
+
+
+def benjamini_hochberg(pvals) -> np.ndarray:
+    """Benjamini-Hochberg step-up FDR adjustment (q-values), preserving NaNs."""
+    p = np.asarray(pvals, dtype=float)
+    q = np.full(p.shape, np.nan, dtype=float)
+    ok = np.isfinite(p)
+    m = int(ok.sum())
+    if m == 0:
+        return q
+    pf = np.clip(p[ok], 0.0, 1.0)
+    order = np.argsort(pf, kind="mergesort")
+    ranked = pf[order]
+    ranks = np.arange(1, m + 1, dtype=float)
+    adj = ranked * m / ranks
+    # enforce monotonicity from largest p-value down to smallest
+    adj = np.minimum.accumulate(adj[::-1])[::-1]
+    adj = np.clip(adj, 0.0, 1.0)
+    qf = np.empty(m, dtype=float)
+    qf[order] = adj
+    q[ok] = qf
+    return q
+
+
+def _wilcoxon_pval(diff: np.ndarray) -> float:
+    d = np.asarray(diff, dtype=float)
+    d = d[np.isfinite(d)]
+    if len(d) < 2:
+        return np.nan
+    if np.all(d == 0):
+        return 1.0
+    return float(wilcoxon(d, alternative="two-sided").pvalue)
 
 
 def _tiebreak(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
@@ -12,8 +44,9 @@ def _tiebreak(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
 
 
 def per_element(df: pd.DataFrame, score: str, seed: int = 0) -> pd.DataFrame:
-    """AUROC (functional vs non-functional, ranking by |score|) and Spearman of
-    |score| with |effect|, one row per element."""
+    """AUROC (functional vs non-functional, ranking by |score|), Spearman of
+    |score| with |effect|, two-sided p-values, and BH-adjusted q-values across
+    elements."""
     rng = np.random.default_rng(seed)
     rows = []
     for e, g in df.groupby("Element"):
@@ -26,14 +59,28 @@ def per_element(df: pd.DataFrame, score: str, seed: int = 0) -> pd.DataFrame:
         s = _tiebreak(np.abs(raw), rng)
         lab = g.functional.to_numpy()
         m = (lab >= 0) & ok
-        auc = roc_auc_score(lab[m], s[m]) if 0 < lab[m].sum() < m.sum() else np.nan
+        if 0 < lab[m].sum() < m.sum():
+            auc = roc_auc_score(lab[m], s[m])
+            auc_p = float(mannwhitneyu(s[m][lab[m] == 1], s[m][lab[m] == 0],
+                                       alternative="two-sided").pvalue)
+        else:
+            auc, auc_p = np.nan, np.nan
         eff = g.effect.abs().to_numpy(float)
         f = ok & np.isfinite(eff)
-        rho = spearmanr(s[f], eff[f]).statistic if f.sum() > 2 else np.nan
-        rows.append({"Element": e, "auroc": auc, "spearman_abs": rho, "n": len(g),
+        if f.sum() > 2:
+            sp = spearmanr(s[f], eff[f])
+            rho, sp_p = float(sp.statistic), float(sp.pvalue)
+        else:
+            rho, sp_p = np.nan, np.nan
+        rows.append({"Element": e, "auroc": auc, "auroc_pval": auc_p,
+                     "spearman_abs": rho, "spearman_pval": sp_p, "n": len(g),
                      "n_func": int((lab == 1).sum()),
                      "n_bad": int((~ok).sum()), "frac_bad": float((~ok).mean())})
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    if not out.empty:
+        out["auroc_qval"] = benjamini_hochberg(out["auroc_pval"].to_numpy(float))
+        out["spearman_qval"] = benjamini_hochberg(out["spearman_pval"].to_numpy(float))
+    return out
 
 
 def bootstrap_median(x: np.ndarray, n_boot: int = 2000, seed: int = 0) -> tuple[float, float, float]:
@@ -45,7 +92,8 @@ def bootstrap_median(x: np.ndarray, n_boot: int = 2000, seed: int = 0) -> tuple[
 
 def summarize(df: pd.DataFrame, scores: list[str], ref: str | None = None) -> pd.DataFrame:
     """Median per-element AUROC / Spearman with 95% element-bootstrap CI.
-    If `ref` is given, also the paired median difference vs `ref`."""
+    If `ref` is given, also the paired median difference, Wilcoxon p-value,
+    and BH-adjusted q-value vs `ref`."""
     rows = []
     base = per_element(df, ref).set_index("Element") if ref else None
     for sc in scores:
@@ -54,11 +102,17 @@ def summarize(df: pd.DataFrame, scores: list[str], ref: str | None = None) -> pd
         row = {"score": sc, "auroc": a[0], "auroc_lo": a[1], "auroc_hi": a[2],
                "spearman": r[0], "spearman_lo": r[1], "spearman_hi": r[2]}
         if base is not None:
-            d = bootstrap_median((pe.auroc - base.auroc).to_numpy())
+            diff = (pe.auroc - base.auroc).to_numpy()
+            d = bootstrap_median(diff)
+            p_val = np.nan if sc == ref else _wilcoxon_pval(diff)
             row.update({"d_auroc": d[0], "d_lo": d[1], "d_hi": d[2],
-                        "wins": int(((pe.auroc - base.auroc) > 0).sum())})
+                        "wins": int(((pe.auroc - base.auroc) > 0).sum()),
+                        "p_vs_ref": p_val})
         rows.append(row)
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    if base is not None and not out.empty:
+        out["q_vs_ref"] = benjamini_hochberg(out["p_vs_ref"].to_numpy(float))
+    return out
 
 
 GC_STRATA = ("all", "gc_preserving", "gc_changing")
@@ -93,7 +147,8 @@ def summarize_by_gc(df: pd.DataFrame, scores: list[str], ref: str | None = None,
     """`summarize` run inside each GC stratum, stacked with a `stratum` column.
 
     The pre-registered primary comparison is the two single-stratum rows; the
-    pooled row is kept for reference and is not the headline.
+    pooled row is kept for reference and is not the headline. When `ref` is
+    provided, `q_vs_ref` is BH-adjusted across the full (stratum, score) family.
     """
     out = []
     for st in strata:
@@ -104,7 +159,63 @@ def summarize_by_gc(df: pd.DataFrame, scores: list[str], ref: str | None = None,
         s.insert(0, "stratum", st)
         s.insert(1, "n", len(d))
         out.append(s)
-    return pd.concat(out, ignore_index=True)
+    res = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+    if not res.empty and "p_vs_ref" in res.columns:
+        res["q_vs_ref"] = benjamini_hochberg(res["p_vs_ref"].to_numpy(float))
+    return res
+
+
+def fdr_table(df: pd.DataFrame, scores: list[str], ref: str | None = None,
+              strata: tuple[str, ...] = GC_STRATA, alpha: float = 0.05) -> pd.DataFrame:
+    """Benjamini-Hochberg FDR summary across elements, scores, and GC strata.
+
+    Reports per-(stratum, score) counts of elements passing raw p < alpha,
+    within-score BH FDR (21 elements), and global BH FDR across all
+    (stratum, score, element) tests. If `ref` is given, includes paired
+    Wilcoxon p-values and BH-adjusted q-values vs `ref`.
+    """
+    records = []
+    pe_frames = []
+    for st in strata:
+        d = gc_stratum(df, st).reset_index(drop=True)
+        if d.empty or d.Element.nunique() < 2:
+            continue
+        base = per_element(d, ref).set_index("Element") if ref else None
+        for sc in scores:
+            pe = per_element(d, sc)
+            pe["stratum"] = st
+            pe["score"] = sc
+            pe_frames.append(pe)
+            row = {
+                "stratum": st,
+                "score": sc,
+                "n_elements": int(pe["auroc"].notna().sum()),
+                "n_auroc_p_lt_05": int((pe["auroc_pval"] < alpha).sum()),
+                "n_auroc_fdr_within": int((pe["auroc_qval"] < alpha).sum()),
+                "n_spearman_p_lt_05": int((pe["spearman_pval"] < alpha).sum()),
+                "n_spearman_fdr_within": int((pe["spearman_qval"] < alpha).sum()),
+            }
+            if base is not None:
+                pe_idx = pe.set_index("Element")
+                row["p_vs_ref"] = np.nan if sc == ref else _wilcoxon_pval((pe_idx.auroc - base.auroc).to_numpy())
+            records.append(row)
+
+    out = pd.DataFrame(records)
+    if out.empty:
+        return out
+
+    all_pe = pd.concat(pe_frames, ignore_index=True)
+    all_pe["auroc_qval_global"] = benjamini_hochberg(all_pe["auroc_pval"].to_numpy(float))
+    all_pe["spearman_qval_global"] = benjamini_hochberg(all_pe["spearman_pval"].to_numpy(float))
+    glob = all_pe.groupby(["stratum", "score"], sort=False).agg(
+        n_auroc_fdr_global=("auroc_qval_global", lambda s: int((s < alpha).sum())),
+        n_spearman_fdr_global=("spearman_qval_global", lambda s: int((s < alpha).sum())),
+    ).reset_index()
+    out = out.merge(glob, on=["stratum", "score"], how="left")
+
+    if "p_vs_ref" in out.columns:
+        out["q_vs_ref"] = benjamini_hochberg(out["p_vs_ref"].to_numpy(float))
+    return out
 
 
 def decomposition_shares(df: pd.DataFrame) -> pd.DataFrame:
