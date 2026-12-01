@@ -1,0 +1,453 @@
+# What is a genomic language model's variant score made of?
+
+**An exact k-level decomposition, and what it says about zero-shot variant effect prediction**
+
+Apurbo Kumar (BUET) · Prachya Biswas (BRAC University) · Siddhartha Hrishit Chakraborty (BUET)
+
+IMLO Fall 2026 · Draft of 2026-12-01
+
+---
+
+> **This is a scaffold, not the submission.**
+>
+> Every number below is real and traced to a committed artifact. The prose is a
+> placeholder: the team rewrites all of it in their own words before submission.
+> Do not submit these sentences.
+>
+> Markers used:
+> - `[PENDING]` — a number or claim that depends on a run that has not finished.
+> - `[TEAM]` — a decision or a piece of writing assigned to a person in `HANDOFF.md`.
+> - `[CHECK]` — a claim that must be verified against a source before it is submitted.
+
+---
+
+## Abstract
+
+Zero-shot genomic language models (gLMs) score a non-coding variant by the change in
+sequence likelihood it induces. On saturation-mutagenesis data these scores are known to
+perform near chance, and recent work has established *that* they fail. We ask what the
+score is *made of*.
+
+We decompose any gLM variant score exactly, by the order of sequence statistics it depends
+on. A nested hierarchy of count-preserving shuffles — mononucleotide inside dinucleotide
+inside trinucleotide — splits the score into four parts that sum to the observed value for
+every variant, with no fitting and no held-out set. On 21 human regulatory elements and
+29,404 single-nucleotide variants, about three-quarters of the score magnitude is k-let
+composition and roughly 23% is order and position. Two architectures that share no
+component — a causal implicit-convolution model and a masked bidirectional state-space
+model — put the same share in order: 0.2340 and 0.2341 after renormalisation. In both
+models the order share is *higher* on GC-preserving substitutions and lower on GC-changing
+ones, which is the direction the mechanism predicts, since GC-changing substitutions are
+exactly where a composition shortcut is available.
+
+The practical consequence is negative and worth stating plainly: removing the composition
+does not recover the task. A composition-matched null improves median per-element AUROC by
+at most 0.023, against a measured replicate ceiling of 0.958 on the same elements. The
+share of the *score* that is composition is large; the share of the *error* it accounts for
+is small. Zero-shot gLM variant scores on this data are not a good signal buried under a
+compositional one — the signal is largely absent.
+
+`[TEAM]` Rewrite. Keep the two-move structure: (1) here is what the score is made of,
+(2) here is why fixing it does not help.
+
+---
+
+## 1. Introduction
+
+`[TEAM]` Full rewrite. The argument to preserve, in order:
+
+1. gLMs are proposed as zero-shot variant effect predictors. The appeal is that no labels
+   are needed.
+2. On saturation-mutagenesis MPRA data they perform close to chance. This is established,
+   not ours.
+3. The open question is *why*. A score near chance can fail in many ways, and the failure
+   mode determines whether the approach is fixable.
+4. We answer by splitting the score itself into the orders of sequence statistics it
+   depends on. The split is an identity, not a model.
+5. The answer: about three-quarters composition. And removing it does not help, which
+   closes a door the field would otherwise spend effort on.
+
+**Contributions.**
+
+- An exact, additive decomposition of a gLM variant score by k-let order, which holds per
+  variant and requires no training (§3).
+- The first measurement of how much of a gLM variant score is composition: ~76%, with
+  ~23% order, on 21 elements and 29,404 SNVs (§5.1).
+- Replication across two architectures with no shared components, agreeing on the order
+  share and, more importantly, on its *direction* across GC strata (§5.2).
+- A negative result reported with its pre-registration intact: composition-matched
+  calibration does not recover the task, and three of ten pre-registered predictions
+  failed (§6).
+
+---
+
+## 2. Related work
+
+`[TEAM]` This section decides whether a reviewer believes the paper is novel. Write it
+early in the paper and write it honestly. The three papers below must each be named and
+distinguished; burying any of them will be read as concealment.
+
+**Zero-shot gLMs fail on this data.** Tang, Somia, Yu and Koo (*Genome Biology* 2025,
+26:203) evaluated zero-shot gLMs on the CAGI5 subset of the Kircher saturation-mutagenesis
+MPRA — the same data we use — across four elements. HyenaDNA reached Pearson *r* = 0.064 in
+HepG2 and 0.021 in K562; GPN reached 0.002; the strongest gLM, NT 2.5B, reached 0.125.
+Supervised Enformer reached 0.510 and 0.685 on the same task. They also showed that a
+CLS-token probe is only marginally better than bag-of-dinucleotide frequencies. Our AUROC
+of 0.495 is an independent replication of their finding, extended from 4 elements to 21.
+
+**The closest prior work, and how we differ.** Tomaz da Silva et al. (*Nature Genetics*
+2025, 57:2589–2602) occupy the same methodological slot we do: post-hoc, no retraining,
+applicable to any pretrained gLM, evaluated on the Kircher data (nine promoters, 8,635
+variants). Their variant influence score beats the reconstruction score we decompose.
+
+The distinction must be stated in the introduction, not left to this section:
+
+| | Tomaz da Silva et al. 2025 | This work |
+|---|---|---|
+| Background | distance-matched | composition-matched |
+| Output | a better variant score | an account of what the score contains |
+| Claim | prediction improves | prediction does not improve, and here is why |
+
+We are not competing with their score and we do not beat it. We explain a property of the
+score they replace. `[TEAM]` Say this plainly; do not hedge it.
+
+**Shuffles are old.** Altschul and Erickson (1985) introduced k-let-preserving shuffles for
+sequence significance testing and already treated the trinucleotide case. We use the
+Euler-walk construction. Nothing about the shuffle machinery is new here.
+
+**Shuffles against gLM likelihoods are not new either.** DART-Eval (NeurIPS 2024) compared
+gLM likelihoods against dinucleotide-shuffled controls. It evaluated bacterial sigma-70
+promoters and synthetic sequences, worked at the level of whole elements rather than single
+variants, proposed no correction, and did not test human regulatory sequence.
+
+**Composition correction exists on the protein side.** Inverse-folding stability scores
+already carry a term for the frequency of the substituted amino acid, using a global,
+position-independent background. Subtracting a composition term from a language-model score
+is therefore not novel in kind. `[CHECK]` Before submission, confirm whether any protein
+work uses a *sequence-specific* rather than global background; if one does, cite it and
+narrow our claim accordingly.
+
+**Log-odds against a background** is the standard form of a biological sequence score —
+Gribskov et al. (1987), BLOSUM, Karlin–Altschul. Our calibrated score is of exactly this
+form, which we present as a reason to trust it, not as novelty.
+
+**What is new.** Not the shuffles, not the models, not the data, not the observation that
+the score fails. What is new is the decomposition: an exact additive split of a gLM variant
+score by the order of sequence statistics it depends on, and the resulting measurement.
+Nobody has reported how much of a gLM variant score is composition.
+
+---
+
+## 3. Method
+
+### 3.1 Null calibration
+
+Let `S(x)` be a gLM's score for a variant in sequence context `x`. Define
+
+```
+S_null(x) = S(x) - (1/K) * sum_k S(shuffle_k(x))
+```
+
+where `shuffle_k` preserves the k-let counts of `x` in a fixed window around the variant.
+
+**The condition under which this works.** If the score decomposes as
+
+```
+S(x) = f(k-let counts of x) + g(x)
+```
+
+then every shuffle shares the same k-let counts, so every shuffle shares the same `f`.
+Subtracting their mean cancels `f` exactly and leaves `g`. The correction removes a
+composition shortcut precisely when the shortcut is a function of the preserved counts.
+
+**Log-odds form.** `S` is a log-probability, so
+
+```
+S_null(x) = log[ P(x) / (prod_k P(shuffle_k(x)))^(1/K) ]
+```
+
+a log-odds score against a composition-matched background — the same form as BLOSUM and
+BLAST E-values. `[TEAM]` This connection is worth one paragraph: it says the calibrated
+score is a normal object, not an invention.
+
+### 3.2 The nested decomposition
+
+Run the same construction at three levels and define
+
+```
+m1 = mean mononucleotide-shuffled score
+m2 = mean dinucleotide-shuffled score
+m3 = mean trinucleotide-shuffled score
+```
+
+Then for `Delta`, the observed score:
+
+```
+Delta = m1 + (m2 - m1) + (m3 - m2) + (Delta - m3)
+      = part_mono + part_di + part_tri + part_order
+```
+
+The four parts sum to `Delta` **exactly, for every variant**. There is no fit, no
+regression, no held-out set, and nothing to overfit. `check_sums` in
+`src/nullcal/decompose.py` raises if the identity fails, and `tests/test_core.py` covers it.
+
+Because each level's shuffle set is nested inside the previous one, each part is the
+*additional* explanatory power of that order of statistic. `part_order` is the remainder:
+everything that survives trinucleotide matching.
+
+### 3.3 The fixed window
+
+Shuffles are applied in a fixed window of half-width `w` around the variant. `w = 2` for
+single-nucleotide tokenisers: it covers every k-let up to k = 3 that touches the variant
+position. For the 6-mer tokeniser of Nucleotide Transformer, `w = 5`, because a token can
+span up to five bases either side; `required_half_width` is a scorer attribute and a window
+below the minimum raises.
+
+**This choice is load-bearing and must be reported as such.** `part_order = Delta − m3`. A
+wider window leaves more real context inside the shuffles, so `m3` moves closer to `Delta`
+and `part_order` shrinks. The 23% figure is relative to `w = 2`. Comparing an order share
+measured at `w = 2` against one measured at `w = 5` is a confound in the headline number,
+not a footnote. `[PENDING]` §5.4 reports the window sweep that quantifies this.
+
+### 3.4 Evaluation
+
+Metrics are computed **within GC strata**, never pooled. On the 21 primary elements,
+GC-changing substitutions are functional more often than GC-preserving ones — 20.6% against
+16.0% — so a pooled metric rewards any score that tracks GC, which is the signal the
+correction removes. Comparing inside a stratum removes the confound and keeps the result
+interpretable whichever way it falls.
+
+Reported statistics are the **median per-element** AUROC and Spearman correlation, with
+95% confidence intervals from an element-level bootstrap (21 elements as the resampling
+unit). "Wins" counts elements where the corrected score beat the raw one. Non-finite scores
+are excluded from each metric and the rate is reported per element; a metric computed on
+the surviving rows of a mostly-non-finite run would look publishable and mean nothing.
+
+---
+
+## 4. Experimental setup
+
+**Data.** Kircher et al. saturation-mutagenesis MPRA. 21 primary regulatory elements,
+187–601 bp, GC content 0.28–0.78, 29,404 single-nucleotide variants. Labels: 4,039
+functional (p < 1e-5 and |effect| >= 0.1), 17,202 non-functional (p > 0.1), the remainder
+unlabelled and excluded from AUROC. Preparation and verification: `data/README.md`,
+`data/VERIFICATION.md`.
+
+**A measured ceiling.** Four elements have independent replicate measurements. Using one
+replicate to predict the other gives a median AUROC of **0.958** (LDLR 0.977, SORT1 0.922,
+PKLR 0.963, ZRSh-13 0.953). The task is learnable on this data; 0.5 is not an inherent
+limit. This number is what makes the gLM result interpretable rather than merely
+disappointing.
+
+**Models.**
+
+| model | readout | sequences per position | precision | wall clock |
+|---|---|---|---|---|
+| HyenaDNA | causal, both strands | (1+3K) x 4 x 2 = 776 | float32 | 4.46 h |
+| Caduceus-PS | masked, RC-equivariant | (1+3K) x 2 = 194 | float16 | 6.17 h |
+| Caduceus-Ph | masked | (1+3K) x 2 = 194 | float16 | 3.07 h (excluded) |
+
+K = 32 shuffles per level. Work scales as the sum of squared element lengths.
+Caduceus-PS costs almost exactly twice Caduceus-Ph, which is what reverse-complement
+equivariance by parameter sharing should cost: the model carries both strands through the
+network.
+
+**Caduceus-Ph is excluded.** Every score was non-finite — 100%, against 0% for Caduceus-PS.
+The checkpoint's own `tie_weights` branches on `config.rcps`: PS (rcps=True) fills its LM
+head explicitly from the input embeddings, Ph (rcps=False) falls through to the base
+method. Two explanations remain open — an unfilled head, or float16 overflow in Ph's
+additive bidirectional path — and a float32 diagnostic on one short element separates them.
+`[PENDING]` Report the outcome; do not assert either cause until it has run.
+
+---
+
+## 5. Results
+
+### 5.1 Composition baselines beat the models
+
+| score | median per-element AUROC | 95% CI |
+|---|---|---|
+| GC changed (yes/no) | **0.5355** | 0.5234 – 0.5445 |
+| 2nd-order Markov | 0.5195 | 0.5004 – 0.5613 |
+| 1st-order Markov | 0.5112 | 0.4854 – 0.5279 |
+| CpG gained or lost | 0.4968 | 0.4556 – 0.5054 |
+| HyenaDNA, raw | 0.4947 | 0.4540 – 0.5405 |
+| Caduceus-PS, raw | 0.4918 | — |
+
+A single binary feature — did this substitution change the GC content — separates
+functional from non-functional variants better than either gLM's full likelihood score.
+`[TEAM]` This belongs in the abstract.
+
+### 5.2 The decomposition, and its replication
+
+| stratum | model | mono | di | tri | order | order, renormalised |
+|---|---|---|---|---|---|---|
+| all | HyenaDNA | 0.3464 | 0.3051 | 0.1083 | 0.2321 | **0.2340** |
+| all | Caduceus-PS | 0.3080 | 0.3057 | 0.0933 | 0.2161 | **0.2341** |
+| GC-preserving | HyenaDNA | 0.2770 | 0.2985 | 0.1219 | 0.2739 | 0.2820 |
+| GC-preserving | Caduceus-PS | 0.2921 | 0.3020 | 0.1060 | 0.2447 | 0.2590 |
+| GC-changing | HyenaDNA | 0.3520 | 0.3036 | 0.0972 | 0.2216 | 0.2274 |
+| GC-changing | Caduceus-PS | 0.3593 | 0.3095 | 0.0835 | 0.2135 | 0.2211 |
+
+Figure 1 (`figures/fig1_decomposition.png`), Figure 2 (`figures/fig2_order_share.png`).
+
+**Two cautions that must survive into the final text.**
+
+1. *The shares are medians across 21 elements, and medians of ratios do not sum to one.*
+   They sum to 0.9918, 0.9712 and 0.9744. The four parts sum to the score exactly *per
+   variant*; the medians do not. Every "about three-quarters" sentence must be labelled as
+   a median per-element share. Renormalising to 1.0 is a second, different claim.
+2. *The agreement 0.2340 vs 0.2341 is closer than 21 elements can support.* Present it as
+   a coincidence of rounding. The durable claim is the **direction**: in both models the
+   order share is higher on GC-preserving variants and lower on GC-changing ones.
+   Composition dominates most exactly where the GC shortcut is available. That is a
+   prediction the mechanism makes, and two architectures show it.
+
+### 5.3 The correction does not recover the task
+
+HyenaDNA, median per-element AUROC, all SNVs:
+
+| score | AUROC | d vs raw | 95% CI | wins |
+|---|---|---|---|---|
+| raw | 0.4947 | — | — | — |
+| strand | 0.4939 | -0.0001 | -0.0036 – 0.0125 | 10 |
+| nullcal (di) | 0.5033 | 0.0056 | -0.0213 – 0.0357 | 11 |
+| mono_null | 0.4973 | 0.0116 | -0.0233 – 0.0286 | 12 |
+| random_shift | 0.5065 | 0.0149 | -0.0113 – 0.0284 | 11 |
+| tri_null | 0.5144 | **0.0231** | **0.0039 – 0.0490** | 15 |
+
+Caduceus-PS, median per-element AUROC:
+
+| stratum | score | AUROC | d vs raw | 95% CI | wins |
+|---|---|---|---|---|---|
+| all | nullcal | 0.5266 | 0.0202 | -0.0127 – 0.0534 | 12 |
+| all | random_shift | 0.5116 | **-0.0033** | -0.0548 – 0.0230 | 10 |
+| GC-changing | mono_null | 0.5204 | **0.0224** | **0.0070 – 0.0481** | 16/21 |
+| GC-changing | tri_null | 0.5481 | 0.0253 | -0.0055 – 0.0648 | 14/21 |
+
+Two intervals exclude zero: trinucleotide nulling on HyenaDNA pooled (+0.023), and
+mononucleotide nulling on Caduceus-PS GC-changing variants (+0.022, 16 of 21 elements).
+Both are real and both are small. Against a replicate ceiling of 0.958, a gain of 0.023
+from 0.495 does not make the score usable.
+
+**This is the paper's central negative claim.** Three-quarters of the score is composition,
+and removing it buys about two AUROC points. The share of the score that is composition and
+the share of the error it explains are different quantities, and conflating them is the
+mistake the decomposition exposes. The remaining order-dependence is also largely
+uninformative about function.
+
+### 5.4 Controls
+
+**The structural negative control passes exactly.** Caduceus-PS is reverse-complement
+equivariant by parameter sharing, so strand symmetrisation cannot change its score — and it
+does not. `raw` and `strand` are identical to every digit (0.4917547834843907) in all three
+GC strata; the forward-vs-reverse-complement Spearman of the raw delta is exactly 1.0.
+Where there must be no difference, there is none.
+
+**The random-shift control disagrees across models.** On HyenaDNA it gained +0.0149 pooled
+and beat the dinucleotide correction, which it should not have — a pre-registered failure
+(P5). On Caduceus-PS the paired difference is −0.0033: it does not help. On HyenaDNA
+GC-preserving variants it actively *hurts*, −0.0145 with a CI excluding zero. `[TEAM]` Do
+not average these away. Report that the negative control behaves inconsistently and say
+what that limits.
+
+**Abstention.** At coverage 0.529, precision on the top 10% of calls is 0.2029 for the
+calibrated score against 0.1000 for raw — a gain of 10.3 percentage points, against a
+pre-registered threshold of 5 (P7, passed).
+
+**Window sensitivity.** `[PENDING]` The order share is measured at `w = 2`. The sweep over
+`w` on a subset of elements is the experiment that turns this caveat into a result: the
+curve of order share against window width estimates how far each model's variant-level
+context actually reaches.
+
+**Does composition share predict where the score fails?** `[PENDING]` Pre-registered in
+`predictions.md` before running. The mechanism predicts that elements whose score is mostly
+composition are the elements where nulling helps most, so `d_auroc` should correlate
+positively with composition share across the 21 elements. If it holds in both models, the
+composition share becomes a label-free diagnostic for whether a zero-shot score can be
+trusted on a given element. If it does not hold, that is reported as a failure.
+
+---
+
+## 6. What we got wrong
+
+Ten predictions were frozen on 2026-11-29, before any gLM was run (`predictions.md`). Three
+failed.
+
+- **P1** failed for HyenaDNA: the GC shortcut ratio was 1.174, outside the predicted band.
+  It passed for Caduceus-PS.
+- **P3 failed.** This was the accuracy claim: dinucleotide-level calibration did not reach
+  its pre-registered improvement threshold. The paper's original primary claim was
+  "calibration improves variant effect prediction." It is not supported and has been
+  withdrawn.
+- **P5 failed** on HyenaDNA: a random-shift control that should not have helped, did, and
+  beat the dinucleotide correction. It passed on Caduceus-PS.
+
+The change of primary claim is dated and reasoned in `predictions.md`, after the data that
+forced it. `[TEAM]` Keep this section. A pre-registration with three visible failures is
+more credible than ten silent passes, and a reviewer who finds the failures themselves will
+trust nothing else in the paper.
+
+---
+
+## 7. Limitations
+
+1. **Two models, one data set.** Both are small gLMs. Nothing here establishes the share
+   for a 2.5B-parameter model or for a different task.
+2. **The window is a parameter, not a constant.** `part_order` depends on `w`; see §3.3
+   and §5.4.
+3. **The shares are medians.** They do not sum to one and must not be presented as a
+   partition of a single number.
+4. **Caduceus-Ph is excluded** on a property we have not fully established. `[PENDING]`
+5. **MPRA is not the genome.** Episomal reporter activity is a proxy for regulatory
+   function.
+6. **AUROC on a 13.7% positive rate** is a coarse instrument. The Spearman correlations
+   against measured effect size are reported alongside and are uniformly near zero.
+
+---
+
+## 8. Conclusion
+
+`[TEAM]` Rewrite. The claim to land, in one sentence: a zero-shot gLM variant score on
+this data is about three-quarters k-let composition, the proportion replicates across two
+unrelated architectures, and removing the composition does not make the score usable — so
+the failure is not a contamination problem to be debiased, and effort is better spent
+elsewhere.
+
+---
+
+## Reproducibility
+
+Code, data preparation, pre-registration and result tables: `github.com/prachyabiswas/IMLO-2026`.
+`results/PROVENANCE.md` records how each committed table was produced and verified.
+Large intermediates (`results/deltas/`, `scores_*.tsv.gz`) are excluded and regenerate from
+`scripts/03_score_glm.py` at the pinned commit.
+
+## Author contributions
+
+`[TEAM]` Required. One sentence per author, written by the team.
+
+## Use of AI assistance
+
+`[TEAM]` Required and not optional. State plainly which parts of the work used an AI
+assistant and in what role — literature search, code drafting, debugging, analysis design,
+draft prose — and that all prose in the submitted paper was written by the authors.
+Check the IMLO rules page for the exact required wording before submitting.
+
+## References
+
+`[TEAM]` Convert to the required citation style.
+
+1. Tang, Somia, Yu, Koo. Evaluating the representational power of pre-trained DNA language
+   models for regulatory genomics. *Genome Biology* 26:203, 2025.
+2. Tomaz da Silva et al. *Nature Genetics* 57:2589–2602, 2025.
+3. Altschul, Erickson. Significance of nucleotide sequence alignments: a method for random
+   sequence permutation that preserves dinucleotide and codon usage. *Mol Biol Evol*
+   2:526–538, 1985.
+4. DART-Eval: A comprehensive DNA language model evaluation benchmark on regulatory DNA.
+   *NeurIPS Datasets and Benchmarks*, 2024.
+5. Kircher et al. Saturation mutagenesis of twenty disease-associated regulatory elements
+   at single base-pair resolution. *Nature Communications* 10:3583, 2019.
+6. Gribskov, McLachlan, Eisenberg. Profile analysis: detection of distantly related
+   proteins. *PNAS* 84:4355–4358, 1987.
+7. `[TEAM]` Add: HyenaDNA, Caduceus, Nucleotide Transformer, GPN, Enformer.
