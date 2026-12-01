@@ -149,12 +149,14 @@ src/nullcal/
   composition.py        gLM-free baselines: GC, CpG, Markov 0/1/2
   evaluate.py           per-element metrics, bootstrap, BH FDR, GC strata, abstention
   cost.py               Proposal 3: GPU-second scaling, cloud cost estimates, decision rule
+  synthetic.py          synthetic probe suite whole-sequence scoring and BH evaluation
   data.py               loading, element reconstruction, primary-experiment choices
 scripts/
   00_smoke_test.py      model check, K chosen by measurement, run-time estimate
   01_prepare_data.py .. 05_figures.py    the pipeline, in order
   06_figure_decomposition.py   headline figures, runs from committed data alone
   07_cost_and_decision_rule.py   Proposal 3 cost table and decision rule JSON/TSV
+  08_score_synthetic.py          score and evaluate the 2,210-seq synthetic suite
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py

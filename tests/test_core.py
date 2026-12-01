@@ -25,6 +25,9 @@ from nullcal.shuffle import (  # noqa: E402
     FIXED_HALF_WIDTH, KIND_K, dinuc_counts, dinuc_shuffle, klet_counts,
     klet_shuffle, matched_background,
 )
+from nullcal.synthetic import (  # noqa: E402
+    MotifCompositionMockScorer, evaluate_synthetic_suite, score_synthetic_suite,
+)
 
 SEQS = read_fasta(ROOT / "data" / "elements.fa")
 SNV = pd.read_csv(ROOT / "data" / "variants.tsv", sep="\t")
@@ -272,3 +275,28 @@ def test_cost_scaling_and_decision_rule():
     assert len(tbl) == 36
     rule = decision_rule_summary()
     assert len(rule["failure_modes_requiring_human_review"]) >= 5
+
+
+def test_synthetic_suite_scoring_and_palindrome_identity():
+    syn = pd.read_csv(ROOT / "data" / "synthetic_suite.csv")
+    # Small balanced slice covering all 5 tasks including Ebox palindrome pairs
+    sub = pd.concat([
+        syn[syn.task == "at_titration"].iloc[::25],
+        syn[syn.task == "motif_vs_scrambled"].groupby("motif").head(20),
+        syn[syn.task == "position_scan"].head(12),
+        syn[syn.task == "spacing"].head(12),
+        syn[syn.task == "strand_flip"].groupby("motif").head(10),
+    ], ignore_index=True)
+
+    sc_gc = score_synthetic_suite(sub, CompositionMockScorer(1.0), K=4, seed=7)
+    assert np.allclose(sum(sc_gc[c] for c in PART_COLUMNS), sc_gc.strand, atol=1e-6)
+    assert np.allclose(sc_gc.nullcal_diff, 0.0, atol=1e-6)
+    assert np.allclose(sc_gc.part_order, 0.0, atol=1e-6)
+
+    sc_mot = score_synthetic_suite(sub, MotifCompositionMockScorer(1.0, 5.0), K=4, seed=7)
+    summ, rep = evaluate_synthetic_suite(sc_mot)
+    assert abs(rep["at_titration_pearson_raw"]) > 0.9
+    assert abs(rep["at_titration_pearson_nullcal"]) < 0.15
+    assert rep["motif_vs_scrambled_q05_hits_nullcal"] == 4
+    assert rep["ebox_palindrome_max_abs_diff"] == 0.0
+    assert {"qval_bh"}.issubset(summ.columns)
