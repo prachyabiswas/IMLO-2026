@@ -136,19 +136,28 @@ Figures 1 and 2 exist and run from committed data:
 python scripts/06_figure_decomposition.py
 ```
 
-`scripts/05_figures.py` draws figures 1–5 of the earlier plan but needs files that do not
-exist yet: `results/glm_report.json`, `results/per_element_auroc_<model>.tsv`,
+`scripts/05_figures.py` draws the rest but needs files that do not exist yet:
+`results/glm_report.json`, `results/per_element_auroc_<model>.tsv`,
 `results/risk_coverage_<model>.tsv`. These come out of `scripts/04_evaluate.py`. Coordinate
-with Prachya (T5) — the same evaluation rerun produces both.
+with Prachya (T5) — the same evaluation rerun produces them.
+
+`figures/README.md` maps every paper figure to its file and script. Read it first; the two
+scripts used to write colliding names and that has just been fixed.
 
 Target figures, in order of value:
 
 - **Fig 3**: paired per-element AUROC, raw vs calibrated, one line per element, two panels
   (HyenaDNA, Caduceus-PS). Shows the gain is small *and* inconsistent across elements.
-- **Fig 4**: the AUROC overview from `05_figures.py` — every score family against chance
-  and against the 0.958 replicate ceiling. This figure makes the negative result legible:
-  everything clusters at 0.5, the ceiling sits far to the right.
+- **Fig 4**: the AUROC overview — every score family against chance and against the 0.958
+  replicate ceiling. This figure makes the negative result legible: everything clusters at
+  0.5, the ceiling sits far to the right.
 - **Fig 5**: risk-coverage for the abstention result.
+
+**One trap.** A `glm_report.json` also exists in the log of the Caduceus-Ph float32
+diagnostic. It covers 3 elements and its scores are degenerate. Copying it into `results/`
+would draw figures that look fine and mean nothing. `05_figures.py` now refuses any model
+with fewer than 21 elements and prints why. Do not switch that check off to make a figure
+appear.
 
 Style: match `scripts/06_figure_decomposition.py` — serif, no top or right spine, 300 dpi.
 No emoji, no chart junk, no 3D.

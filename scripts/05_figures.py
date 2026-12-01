@@ -27,6 +27,18 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "
 MODEL_NAMES = {"hyena": "HyenaDNA", "caduceus_ph": "Caduceus-Ph", "caduceus_ps": "Caduceus-PS"}
 glm = json.load(open(RES / "glm_report.json")) if (RES / "glm_report.json").exists() else {}
 
+# Refuse to plot a diagnostic run as if it were a result. The Caduceus-Ph float32
+# diagnostic covered 3 elements and its scores are degenerate (see
+# results/diagnostic_caduceus_ph_fp32/README.md); dropping its glm_report.json into
+# results/ would otherwise draw perfectly plausible-looking figures from it.
+N_PRIMARY = 21
+_dropped = {m: r.get("n_elements") for m, r in glm.items() if r.get("n_elements", 0) < N_PRIMARY}
+if _dropped:
+    for m, n in _dropped.items():
+        print(f"SKIPPING {m}: glm_report.json has n_elements={n}, expected {N_PRIMARY}. "
+              f"This looks like a diagnostic run, not a result. Not plotting it.")
+    glm = {m: r for m, r in glm.items() if m not in _dropped}
+
 # Fig 1: AUROC of every score family against chance and the replicate ceiling
 comp = pd.read_csv(RES / "composition_summary.tsv", sep="\t")
 ceil = json.load(open(RES / "composition_and_ceiling.json"))["ceiling_auroc_median"]
@@ -51,7 +63,7 @@ ax.text(0.5, y.max() + 0.6, "chance", color=INK2, ha="left", fontsize=9)
 ax.set_yticks(y, [r[0] for r in rows])
 ax.set_xlabel("Median per-element AUROC, functional vs non-functional SNVs (95% CI over 21 elements)")
 ax.set_xlim(0.4, 1.0)
-fig.savefig(FIG / "fig1_auroc_overview.png"); plt.close(fig)
+fig.savefig(FIG / "fig4_auroc_overview.png"); plt.close(fig)
 
 # Fig 2: SORT1 forward vs reverse-cloned element
 snv = pd.read_csv(ROOT / "data" / "variants.tsv", sep="\t")
@@ -68,7 +80,7 @@ ax.set_xlabel("Effect, forward orientation (log2)")
 ax.set_ylabel("Effect, reversed orientation (log2)")
 ax.set_title(f"SORT1 enhancer: Spearman {rho['sort1_flip_rho']:.2f}\n(replicate {rho['sort1_replicate_rho']:.2f})",
              fontsize=10, color=INK)
-fig.savefig(FIG / "fig2_sort1_orientation.png"); plt.close(fig)
+fig.savefig(FIG / "figS1_sort1_orientation.png"); plt.close(fig)
 
 if glm:
     # Fig 3: GC shortcut ratio before and after calibration
@@ -85,7 +97,7 @@ if glm:
     ax.set_xticks(x, [MODEL_NAMES.get(m, m) for m in models])
     ax.set_ylabel("|score| ratio,\nGC-changing / GC-preserving")
     ax.legend(frameon=False, fontsize=9)
-    fig.savefig(FIG / "fig3_gc_ratio.png"); plt.close(fig)
+    fig.savefig(FIG / "figS2_gc_ratio.png"); plt.close(fig)
 
     # Fig 4: risk-coverage
     fig, axs = plt.subplots(1, len(models), figsize=(2.4 * len(models), 2.6), sharey=True)
@@ -100,7 +112,7 @@ if glm:
         ax.invert_xaxis()
     axs[0].set_ylabel("Precision of top-10% calls")
     axs[0].legend(frameon=False, fontsize=8)
-    fig.savefig(FIG / "fig4_risk_coverage.png"); plt.close(fig)
+    fig.savefig(FIG / "fig5_risk_coverage.png"); plt.close(fig)
 
     # Fig 5: paired per-element AUROC
     fig, axs = plt.subplots(1, len(models), figsize=(2.4 * len(models), 2.8), sharey=True)
@@ -113,5 +125,5 @@ if glm:
         ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
         ax.axhline(0.5, color=INK2, lw=1, ls=":")
     axs[0].set_ylabel("Per-element AUROC")
-    fig.savefig(FIG / "fig5_paired_auroc.png"); plt.close(fig)
+    fig.savefig(FIG / "fig3_paired_auroc.png"); plt.close(fig)
 print("figures:", sorted(p.name for p in FIG.glob("*.png")))

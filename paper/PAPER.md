@@ -35,16 +35,18 @@ every variant, with no fitting and no held-out set. On 21 human regulatory eleme
 29,404 single-nucleotide variants, about three-quarters of the score magnitude is k-let
 composition and roughly 23% is order and position. Two architectures that share no
 component — a causal implicit-convolution model and a masked bidirectional state-space
-model — put the same share in order: 0.2340 and 0.2341 after renormalisation. In both
+model — divide their scores almost identically: renormalised, 0.7660 against 0.7659 for
+composition and 0.2340 against 0.2341 for order. In both
 models the order share is *higher* on GC-preserving substitutions and lower on GC-changing
 ones, which is the direction the mechanism predicts, since GC-changing substitutions are
 exactly where a composition shortcut is available.
 
 The practical consequence is negative and worth stating plainly: removing the composition
-does not recover the task. A composition-matched null improves median per-element AUROC by
-at most 0.023, against a measured replicate ceiling of 0.958 on the same elements. The
-share of the *score* that is composition is large; the share of the *error* it accounts for
-is small. Zero-shot gLM variant scores on this data are not a good signal buried under a
+does not recover the task. Across both models and all strata the largest improvement in
+median per-element AUROC is 0.026, and the only two intervals that exclude zero are +0.023
+and +0.022 — against a measured replicate ceiling of 0.958 on the same elements. The share
+of the *score* that is composition is large; the share of the *error* it accounts for is
+small. Zero-shot gLM variant scores on this data are not a good signal buried under a
 compositional one — the signal is largely absent.
 
 `[TEAM]` Rewrite. Keep the two-move structure: (1) here is what the score is made of,
@@ -285,14 +287,15 @@ that are still meaningless.
 
 ### 5.1 Composition baselines beat the models
 
-| score | median per-element AUROC | 95% CI |
-|---|---|---|
-| GC changed (yes/no) | **0.5355** | 0.5234 – 0.5445 |
-| 2nd-order Markov | 0.5195 | 0.5004 – 0.5613 |
-| 1st-order Markov | 0.5112 | 0.4854 – 0.5279 |
-| CpG gained or lost | 0.4968 | 0.4556 – 0.5054 |
-| HyenaDNA, raw | 0.4947 | 0.4540 – 0.5405 |
-| Caduceus-PS, raw | 0.4918 | — |
+| score | column in `composition_summary.tsv` | median per-element AUROC | 95% CI |
+|---|---|---|---|
+| GC changed (yes/no) | `comp_gc` | **0.5355** | 0.5234 – 0.5445 |
+| Base frequency | `comp_markov0` | 0.5195 | 0.5004 – 0.5613 |
+| 1st-order Markov | `comp_markov1` | 0.5112 | 0.4854 – 0.5279 |
+| CpG gained or lost | `comp_cpg` | 0.4968 | 0.4556 – 0.5054 |
+| 2nd-order Markov | `comp_markov2` | 0.4996 | 0.4916 – 0.5196 |
+| HyenaDNA, raw | — | 0.4947 | 0.4540 – 0.5405 |
+| Caduceus-PS, raw | — | 0.4918 | — |
 
 A single binary feature — did this substitution change the GC content — separates
 functional from non-functional variants better than either gLM's full likelihood score.
@@ -314,9 +317,22 @@ Figure 1 (`figures/fig1_decomposition.png`), Figure 2 (`figures/fig2_order_share
 **Two cautions that must survive into the final text.**
 
 1. *The shares are medians across 21 elements, and medians of ratios do not sum to one.*
-   They sum to 0.9918, 0.9712 and 0.9744. The four parts sum to the score exactly *per
-   variant*; the medians do not. Every "about three-quarters" sentence must be labelled as
-   a median per-element share. Renormalising to 1.0 is a second, different claim.
+   The four parts sum to the score exactly *per variant*; the medians do not, and the
+   shortfall is not the same for the two models:
+
+   | stratum | HyenaDNA | Caduceus-PS |
+   |---|---|---|
+   | all | 0.9918 | 0.9231 |
+   | GC-preserving | 0.9712 | 0.9447 |
+   | GC-changing | 0.9744 | 0.9658 |
+
+   This matters for the headline number. The *raw* median composition share is 0.7597 for
+   HyenaDNA and 0.7070 for Caduceus-PS, which look like different answers. Renormalised,
+   they are **0.7660 and 0.7659** — the same answer to three decimal places, with order at
+   0.2340 and 0.2341. So "about three-quarters is composition" is a statement about the
+   **renormalised** share, and the paper must say which it means every time. Quoting 0.76
+   for one model and 0.71 for the other, both unlabelled, would look like a failure to
+   replicate when it is an artefact of the median shortfall.
 2. *The agreement 0.2340 vs 0.2341 is closer than 21 elements can support.* Present it as
    a coincidence of rounding. The durable claim is the **direction**: in both models the
    order share is higher on GC-preserving variants and lower on GC-changing ones.
@@ -345,10 +361,14 @@ Caduceus-PS, median per-element AUROC:
 | GC-changing | mono_null | 0.5204 | **0.0224** | **0.0070 – 0.0481** | 16/21 |
 | GC-changing | tri_null | 0.5481 | 0.0253 | -0.0055 – 0.0648 | 14/21 |
 
-Two intervals exclude zero: trinucleotide nulling on HyenaDNA pooled (+0.023), and
-mononucleotide nulling on Caduceus-PS GC-changing variants (+0.022, 16 of 21 elements).
-Both are real and both are small. Against a replicate ceiling of 0.958, a gain of 0.023
-from 0.495 does not make the score usable.
+Exactly two intervals in the whole study exclude zero: trinucleotide nulling on HyenaDNA
+pooled (+0.0231, CI 0.0039 – 0.0490, 15 of 21 elements) and mononucleotide nulling on
+Caduceus-PS GC-changing variants (+0.0224, CI 0.0070 – 0.0481, 16 of 21). The largest
+point estimate anywhere is larger — +0.0262, trinucleotide nulling on HyenaDNA
+GC-preserving variants — but its interval runs from −0.0430 to +0.0779 and says nothing.
+
+Both supported gains are real and both are small. Against a replicate ceiling of 0.958, a
+gain of 0.023 from a base of 0.495 does not make the score usable.
 
 **This is the paper's central negative claim.** Three-quarters of the score is composition,
 and removing it buys about two AUROC points. The share of the score that is composition and

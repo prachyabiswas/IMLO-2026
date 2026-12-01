@@ -28,11 +28,16 @@ The shares in `decomposition_hyena.tsv` are a different quantity: the **median
 across the 21 elements** of each level's share of the total absolute score.
 Medians of ratios do not have to sum to one, and these do not:
 
-| stratum | sum of the four shares |
-| --- | --- |
-| all | 0.9918 |
-| gc_preserving | 0.9712 |
-| gc_changing | 0.9744 |
+| stratum | HyenaDNA | Caduceus-PS |
+| --- | --- | --- |
+| all | 0.9918 | 0.9231 |
+| gc_preserving | 0.9712 | 0.9447 |
+| gc_changing | 0.9744 | 0.9658 |
+
+The shortfall differs between the models, which matters when the two are compared. The raw
+median composition share is 0.7597 for HyenaDNA and 0.7070 for Caduceus-PS; renormalised
+they are 0.7660 and 0.7659. Quoting the raw pair unlabelled would read as a failure to
+replicate when it is an artefact of the median shortfall.
 
 So "about three-quarters of the score is composition" is a statement about
 median per-element shares, not an exact partition of a single number. The
