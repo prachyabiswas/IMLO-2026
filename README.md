@@ -190,9 +190,15 @@ python scripts/02_composition_and_ceiling.py
 python scripts/00_smoke_test.py --model caduceus_ps
 
 # GPU: score, then evaluate (CPU)
-python scripts/03_score_glm.py --model caduceus_ps --K 8
+python scripts/03_score_glm.py --model caduceus_ps --K 32
 python scripts/04_evaluate.py
 ```
+
+**Frozen experimental parameters:**
+- **Genome build:** `GRCh37` (`data/elements.fa`, `data/variants.tsv`; GRCh38 lift-over reverses `MSMB`, kept only as cross-check in `data/elements_hg38.fasta`).
+- **Shuffles per site & level:** `K = 32` (measured via `00_smoke_test.py` for `< 10%` null-mean noise/signal).
+- **Variant quality filters:** minimum MPRA barcode count `10` (Amendment A2; drops `505` SNVs) and exclusion of `i = 0` boundary positions (Amendment A3; `61` SNVs).
+- **Random seeds:** `2026` for scoring (`03_score_glm.py`) and synthetic suite generation (`make_synthetic_suite.py`); `0` for per-element tie-breaking and bootstrap CIs (`evaluate.py`).
 
 Order matters in one place: `predictions.md` must be committed before
 `03_score_glm.py` is run. A metric chosen after seeing the numbers is not
