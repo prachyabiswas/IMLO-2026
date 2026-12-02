@@ -160,6 +160,7 @@ scripts/
   08_score_synthetic.py          score and evaluate the 2,210-seq synthetic suite
   09_p11_composition_vs_gain.py  test P11 (composition share vs d_auroc across elements)
   10_window_sweep.py             sweep fixed window half-width w across elements
+  11_build_scorecard.py          extract summary_hyena.tsv and compile P1-P11 scorecard
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py

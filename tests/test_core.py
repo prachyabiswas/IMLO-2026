@@ -391,3 +391,22 @@ def test_recover_from_log_validates_and_merges(tmp_path):
     import json
     merged = json.loads((tmp_path / "glm_report.json").read_text())
     assert set(merged.keys()) == {"hyena", "caduceus_ps"}
+
+
+def test_build_summary_hyena_and_scorecard(tmp_path):
+    import shutil
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from importlib import import_module
+    mod = import_module("11_build_scorecard")
+
+    for name in ("summary_by_gc_hyena.tsv", "summary_by_gc_caduceus_ps.tsv",
+                 "decomposition_hyena.tsv", "decomposition_caduceus_ps.tsv"):
+        shutil.copy(ROOT / "results" / name, tmp_path / name)
+
+    summ = mod.build_summary_hyena(tmp_path)
+    assert len(summ) == 6
+    assert set(summ["score"]) == {"raw", "strand", "mono_null", "random_shift", "nullcal", "tri_null"}
+    card = mod.build_predictions_scorecard(tmp_path)
+    assert list(card["id"]) == [f"P{k}" for k in range(1, 12)]
+    assert card.set_index("id").loc["P3", "overall_status"] == "FAIL"
+    assert card.set_index("id").loc["P10", "overall_status"] == "PASS"
