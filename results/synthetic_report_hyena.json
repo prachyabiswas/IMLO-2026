@@ -1,0 +1,20 @@
+{
+  "n_sequences": 2210,
+  "at_titration_pearson_raw": 0.6013,
+  "at_titration_pearson_nullcal": 0.0133,
+  "p3_synthetic_at_titration_pass": true,
+  "motif_vs_scrambled_q05_hits_nullcal": 1,
+  "motif_vs_scrambled_positive_motifs": [
+    "GCbox"
+  ],
+  "motif_vs_scrambled_inverted_q05_hits_nullcal": 1,
+  "motif_vs_scrambled_inverted_motifs": [
+    "CCAAT"
+  ],
+  "motif_vs_scrambled_total_motifs": 4,
+  "ebox_palindrome_max_abs_diff": 9.16e-06,
+  "median_part_order_share_mvs": 0.0045,
+  "model": "hyena",
+  "K": 16,
+  "wall_seconds": 193.74
+}

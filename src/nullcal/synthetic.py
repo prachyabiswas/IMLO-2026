@@ -255,12 +255,18 @@ def evaluate_synthetic_suite(
     mvs_nc = summary[(summary.task == "motif_vs_scrambled") & (summary.score == "nullcal_diff")]
     ebox_max_diff = summary[(summary.task == "strand_flip") & (summary.subset == "Ebox")]["value"].max()
 
+    pos_hits = mvs_nc[(mvs_nc["qval_bh"] < 0.05) & (mvs_nc["value"] > 0)]
+    inv_hits = mvs_nc[(mvs_nc["qval_bh"] < 0.05) & (mvs_nc["value"] < 0)]
+
     report = {
         "n_sequences": int(len(scored)),
         "at_titration_pearson_raw": round(float(at_raw), 4),
         "at_titration_pearson_nullcal": round(float(at_nc), 4),
         "p3_synthetic_at_titration_pass": bool(abs(at_nc) < 0.15),
-        "motif_vs_scrambled_q05_hits_nullcal": int((mvs_nc["qval_bh"] < 0.05).sum()),
+        "motif_vs_scrambled_q05_hits_nullcal": int(len(pos_hits)),
+        "motif_vs_scrambled_positive_motifs": pos_hits["subset"].tolist(),
+        "motif_vs_scrambled_inverted_q05_hits_nullcal": int(len(inv_hits)),
+        "motif_vs_scrambled_inverted_motifs": inv_hits["subset"].tolist(),
         "motif_vs_scrambled_total_motifs": int(len(mvs_nc)),
         "ebox_palindrome_max_abs_diff": round(float(ebox_max_diff), 8),
         "median_part_order_share_mvs": round(

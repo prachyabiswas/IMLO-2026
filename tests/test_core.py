@@ -302,6 +302,7 @@ def test_synthetic_suite_scoring_and_palindrome_identity():
     assert abs(rep["at_titration_pearson_raw"]) > 0.9
     assert abs(rep["at_titration_pearson_nullcal"]) < 0.15
     assert rep["motif_vs_scrambled_q05_hits_nullcal"] == 4
+    assert rep["motif_vs_scrambled_inverted_q05_hits_nullcal"] == 0
     assert rep["ebox_palindrome_max_abs_diff"] == 0.0
     assert {"qval_bh"}.issubset(summ.columns)
 

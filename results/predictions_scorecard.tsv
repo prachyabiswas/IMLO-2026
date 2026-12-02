@@ -4,9 +4,9 @@ P2	nullcal GC ratio in [0.8, 1.2]	1.071 (predictions.md)	PASS	passed (prediction
 P3	nullcal d_auroc >= 0.02 and CI excludes 0	+0.0056 (CI_lo -0.0213)	FAIL	+0.0202 (CI_lo -0.0127)	FAIL	FAIL
 P4	nullcal AUROC >= mono_null AUROC	0.5033 vs 0.4973	PASS	0.5266 vs 0.5009	PASS	PASS
 P5	random_shift <= strand + 0.01	0.5065 vs 0.4939 (+0.0126)	FAIL	d_auroc vs strand = -0.0033	PASS	MIXED (1/2)
-P6	Caduceus-PS RC equivariant; HyenaDNA fwd/RC rho < 0.9	fwd/RC rho = 0.813 (predictions.md)	PASS	raw == strand (0.491755), rho = 1.0	PASS	PASS
-P7	abstention |z|<1 top-10% precision gain >= 5 pp	0.087 -> 0.143 (+5.6 pp, cov 0.43)	PASS	0.1000 -> 0.2029 (+10.3 pp, cov 0.529)	PASS	PASS
+P6	Caduceus-PS RC equivariant; HyenaDNA fwd/RC rho < 0.9	fwd/RC rho = 0.8125	PASS	raw == strand (0.491755), rho = 1.0	PASS	PASS
+P7	abstention |z|<1 top-10% precision gain >= 5 pp	0.0870 -> 0.1429 (+5.6 pp, cov 0.434)	PASS	0.1000 -> 0.2029 (+10.3 pp, cov 0.529)	PASS	PASS
 P8	all gLM AUROCs < 0.70	max 0.5144	PASS	max 0.5449	PASS	PASS
 P9	nullcal >= raw in both GC strata	gc_pres d=+0.0178, gc_chg d=+0.0146	PASS	gc_chg d=+0.0257; gc_pres pending recovery	PENDING	PARTIAL
 P10	part_order share < 0.25	0.2321	PASS	0.2161	PASS	PASS
-P11	Spearman rho(part_order, d_auroc) <= -0.3 across 21 elements	pending Kaggle scores recovery	PENDING	pending Kaggle scores recovery	PENDING	PENDING
+P11	Spearman rho(part_order, d_auroc) <= -0.3 across 21 elements	rho=+0.0143 (q=0.951)	FAIL	pending Kaggle scores recovery	PENDING	PARTIAL (1/2 FAIL)

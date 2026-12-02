@@ -4,10 +4,18 @@
   "at_titration_pearson_nullcal": -0.0456,
   "p3_synthetic_at_titration_pass": true,
   "motif_vs_scrambled_q05_hits_nullcal": 4,
+  "motif_vs_scrambled_positive_motifs": [
+    "CCAAT",
+    "GCbox",
+    "Inr",
+    "TATA"
+  ],
+  "motif_vs_scrambled_inverted_q05_hits_nullcal": 0,
+  "motif_vs_scrambled_inverted_motifs": [],
   "motif_vs_scrambled_total_motifs": 4,
   "ebox_palindrome_max_abs_diff": 0.0,
   "median_part_order_share_mvs": 0.0374,
   "model": "mock_motif",
   "K": 8,
-  "wall_seconds": 37.63
+  "wall_seconds": 6.39
 }

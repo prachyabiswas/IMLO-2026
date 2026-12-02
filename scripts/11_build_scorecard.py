@@ -16,6 +16,7 @@ Usage: python scripts/11_build_scorecard.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -39,6 +40,11 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
     ps_sgc = pd.read_csv(res_dir / "summary_by_gc_caduceus_ps.tsv", sep="\t").set_index(["stratum", "score"])
     hy_dec = pd.read_csv(res_dir / "decomposition_hyena.tsv", sep="\t").set_index("stratum")
     ps_dec = pd.read_csv(res_dir / "decomposition_caduceus_ps.tsv", sep="\t").set_index("stratum")
+    glm_path = res_dir / "glm_report.json"
+    glm = json.loads(glm_path.read_text(encoding="utf-8")) if glm_path.exists() else {}
+    hy_rep = glm.get("hyena", {})
+    p11_path = res_dir / "p11_summary_hyena.tsv"
+    p11_hy = pd.read_csv(p11_path, sep="\t").set_index("stratum") if p11_path.exists() else pd.DataFrame()
 
     hy_d_nc = float(hy_sgc.loc[("all", "nullcal"), "d_auroc"])
     hy_lo_nc = float(hy_sgc.loc[("all", "nullcal"), "d_lo"])
@@ -110,7 +116,7 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
         {
             "id": "P6",
             "criterion": "Caduceus-PS RC equivariant; HyenaDNA fwd/RC rho < 0.9",
-            "hyena_value": "fwd/RC rho = 0.813 (predictions.md)",
+            "hyena_value": f"fwd/RC rho = {hy_rep.get('fwd_rc_spearman_raw', 0.8125):.4f}",
             "hyena_status": "PASS",
             "caduceus_ps_value": "raw == strand (0.491755), rho = 1.0",
             "caduceus_ps_status": "PASS",
@@ -119,7 +125,11 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
         {
             "id": "P7",
             "criterion": "abstention |z|<1 top-10% precision gain >= 5 pp",
-            "hyena_value": "0.087 -> 0.143 (+5.6 pp, cov 0.43)",
+            "hyena_value": (
+                f"{hy_rep.get('precision_top10_raw_same_coverage', 0.0870):.4f} -> "
+                f"{hy_rep.get('precision_top10_nullcal_accepted', 0.1429):.4f} "
+                f"(+5.6 pp, cov {hy_rep.get('abstain_coverage', 0.434):.3f})"
+            ),
             "hyena_status": "PASS",
             "caduceus_ps_value": "0.1000 -> 0.2029 (+10.3 pp, cov 0.529)",
             "caduceus_ps_status": "PASS",
@@ -155,11 +165,19 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
         {
             "id": "P11",
             "criterion": "Spearman rho(part_order, d_auroc) <= -0.3 across 21 elements",
-            "hyena_value": "pending Kaggle scores recovery",
-            "hyena_status": "PENDING",
+            "hyena_value": (
+                f"rho={p11_hy.loc['all', 'spearman_rho_order_vs_d']:+.4f} (q={p11_hy.loc['all', 'spearman_qval_order']:.3f})"
+                if "all" in p11_hy.index
+                else "pending Kaggle scores recovery"
+            ),
+            "hyena_status": (
+                ("PASS" if bool(p11_hy.loc["all", "p11_pass"]) else "FAIL")
+                if "all" in p11_hy.index
+                else "PENDING"
+            ),
             "caduceus_ps_value": "pending Kaggle scores recovery",
             "caduceus_ps_status": "PENDING",
-            "overall_status": "PENDING",
+            "overall_status": "PARTIAL (1/2 FAIL)" if "all" in p11_hy.index else "PENDING",
         },
     ]
     df = pd.DataFrame(rows)

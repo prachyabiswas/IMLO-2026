@@ -397,7 +397,11 @@ point estimate anywhere is larger — +0.0262, trinucleotide nulling on HyenaDNA
 GC-preserving variants — but its interval runs from −0.0430 to +0.0779 and says nothing.
 
 Both supported gains are real and both are small. Against a replicate ceiling of 0.958, a
-gain of 0.023 from a base of 0.495 does not make the score usable.
+gain of 0.023 from a base of 0.495 does not make the score usable. Moreover, after
+Benjamini–Hochberg FDR correction across the HyenaDNA `(stratum, score)` family
+(`results/fdr_hyena.tsv`), pooled `tri_null` vs `raw` shifts from uncorrected Wilcoxon
+$p = 0.0319$ to $q = 0.4485$ (no calibrated score remains significant at $q < 0.05$ in any
+stratum).
 
 **This is the paper's central negative claim.** Three-quarters of the score is composition,
 and removing it buys about two AUROC points. The share of the score that is composition and
@@ -420,21 +424,35 @@ GC-preserving variants it actively *hurts*, −0.0145 with a CI excluding zero. 
 not average these away. Report that the negative control behaves inconsistently and say
 what that limits.
 
-**Abstention.** At coverage 0.529, precision on the top 10% of calls is 0.2029 for the
-calibrated score against 0.1000 for raw — a gain of 10.3 percentage points, against a
-pre-registered threshold of 5 (P7, passed).
+**Abstention.** Both models pass pre-registered `P7`: on **HyenaDNA** (`results/glm_report.json`),
+abstaining at `|z| < 1` keeps coverage `0.434` and raises top-10% precision from `0.0870`
+(`raw`) to `0.1429` (`+5.6 pp`); on **Caduceus-PS** (`predictions.md`), coverage is `0.529`
+and precision rises from `0.1000` to `0.2029` (`+10.3 pp`).
 
-**Window sensitivity.** `[PENDING]` The order share is measured at `w = 2`. The sweep over
-`w` on a subset of elements is the experiment that turns this caveat into a result: the
-curve of order share against window width estimates how far each model's variant-level
-context actually reaches.
+**Window sensitivity (HyenaDNA measured; Caduceus-PS `[PENDING]`).** Sweeping fixed
+half-width `w` across `HBB`, `HBG1`, and `TERT-HEK` (`K = 16`, `results/window_sweep_hyena.tsv`)
+shows `part_order` decaying monotonically as wider windows trap more local structure inside
+shuffles: `0.1944` (`w=2`), `0.1606` (`w=5`), `0.1397` (`w=10`), `0.1210` (`w=20`), and
+`0.1008` (`w=40`), while `part_mono` rises from `0.3474` to `0.6610` and `nullcal` AUROC
+stays flat (`0.482 -> 0.480`). HyenaDNA retains some $>40\text{ bp}$ context dependence,
+but it carries no variant-effect signal.
 
-**Does composition share predict where the score fails?** `[PENDING]` Pre-registered in
-`predictions.md` before running. The mechanism predicts that elements whose score is mostly
-composition are the elements where nulling helps most, so `d_auroc` should correlate
-positively with composition share across the 21 elements. If it holds in both models, the
-composition share becomes a label-free diagnostic for whether a zero-shot score can be
-trusted on a given element. If it does not hold, that is reported as a failure.
+**Does composition share predict where the score fails (`P11`)? Failed on HyenaDNA;
+Caduceus-PS `[PENDING]`.** Pre-registered in `predictions.md` (`rho <= -0.3` required).
+Across the 21 elements on HyenaDNA (`results/p11_summary_hyena.tsv`), Spearman correlation
+between `part_order` and `d_auroc` is `+0.0143` ($p = 0.951, q = 0.951$) pooled, `+0.0421`
+in `gc_preserving`, and `+0.2468` ($p = 0.281, q = 0.843$) in `gc_changing` — no correlation
+(weak opposite sign in `gc_changing`). Composition share cannot be used as a label-free
+predictor of calibration gain on HyenaDNA.
+
+**Synthetic probe suite (HyenaDNA, 2,210 sequences, `K = 16`).** In `results/synthetic_summary_hyena.tsv`:
+- `at_titration`: `raw` Pearson $r = +0.6013$ ($q = 1.46 \times 10^{-53}$) collapses to
+  `nullcal` $r = +0.0133$ ($q = 0.909$), passing the synthetic composition-removal check.
+- `strand_flip` `Ebox` palindrome check: max `|fwd - rc| = 9.16e-06`.
+- `motif_vs_scrambled`: after calibration, `1/4` motifs shows positive intact-over-scrambled
+  preference (`GCbox`: `+0.868`, `72%` wins, $q = 4.16 \times 10^{-4}$), `1/4` is significantly
+  *inverted* (`CCAAT`: `-0.604`, `30%` wins, $q = 4.91 \times 10^{-3}$), and `TATA`/`Inr` plus
+  `position_scan` and `spacing` show no effect ($q \ge 0.601$).
 
 ### 5.5 Compute cost, scalability, and clinical decision rule
 
@@ -471,8 +489,9 @@ alts; `1.5x` causal, `3.0x` masked per-SNV cost):
    NullCal (`19%` noise/signal) to **GC-changing** variants (`66.7%` of SNVs, where
    mono+dinucleotide shares reach `65.6%` in HyenaDNA and `66.9%` in Caduceus-PS); escalate
    to `K = 32` (`9%` noise/signal) only on borderline candidates near `|z| = 1.0`; and
-   **abstain whenever `|z_nullcal| < 1.0`** (`52.9%` coverage, raising HyenaDNA top-10%
-   precision from `0.1000` to `0.2029`, passing P7).
+   **abstain whenever `|z_nullcal| < 1.0`** (keeping `43.4%` coverage on HyenaDNA with
+   top-10% precision `0.0870 -> 0.1429`, and `52.9%` coverage on Caduceus-PS with
+   `0.1000 -> 0.2029`, both passing P7).
 
 **Failure modes requiring human or automated QC checks.**
 1. *Degenerate LM head (`Caduceus-Ph`):* `100%` NaN in `fp16`, or `part_di = 0.0` and
@@ -507,7 +526,7 @@ HyenaDNA):
 | `P8` | All gLM AUROCs $< 0.70$ | max `0.5144` (PASS) | max `0.5449` (PASS) | PASS |
 | `P9` | `nullcal >= raw` in both GC strata | `+0.0178`, `+0.0146` (PASS) | `gc_chg +0.0257`; `gc_pres` pending | PARTIAL |
 | `P10` | `part_order` share $< 0.25$ | `0.2321` (PASS) | `0.2161` (PASS) | PASS |
-| `P11` | $\rho(\text{part\_order}, d_{\text{auroc}}) \le -0.3$ | pending Kaggle recovery | pending Kaggle recovery | PENDING |
+| `P11` | $\rho(\text{part\_order}, d_{\text{auroc}}) \le -0.3$ | `+0.0143` ($q=0.951$) (FAIL) | pending Kaggle recovery | PARTIAL (`1/2` FAIL) |
 
 - **P1** failed for HyenaDNA: the GC shortcut ratio was 1.174, outside the predicted band.
   It passed for Caduceus-PS.
