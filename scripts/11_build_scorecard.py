@@ -43,8 +43,11 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
     glm_path = res_dir / "glm_report.json"
     glm = json.loads(glm_path.read_text(encoding="utf-8")) if glm_path.exists() else {}
     hy_rep = glm.get("hyena", {})
-    p11_path = res_dir / "p11_summary_hyena.tsv"
-    p11_hy = pd.read_csv(p11_path, sep="\t").set_index("stratum") if p11_path.exists() else pd.DataFrame()
+    ps_rep = glm.get("caduceus_ps", {})
+    p11_hy_path = res_dir / "p11_summary_hyena.tsv"
+    p11_hy = pd.read_csv(p11_hy_path, sep="\t").set_index("stratum") if p11_hy_path.exists() else pd.DataFrame()
+    p11_ps_path = res_dir / "p11_summary_caduceus_ps.tsv"
+    p11_ps = pd.read_csv(p11_ps_path, sep="\t").set_index("stratum") if p11_ps_path.exists() else pd.DataFrame()
 
     hy_d_nc = float(hy_sgc.loc[("all", "nullcal"), "d_auroc"])
     hy_lo_nc = float(hy_sgc.loc[("all", "nullcal"), "d_lo"])
@@ -65,25 +68,38 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
     ps_auc_mo = float(ps_sgc.loc[("all", "mono_null"), "auroc"])
     ps_d_rs = float(ps_sgc.loc[("all", "random_shift"), "d_auroc"])
     ps_max_auc = float(ps_sgc.loc["all", "auroc"].max())
+    ps_p9 = (
+        bool(
+            ps_sgc.loc[("gc_preserving", "nullcal"), "d_auroc"] >= 0
+            and ps_sgc.loc[("gc_changing", "nullcal"), "d_auroc"] >= 0
+        )
+        if ("gc_preserving", "nullcal") in ps_sgc.index
+        else None
+    )
     ps_ord = float(ps_dec.loc["all", "part_order"])
+
+    hy_gc_raw = hy_rep.get("gc_ratio", {}).get("raw", 1.174)
+    hy_gc_nc = hy_rep.get("gc_ratio", {}).get("nullcal", 1.071)
+    ps_gc_raw = ps_rep.get("gc_ratio", {}).get("raw")
+    ps_gc_nc = ps_rep.get("gc_ratio", {}).get("nullcal")
 
     rows = [
         {
             "id": "P1",
             "criterion": "raw GC ratio >= 1.3",
-            "hyena_value": "1.174 (predictions.md)",
-            "hyena_status": "FAIL",
-            "caduceus_ps_value": "passed (predictions.md; exact ratio in Kaggle log)",
-            "caduceus_ps_status": "PASS",
+            "hyena_value": f"{hy_gc_raw:.3f}",
+            "hyena_status": "PASS" if hy_gc_raw >= 1.3 else "FAIL",
+            "caduceus_ps_value": f"{ps_gc_raw:.3f}" if ps_gc_raw is not None else "passed (predictions.md)",
+            "caduceus_ps_status": ("PASS" if ps_gc_raw >= 1.3 else "FAIL") if ps_gc_raw is not None else "PASS",
             "overall_status": "MIXED (1/2)",
         },
         {
             "id": "P2",
             "criterion": "nullcal GC ratio in [0.8, 1.2]",
-            "hyena_value": "1.071 (predictions.md)",
-            "hyena_status": "PASS",
-            "caduceus_ps_value": "passed (predictions.md; exact ratio in Kaggle log)",
-            "caduceus_ps_status": "PASS",
+            "hyena_value": f"{hy_gc_nc:.3f}",
+            "hyena_status": "PASS" if 0.8 <= hy_gc_nc <= 1.2 else "FAIL",
+            "caduceus_ps_value": f"{ps_gc_nc:.3f}" if ps_gc_nc is not None else "passed (predictions.md)",
+            "caduceus_ps_status": ("PASS" if 0.8 <= ps_gc_nc <= 1.2 else "FAIL") if ps_gc_nc is not None else "PASS",
             "overall_status": "PASS",
         },
         {
@@ -149,9 +165,13 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
             "criterion": "nullcal >= raw in both GC strata",
             "hyena_value": f"gc_pres d={hy_sgc.loc[('gc_preserving','nullcal'),'d_auroc']:+.4f}, gc_chg d={hy_sgc.loc[('gc_changing','nullcal'),'d_auroc']:+.4f}",
             "hyena_status": "PASS" if hy_p9 else "FAIL",
-            "caduceus_ps_value": f"gc_chg d={ps_sgc.loc[('gc_changing','nullcal'),'d_auroc']:+.4f}; gc_pres pending recovery",
-            "caduceus_ps_status": "PENDING",
-            "overall_status": "PARTIAL",
+            "caduceus_ps_value": (
+                f"gc_pres d={ps_sgc.loc[('gc_preserving','nullcal'),'d_auroc']:+.4f}, gc_chg d={ps_sgc.loc[('gc_changing','nullcal'),'d_auroc']:+.4f}"
+                if ps_p9 is not None
+                else f"gc_chg d={ps_sgc.loc[('gc_changing','nullcal'),'d_auroc']:+.4f}; gc_pres pending recovery"
+            ),
+            "caduceus_ps_status": ("PASS" if ps_p9 else "FAIL") if ps_p9 is not None else "PENDING",
+            "overall_status": ("PASS" if (hy_p9 and ps_p9) else "MIXED") if ps_p9 is not None else "PARTIAL",
         },
         {
             "id": "P10",
@@ -175,9 +195,22 @@ def build_predictions_scorecard(res_dir: Path = RES) -> pd.DataFrame:
                 if "all" in p11_hy.index
                 else "PENDING"
             ),
-            "caduceus_ps_value": "pending Kaggle scores recovery",
-            "caduceus_ps_status": "PENDING",
-            "overall_status": "PARTIAL (1/2 FAIL)" if "all" in p11_hy.index else "PENDING",
+            "caduceus_ps_value": (
+                f"rho={p11_ps.loc['all', 'spearman_rho_order_vs_d']:+.4f} (q={p11_ps.loc['all', 'spearman_qval_order']:.3f})"
+                if "all" in p11_ps.index
+                else "pending Kaggle scores recovery"
+            ),
+            "caduceus_ps_status": (
+                ("PASS" if bool(p11_ps.loc["all", "p11_pass"]) else "FAIL")
+                if "all" in p11_ps.index
+                else "PENDING"
+            ),
+            "overall_status": (
+                "FAIL"
+                if ("all" in p11_hy.index and "all" in p11_ps.index
+                    and not p11_hy.loc["all", "p11_pass"] and not p11_ps.loc["all", "p11_pass"])
+                else ("PARTIAL (1/2 FAIL)" if "all" in p11_hy.index else "PENDING")
+            ),
         },
     ]
     df = pd.DataFrame(rows)

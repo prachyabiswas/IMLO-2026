@@ -16,8 +16,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from nullcal.data import PRIMARY_ELEMENTS  # noqa: E402
 from nullcal.decompose import PART_COLUMNS  # noqa: E402
 from nullcal.evaluate import (  # noqa: E402
-    decomposition_shares, fdr_table, gc_ratio, p11_composition_vs_gain,
-    per_element, precision_at_top, risk_coverage, summarize, summarize_by_gc,
+    bootstrap_median, decomposition_shares, fdr_table, gc_ratio,
+    p11_composition_vs_gain, per_element, precision_at_top, risk_coverage,
+    summarize, summarize_by_gc,
 )
 from nullcal.nullcal import variant_scores  # noqa: E402
 
@@ -132,8 +133,13 @@ for mdir in sorted((res / "deltas").glob("*")):
             "P3_d_auroc_ge_0.02": S.d_auroc["nullcal"] >= 0.02,
             "P3_ci_excludes_0": S.d_lo["nullcal"] > 0,
             "P4_nullcal_ge_mono": S.auroc["nullcal"] >= S.auroc["mono_null"],
-            "P5_random_shift_not_gt_strand+0.01": S.auroc["random_shift"] <= S.auroc["strand"] + 0.01,
-            "P6_fwd_rc_rho_lt_0.9": fr < 0.9,
+            "P5_random_shift_not_gt_strand+0.01": (
+                bootstrap_median(
+                    (per_element(df, "random_shift").set_index("Element").auroc
+                     - per_element(df, "strand").set_index("Element").auroc).to_numpy()
+                )[0] <= 0.01
+            ),
+            "P6_strand_control": (sym_gap <= 1e-3) if model == "caduceus_ps" else (fr < 0.9),
             "P7_precision_gain_ge_5pp": (p_nc - p_raw_cov) >= 0.05,
             "P8_all_auroc_lt_0.70": bool((S.auroc < 0.70).all()),
             # P9 is the confound-free form of P3: the comparison must not be

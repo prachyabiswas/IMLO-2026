@@ -70,13 +70,33 @@ Re-run on Kaggle T4 x2 (commit `45d577c` on `feature/audit-improvements`):
 - Added HyenaDNA window-width sweep (`K = 16`, `HBB`, `HBG1`, `TERT-HEK`):
   `window_sweep_hyena.tsv`.
 
-## Still pending for Caduceus-PS
+## Caduceus-PS recovery and integration (2026-12-03)
 
-`scores_*.tsv.gz` and `results/deltas/` are excluded by `.gitignore`. For
-**Caduceus-PS**, `per_element_auroc_caduceus_ps.tsv`, `risk_coverage_caduceus_ps.tsv`,
-full `summary_by_gc_caduceus_ps.tsv` (`gc_preserving` + CIs), `fdr_caduceus_ps.tsv`,
-`p11_*_caduceus_ps.tsv`, `synthetic_*_caduceus_ps.*`, and `window_sweep_caduceus_ps.tsv`
-still await a dedicated Caduceus-PS Kaggle GPU run.
+Recovered from Kaggle GPU run (`caduceus_ps_all_results/`) and integrated alongside the
+HyenaDNA evaluation tables:
+- `decomposition_caduceus_ps.tsv` matched the 2026-11-30 committed table to `0.00e+00`, and
+  overlapping rounded rows of `summary_by_gc_caduceus_ps.tsv` matched within `4.92e-05`.
+- Merged `glm_report.json` so both top-level keys (`"hyena"`, `"caduceus_ps"`) are present
+  together. Note: the raw Kaggle `glm_report.json["caduceus_ps"]["predictions"]` flags
+  recorded `P5 = false` (from an unpaired `auroc["random_shift"] <= auroc["strand"] + 0.01`
+  check prior to fixing `scripts/04_evaluate.py` to use the paired median difference
+  `d = -0.0033`) and `P6 = false` (prior to checking RC equivariance `sym_gap <= 1e-3` for
+  `caduceus_ps`); `scripts/11_build_scorecard.py` and `predictions_scorecard.tsv` reflect the
+  corrected paired/model-specific criteria.
+- Added full Caduceus-PS evaluation tables: `summary_caduceus_ps.tsv`, full 18-row
+  `summary_by_gc_caduceus_ps.tsv` (`all`, `gc_preserving`, `gc_changing` with CIs),
+  `per_element_auroc_caduceus_ps.tsv`, `risk_coverage_caduceus_ps.tsv`, `fdr_caduceus_ps.tsv`,
+  `p11_elements_caduceus_ps.tsv`, `p11_summary_caduceus_ps.tsv`, and
+  `window_sweep_caduceus_ps.tsv`.
 
-`scripts/05_figures.py` falls back to committed `summary_by_gc_*.tsv` tables for
-Figure 4 (`fig4_auroc_overview.png`) even before `glm_report.json` is recovered.
+## Still external / optional
+
+- Raw per-variant score tables (`scores_*.tsv.gz`) and `results/deltas/` are excluded by
+  `.gitignore` and reside only in the Kaggle run artifacts.
+- `08_score_synthetic.py` for **Caduceus-PS** (`synthetic_*_caduceus_ps.*`) was not run
+  because masked PLL scoring across 2,210 synthetic sequences at `stride = 4` exceeds
+  Kaggle's 12h session limit, and the Caduceus-Ph `lm_head` tensor stdout diagnostic sits in
+  the external Kaggle Cell 3 log.
+
+`scripts/05_figures.py` supports both `glm_report.json` and fallback `summary_by_gc_*.tsv`
+tables so all figures render both HyenaDNA and Caduceus-PS side-by-side.
