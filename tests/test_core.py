@@ -411,3 +411,61 @@ def test_build_summary_hyena_and_scorecard(tmp_path):
     assert list(card["id"]) == [f"P{k}" for k in range(1, 12)]
     assert card.set_index("id").loc["P3", "overall_status"] == "FAIL"
     assert card.set_index("id").loc["P10", "overall_status"] == "PASS"
+
+
+def test_synthetic_skip_rc_chunking_and_shard_merge(tmp_path):
+    from importlib import import_module
+    from nullcal.synthetic import _score_sequences
+
+    class _DummyMasked:
+        kind = "masked"
+        rc_equivariant = True
+
+        def masked_logprobs(self, seqs, pos):
+            # Deterministic base-dependent logits shaped [len(seqs), 4]
+            bases = "ACGT"
+            out = np.zeros((len(seqs), 4), dtype=float)
+            for idx, (s, p) in enumerate(zip(seqs, pos)):
+                b = bases.index(s[p])
+                out[idx] = -2.0
+                out[idx, b] = -0.25 - 0.01 * (p % 5)
+            return out
+
+    syn = pd.read_csv(ROOT / "data" / "synthetic_suite.csv")
+    sub = pd.concat([
+        syn[syn.task == "at_titration"].iloc[::25],
+        syn[syn.task == "motif_vs_scrambled"].groupby("motif").head(20),
+        syn[syn.task == "position_scan"].head(12),
+        syn[syn.task == "spacing"].head(12),
+        syn[syn.task == "strand_flip"].groupby("motif").head(10),
+    ], ignore_index=True)
+
+    # 1. Chunked masked scoring must match unchunked exactly
+    dummy = _DummyMasked()
+    test_seqs = sub["sequence"].iloc[:11].tolist()
+    a = _score_sequences(dummy, test_seqs, pll_stride=10, chunk_seqs=3)
+    b = _score_sequences(dummy, test_seqs, pll_stride=10, chunk_seqs=100)
+    assert np.allclose(a, b, atol=1e-12)
+
+    # 2. skip_rc=True matches skip_rc=False on an RC-equivariant scorer
+    scorer = MotifCompositionMockScorer(1.0, 5.0)
+    scorer.rc_equivariant = True
+    full = score_synthetic_suite(sub, scorer, K=4, seed=7)
+    ref = score_synthetic_suite(sub, scorer, K=4, seed=7, skip_rc=False)
+    assert np.allclose(full["raw"], ref["raw"], atol=1e-12)
+    assert np.allclose(full["strand"], ref["strand"], atol=1e-12)
+    assert np.allclose(full["nullcal_diff"], ref["nullcal_diff"], atol=1e-12)
+
+    # 3. Sharded scoring + merge_shards restores exact order and report
+    sys.path.insert(0, str(ROOT / "scripts"))
+    mod = import_module("08_score_synthetic")
+    for i in range(2):
+        part = score_synthetic_suite(sub.iloc[i::2].reset_index(drop=True), scorer, K=4, seed=7)
+        part.to_csv(tmp_path / f"synthetic_scores_dummy_part{i}of2.tsv.gz", sep="\t", index=False)
+
+    rep_merged = mod.merge_shards(sub, "dummy", 2, tmp_path, K=4, wall_seconds=1.5)
+    _, rep_ref = evaluate_synthetic_suite(full)
+    assert rep_merged["at_titration_pearson_raw"] == rep_ref["at_titration_pearson_raw"]
+    assert rep_merged["motif_vs_scrambled_positive_motifs"] == rep_ref["motif_vs_scrambled_positive_motifs"]
+    assert (tmp_path / "synthetic_scores_dummy.tsv.gz").exists()
+    assert not (tmp_path / "synthetic_scores_dummy_part0of2.tsv.gz").exists()

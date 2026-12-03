@@ -52,24 +52,34 @@ class MotifCompositionMockScorer:
         return out
 
 
-def _score_sequences(scorer: Any, seqs: list[str], pll_stride: int = 1) -> np.ndarray:
+def _score_sequences(
+    scorer: Any,
+    seqs: list[str],
+    pll_stride: int = 1,
+    chunk_seqs: int = 500,
+) -> np.ndarray:
     """Whole-sequence log-probability (causal) or pseudo-log-likelihood (masked)."""
     if scorer.kind == "causal":
         return np.asarray(scorer.seq_logprob(seqs), dtype=float)
 
     # Masked LM pseudo-log-likelihood over positions 0, pll_stride, ...
+    # Process in chunks of sequences so memory stays bounded and logs update.
     BASES = "ACGT"
     L = len(seqs[0])
     positions = list(range(0, L, pll_stride))
-    batch_seqs, batch_pos, targets = [], [], []
-    for s in seqs:
-        for p in positions:
-            batch_seqs.append(s)
-            batch_pos.append(p)
-            targets.append(BASES.index(s[p]))
-    lp = scorer.masked_logprobs(batch_seqs, batch_pos)  # [N * n_pos, 4]
-    sel = lp[np.arange(len(targets)), targets].reshape(len(seqs), len(positions))
-    return sel.sum(axis=1) * (L / len(positions))
+    chunks: list[np.ndarray] = []
+    for start in range(0, len(seqs), chunk_seqs):
+        sub_seqs = seqs[start : start + chunk_seqs]
+        batch_seqs, batch_pos, targets = [], [], []
+        for s in sub_seqs:
+            for p in positions:
+                batch_seqs.append(s)
+                batch_pos.append(p)
+                targets.append(BASES.index(s[p]))
+        lp = scorer.masked_logprobs(batch_seqs, batch_pos)  # [sub * n_pos, 4]
+        sel = lp[np.arange(len(targets)), targets].reshape(len(sub_seqs), len(positions))
+        chunks.append(sel.sum(axis=1) * (L / len(positions)))
+    return np.concatenate(chunks)
 
 
 def score_synthetic_suite(
@@ -78,10 +88,17 @@ def score_synthetic_suite(
     K: int = 8,
     seed: int = 2026,
     pll_stride: int = 4,
+    skip_rc: bool | None = None,
 ) -> pd.DataFrame:
     """Score every sequence in `synthetic_suite.csv` with raw, strand-averaged,
     and k-level NullCal scores (k = 1, 2, 3) plus exact decomposition parts.
+
+    When `skip_rc` is True (default for scorers with `rc_equivariant=True`),
+    `lp_rc` is copied from `lp_fwd` instead of re-scoring reverse complements.
     """
+    if skip_rc is None:
+        skip_rc = bool(getattr(scorer, "rc_equivariant", False))
+
     seqs = df["sequence"].tolist()
     n = len(seqs)
 
@@ -97,10 +114,14 @@ def score_synthetic_suite(
         for k in (1, 2, 3):
             bgs.extend(klet_shuffle(s, k, seq_rng) for _ in range(K))
         all_fwd.extend(bgs)
-        all_rc.extend(revcomp(b) for b in bgs)
+        if not skip_rc:
+            all_rc.extend(revcomp(b) for b in bgs)
 
     lp_fwd = _score_sequences(scorer, all_fwd, pll_stride=pll_stride).reshape(n, n_bgs)
-    lp_rc = _score_sequences(scorer, all_rc, pll_stride=pll_stride).reshape(n, n_bgs)
+    if skip_rc:
+        lp_rc = lp_fwd
+    else:
+        lp_rc = _score_sequences(scorer, all_rc, pll_stride=pll_stride).reshape(n, n_bgs)
     sym = 0.5 * (lp_fwd + lp_rc)
 
     m_mono = sym[:, 1 : 1 + K].mean(axis=1)

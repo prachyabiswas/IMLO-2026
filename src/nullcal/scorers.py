@@ -34,6 +34,7 @@ DEFAULT_HALF_WIDTH = 2
 
 class _HF:
     required_half_width = DEFAULT_HALF_WIDTH
+    rc_equivariant = False
 
     def __init__(self, name: str, device: str = "cuda", batch_size: int = 64,
                  fp16: bool = False, single_nt: bool = True):
@@ -52,7 +53,13 @@ class _HF:
             assert len(set(self.base_ids)) == 4
 
     def _ids(self, seqs):
-        return [self.tok(s, add_special_tokens=False)["input_ids"] for s in seqs]
+        cache: dict[str, list[int]] = {}
+        return [
+            cache[s] if s in cache else cache.setdefault(
+                s, self.tok(s, add_special_tokens=False)["input_ids"]
+            )
+            for s in seqs
+        ]
 
     def _batch(self, seqs):
         return self.torch.tensor(self._ids(seqs), device=self.device)
@@ -119,6 +126,7 @@ class MaskedScorer(_HF):
 
     def __init__(self, name="caduceus_ph", **kw):
         super().__init__(name, **kw)
+        self.rc_equivariant = (name == "caduceus_ps")
         self.model = load_masked_lm(self.repo, self.dtype).to(self.device).eval()
         self.mask_id = self.tok.mask_token_id
         assert self.mask_id is not None
