@@ -451,14 +451,21 @@ in `gc_preserving`; `+0.1675`, $p = 0.468, q = 0.702$ in `gc_changing`). Neither
 a significant pooled relationship; composition share cannot be used as a label-free predictor
 of calibration gain.
 
-**Synthetic probe suite (HyenaDNA, 2,210 sequences, `K = 16`).** In `results/synthetic_summary_hyena.tsv`:
-- `at_titration`: `raw` Pearson $r = +0.6013$ ($q = 1.46 \times 10^{-53}$) collapses to
-  `nullcal` $r = +0.0133$ ($q = 0.909$), passing the synthetic composition-removal check.
-- `strand_flip` `Ebox` palindrome check: max `|fwd - rc| = 9.16e-06`.
-- `motif_vs_scrambled`: after calibration, `1/4` motifs shows positive intact-over-scrambled
-  preference (`GCbox`: `+0.868`, `72%` wins, $q = 4.16 \times 10^{-4}$), `1/4` is significantly
-  *inverted* (`CCAAT`: `-0.604`, `30%` wins, $q = 4.91 \times 10^{-3}$), and `TATA`/`Inr` plus
-  `position_scan` and `spacing` show no effect ($q \ge 0.601$).
+**Synthetic probe suite (2,210 sequences; HyenaDNA `K = 16`, Caduceus-PS `K = 8`).** Both
+models reproduce the same structural behaviour across `results/synthetic_summary_hyena.tsv`
+and `results/synthetic_summary_caduceus_ps.tsv`:
+- `at_titration`: HyenaDNA `raw` Pearson $r = +0.6013$ ($q = 1.46 \times 10^{-53}$) collapses to
+  `nullcal` $r = +0.0133$ ($q = 0.909$); Caduceus-PS `raw` $r = +0.3741$ ($q = 3.37 \times 10^{-18}$)
+  collapses to `nullcal` $r = +0.0471$ ($q = 0.799$). Both pass the synthetic
+  composition-removal check (`|r| < 0.15`).
+- `strand_flip` `Ebox` palindrome check: max `|fwd - rc| = 9.16e-06` (HyenaDNA) and `0.0`
+  (Caduceus-PS, exact RC equivariance).
+- `motif_vs_scrambled`: after calibration, HyenaDNA shows `1/4` motifs positive (`GCbox`:
+  `+0.868`, `72%` wins, $q = 4.16 \times 10^{-4}$), `1/4` significantly *inverted* (`CCAAT`:
+  `-0.604`, `30%` wins, $q = 4.91 \times 10^{-3}$), and no `TATA`/`Inr`, `position_scan`, or
+  `spacing` effect ($q \ge 0.601$); Caduceus-PS shows `0/4` BH-significant motifs (`nullcal_diff`
+  $q \ge 0.238$), `median_part_order_share_mvs = 0.0228`, and no `position_scan` or `spacing`
+  effect ($q \ge 0.961$).
 
 ### 5.5 Compute cost, scalability, and clinical decision rule
 
