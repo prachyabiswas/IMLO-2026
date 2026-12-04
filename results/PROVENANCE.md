@@ -89,14 +89,13 @@ HyenaDNA evaluation tables:
   `p11_elements_caduceus_ps.tsv`, `p11_summary_caduceus_ps.tsv`, and
   `window_sweep_caduceus_ps.tsv`.
 - Added Caduceus-PS synthetic probe suite (`K = 8`, `pll_stride = 4`, `--fp16 --gpus 2`,
-  `7,013.69 s` wall time): `synthetic_summary_caduceus_ps.tsv` and
-  `synthetic_report_caduceus_ps.json`.
+  `7,013.69 s` wall time): `synthetic_scores_caduceus_ps.tsv.gz`,
+  `synthetic_summary_caduceus_ps.tsv`, and `synthetic_report_caduceus_ps.json`.
 
 ## Still external / optional
 
-- Raw per-variant score tables (`scores_*.tsv.gz`), `results/deltas/`, and raw
-  `synthetic_scores_caduceus_ps.tsv.gz` reside in the Kaggle run artifacts (or excluded by
-  `.gitignore`).
+- Raw per-variant score tables (`scores_*.tsv.gz`) and `results/deltas/` are excluded by
+  `.gitignore` and reside only in the Kaggle run artifacts.
 - The Caduceus-Ph `lm_head` tensor stdout diagnostic sits in the external Kaggle Cell 3 log.
 
 `scripts/05_figures.py` supports both `glm_report.json` and fallback `summary_by_gc_*.tsv`
