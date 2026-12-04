@@ -1,7 +1,9 @@
 -r requirements.txt
 torch>=2.1
-transformers>=4.38
-# Caduceus (Mamba-based) additionally needs, on a CUDA machine:
-#   pip install mamba-ssm causal-conv1d
-# HyenaDNA needs einops:
+transformers>=4.38,<5.0
+# HyenaDNA needs einops; Caduceus build also needs packaging and ninja:
 einops>=0.7
+packaging
+ninja
+# Caduceus (Mamba-based) additionally needs, on a CUDA machine (with torch visible to setup.py):
+#   MAX_JOBS=4 pip install --no-build-isolation causal-conv1d mamba-ssm
