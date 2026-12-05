@@ -79,10 +79,20 @@ Clarity of writing is worth 10 points across the whole report.
    page number, top right of every page" among its requirements, so the document is now short
    of one stated requirement. Putting it back is a one-line change. If the objection was the
    name rather than the header, `Kumar et al.` or all three surnames both satisfy the rule.
-5. **The page budget is now full.** Body text ends partway into page 10 and Works Cited
-   begins there, so the report is inside the ten-page limit with no slack. Anything added
-   needs a corresponding cut. The draft carries three tables and one figure (the
-   decomposition, beside Table 2).
+5. **The page budget is full.** The body occupies exactly ten pages and Works Cited begins
+   on page 10, so the report is inside the limit with no slack. Anything added needs a
+   corresponding cut.
+
+   The draft carries three figures and one table. Figure 1 is the nested-identity panel,
+   which does the work the old nesting paragraph did. Figure 2 replaced the composition
+   baseline table: it shows the same numbers and also shows that every score in the study
+   sits in a band of width 0.09 around chance while the ceiling stands at 0.96, which a table
+   cannot. Figure 3 replaced the decomposition table. The one surviving table holds the three
+   largest gains with their FDR-corrected q-values, because those four numbers are the
+   paper's central negative result and need to be read exactly.
+
+   Figures were sized to stay legible at 12 pt double spacing. Do not shrink them to make
+   room; cut words instead.
 
 ## Sources
 
