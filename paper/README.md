@@ -53,18 +53,24 @@ Clarity of writing is worth 10 points across the whole report.
 
 1. **Rewrite every sentence.** The draft carries the argument and the numbers in the right
    order. The prose is a starting point and the team writes its own.
-2. **Verify the Works Cited entries.** The Kircher, Tang, Altschul, Gribskov, Karlin and
-   Benjamini-Hochberg entries are solid. **The HyenaDNA, Caduceus and Tomaz da Silva entries
-   were written from memory and must be checked against the actual papers** — volume, year,
-   article number, exact title. A wrong citation is worse than a missing one.
-3. **Add in-text page numbers.** MLA wants (Author page). The draft cites by author only,
-   which is acceptable for a whole-work reference but not where a specific claim or figure
-   is being attributed.
+2. **Works Cited is verified.** All nine entries were checked against the publishers in
+   December 2026. One was wrong and is now fixed: the Tomaz da Silva entry carried the
+   *preprint* title ("...DNA language models reveals genomic functional elements") against
+   the *journal* citation. The published Nature Genetics title is "Nucleotide Dependency
+   Analysis of Genomic Language Models **Detects** Functional Elements" (vol. 57, no. 10,
+   2025, pp. 2589–602). Caduceus gained its PMLR volume and page range (235:43632–48) and
+   HyenaDNA its page range. Re-verify only if an entry is edited.
+3. **Add in-text page numbers where a specific claim is attributed.** MLA wants (Author
+   page). The draft cites by author only. That is acceptable for a whole-work reference, and
+   four of the nine sources are articles identified by article number rather than a page
+   range, where author-only is correct. But where Tang et al. or Tomaz da Silva are credited
+   with a specific finding, find the page and add it. Do not invent page numbers.
 4. **Decide the running header name.** It currently reads "Kumar", the first author's last
    name. Confirm that is what the team wants for a three-author report.
-5. **Check whether figures earn their space.** The draft has three tables and no figures.
-   `figures/fig1_decomposition.png` is the obvious candidate if a visual would say it better
-   than Table 2, but it costs roughly half a page.
+5. **The page budget is now full.** Body text ends partway into page 10 and Works Cited
+   begins there, so the report is inside the ten-page limit with no slack. Anything added
+   needs a corresponding cut. The draft carries three tables and one figure (the
+   decomposition, beside Table 2).
 
 ## Numbers
 
