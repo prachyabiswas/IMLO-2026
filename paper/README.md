@@ -14,7 +14,7 @@ Taken from the format page, not from any paper we were using as a model:
 | Font | 12 pt Times New Roman |
 | Spacing | double throughout |
 | Margins | 1 inch on every side |
-| Header | last name and page number, top right of every page |
+| Header | last name and page number, top right of every page — **currently removed at the team's request; see below** |
 | First page | names, school and date at top left, then a centred title |
 | Length | **ten pages at most**, not counting Works Cited |
 | File | one PDF |
@@ -74,12 +74,20 @@ Clarity of writing is worth 10 points across the whole report.
    four of the nine sources are articles identified by article number rather than a page
    range, where author-only is correct. But where Tang et al. or Tomaz da Silva are credited
    with a specific finding, find the page and add it. Do not invent page numbers.
-4. **Decide the running header name.** It currently reads "Kumar", the first author's last
-   name. Confirm that is what the team wants for a three-author report.
+4. **The running header is gone, and the format page asks for one.** It read "Kumar", the
+   first author's last name, and was removed on request. The format page lists "Last name and
+   page number, top right of every page" among its requirements, so the document is now short
+   of one stated requirement. Putting it back is a one-line change. If the objection was the
+   name rather than the header, `Kumar et al.` or all three surnames both satisfy the rule.
 5. **The page budget is now full.** Body text ends partway into page 10 and Works Cited
    begins there, so the report is inside the ten-page limit with no slack. Anything added
    needs a corresponding cut. The draft carries three tables and one figure (the
    decomposition, beside Table 2).
+
+## Sources
+
+`SOURCES.md` has a direct link to every one of the thirteen, which version to cite,
+and why each is in the paper. Eleven are free to read.
 
 ## Numbers
 
