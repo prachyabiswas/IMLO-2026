@@ -1,0 +1,16 @@
+stratum	score	n_elements	n_auroc_p_lt_05	n_auroc_fdr_within	n_spearman_p_lt_05	n_spearman_fdr_within	n_auroc_fdr_global	n_spearman_fdr_global
+all	comp_gc	21	4	4	6	5	4	4
+all	comp_cpg	21	4	1	4	0	1	0
+all	comp_markov0	21	7	6	6	6	4	4
+all	comp_markov1	21	2	1	5	1	1	2
+all	comp_markov2	21	1	0	4	4	0	2
+gc_preserving	comp_gc	20	1	0	0	0	0	0
+gc_preserving	comp_cpg	20	1	0	8	6	0	4
+gc_preserving	comp_markov0	20	10	10	15	14	4	12
+gc_preserving	comp_markov1	20	3	0	5	1	0	1
+gc_preserving	comp_markov2	20	2	0	4	1	0	1
+gc_changing	comp_gc	21	2	0	3	0	0	0
+gc_changing	comp_cpg	21	0	0	2	0	0	0
+gc_changing	comp_markov0	21	2	1	5	1	1	1
+gc_changing	comp_markov1	21	5	2	5	2	2	2
+gc_changing	comp_markov2	21	3	1	4	2	1	2

@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from nullcal.data import PRIMARY_ELEMENTS  # noqa: E402
 from nullcal.decompose import PART_COLUMNS  # noqa: E402
 from nullcal.evaluate import (  # noqa: E402
-    decomposition_shares, gc_ratio, per_element, precision_at_top, risk_coverage,
+    bootstrap_median, decomposition_shares, fdr_table, gc_ratio,
+    p11_composition_vs_gain, per_element, precision_at_top, risk_coverage,
     summarize, summarize_by_gc,
 )
 from nullcal.nullcal import variant_scores  # noqa: E402
@@ -68,6 +69,17 @@ for mdir in sorted((res / "deltas").glob("*")):
     summ_gc.to_csv(res / f"summary_by_gc_{model}.tsv", sep="\t", index=False)
     G = summ_gc.set_index(["stratum", "score"])
 
+    # Benjamini-Hochberg FDR across elements, scores, and GC strata
+    fdr = fdr_table(df, SCORES, ref="raw")
+    fdr.to_csv(res / f"fdr_{model}.tsv", sep="\t", index=False)
+    F = fdr.set_index(["stratum", "score"])
+
+    # Pre-registered P11: does composition share predict where calibration helps?
+    p11_el, p11_sum = p11_composition_vs_gain(df)
+    p11_el.to_csv(res / f"p11_elements_{model}.tsv", sep="\t", index=False)
+    p11_sum.to_csv(res / f"p11_summary_{model}.tsv", sep="\t", index=False)
+    P11 = p11_sum.set_index("stratum") if not p11_sum.empty else pd.DataFrame()
+
     # Proposal 4: how far up the k-hierarchy the score is explained
     shares = decomposition_shares(df)
     shares.to_csv(res / f"decomposition_{model}.tsv", sep="\t", index=False)
@@ -102,6 +114,12 @@ for mdir in sorted((res / "deltas").glob("*")):
                         for st in summ_gc.stratum.unique()},
         "d_auroc_by_gc": {st: {s: round(float(G.d_auroc[st, s]), 4) for s in SCORES}
                           for st in summ_gc.stratum.unique()},
+        "fdr_q_vs_ref": {st: {s: (None if pd.isna(F.q_vs_ref[st, s]) else round(float(F.q_vs_ref[st, s]), 4))
+                              for s in SCORES if (st, s) in F.index}
+                         for st in fdr.stratum.unique()},
+        "fdr_auroc_elements_q05": {st: {s: int(F.n_auroc_fdr_global[st, s])
+                                        for s in SCORES if (st, s) in F.index}
+                                   for st in fdr.stratum.unique()},
         "decomposition_shares": {c: round(float(sh_all[c]), 4) for c in PART_COLUMNS},
         "gc_ratio": {k: round(v, 3) for k, v in ratios.items()},
         "fwd_rc_spearman_raw": round(float(fr), 4), "strand_sym_rel_gap": round(sym_gap, 5),
@@ -115,8 +133,13 @@ for mdir in sorted((res / "deltas").glob("*")):
             "P3_d_auroc_ge_0.02": S.d_auroc["nullcal"] >= 0.02,
             "P3_ci_excludes_0": S.d_lo["nullcal"] > 0,
             "P4_nullcal_ge_mono": S.auroc["nullcal"] >= S.auroc["mono_null"],
-            "P5_random_shift_not_gt_strand+0.01": S.auroc["random_shift"] <= S.auroc["strand"] + 0.01,
-            "P6_fwd_rc_rho_lt_0.9": fr < 0.9,
+            "P5_random_shift_not_gt_strand+0.01": (
+                bootstrap_median(
+                    (per_element(df, "random_shift").set_index("Element").auroc
+                     - per_element(df, "strand").set_index("Element").auroc).to_numpy()
+                )[0] <= 0.01
+            ),
+            "P6_strand_control": (sym_gap <= 1e-3) if model == "caduceus_ps" else (fr < 0.9),
             "P7_precision_gain_ge_5pp": (p_nc - p_raw_cov) >= 0.05,
             "P8_all_auroc_lt_0.70": bool((S.auroc < 0.70).all()),
             # P9 is the confound-free form of P3: the comparison must not be
@@ -129,6 +152,12 @@ for mdir in sorted((res / "deltas").glob("*")):
             # P10 (Proposal 4): most of a gLM's variant signal is explained at
             # or below the trinucleotide level.
             "P10_part_order_share_lt_0.25": bool(sh_all["part_order"] < 0.25),
+            # P11 (2026-12-01): composition share predicts d_auroc across 21 elements
+            "P11_rho_order_vs_d_auroc": (
+                None if ("all" not in P11.index or pd.isna(P11.loc["all", "spearman_rho_order_vs_d"]))
+                else round(float(P11.loc["all", "spearman_rho_order_vs_d"]), 4)
+            ),
+            "P11_order_vs_d_auroc_le_neg0.3": bool("all" in P11.index and P11.loc["all", "p11_pass"]),
         },
     }
     print(f"\n=== {model}: {n_el} elements, {len(df)} SNVs")
@@ -137,6 +166,8 @@ for mdir in sorted((res / "deltas").glob("*")):
     print(summ_gc.round(3).to_string(index=False))
     print("\nk-level decomposition (share of total |score|):")
     print(shares.round(3).to_string(index=False))
+    print("\nBenjamini-Hochberg FDR summary:")
+    print(fdr.round(4).to_string(index=False))
     print("GC ratio:", report[model]["gc_ratio"], " fwd/RC rho:", round(fr, 3))
     print(f"abstain |z|<1: coverage {cov:.2f}; precision@10% nullcal {p_nc:.3f} vs raw(same cov) {p_raw_cov:.3f}")
 

@@ -27,6 +27,11 @@ Processing:  SNVs only (deletions excluded); 21 primary elements per PRIMARY_ELE
              exclusion of position i = 0 applied at evaluation, see predictions.md A2, A3
 Files:       data/elements.fa (21 sequences), data/variants.tsv (29,404 SNVs)
 Rebuild:     python scripts/01_prepare_data.py
+SHA-256:
+  elements.fa          d8281afadf9d08708b1d8ff68bb5e2c9e62fc394b7c62e5cef2390117c96af06
+  variants.tsv         c854960bea83fd282acabfd10d3196991f8dd83bb544eebdc341000fb8eb0f5b
+  synthetic_suite.csv  8643f02f51034dfcc2f05f26a4758440547b6369c257e1c9b9d92e6982a1b45b
+  elements_hg38.fasta  c4f8eaf34b7d5720110c7a034c150e892fb9245894f47ded079264dce9d32da7
 ```
 
 The test: could a teammate understand this dataset months from now without asking anyone?

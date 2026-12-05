@@ -12,14 +12,26 @@ sys.path.insert(0, str(ROOT / "src"))
 from collections import Counter  # noqa: E402
 from itertools import permutations  # noqa: E402
 
+from nullcal.cost import (  # noqa: E402
+    MEASURED_RUNS, build_cost_table, decision_rule_summary,
+    gpu_seconds_per_1k, selective_gating_fraction,
+)
 from nullcal.data import read_fasta  # noqa: E402
 from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
+from nullcal.evaluate import (  # noqa: E402
+    benjamini_hochberg, fdr_table, p11_composition_vs_gain, per_element,
+    summarize_by_gc,
+)
 from nullcal.nullcal import element_deltas, variant_scores  # noqa: E402
 from nullcal.scorers import CompositionMockScorer, KmerMaskedScorer  # noqa: E402
 from nullcal.shuffle import (  # noqa: E402
     FIXED_HALF_WIDTH, KIND_K, dinuc_counts, dinuc_shuffle, klet_counts,
     klet_shuffle, matched_background,
 )
+from nullcal.synthetic import (  # noqa: E402
+    MotifCompositionMockScorer, evaluate_synthetic_suite, score_synthetic_suite,
+)
+from nullcal.window_sweep import LocalContextMockScorer, run_window_sweep  # noqa: E402
 
 SEQS = read_fasta(ROOT / "data" / "elements.fa")
 SNV = pd.read_csv(ROOT / "data" / "variants.tsv", sep="\t")
@@ -216,3 +228,244 @@ def test_half_width_below_the_minimum_is_refused():
     s = "".join(rng_seq(60))
     with pytest.raises(ValueError):
         matched_background(s, 30, np.random.default_rng(0), "tri", half_width=1)
+
+
+def test_benjamini_hochberg_exact_and_nan_safe():
+    p = np.array([0.04, 0.01, np.nan, 0.03, 0.50])
+    q = benjamini_hochberg(p)
+    # 4 finite p-values: sorted [0.01, 0.03, 0.04, 0.50]
+    # raw BH: [4*0.01/1=0.04, 4*0.03/2=0.06, 4*0.04/3=0.05333..., 4*0.50/4=0.50]
+    # reverse cummin: [0.04, 0.05333..., 0.05333..., 0.50]
+    assert np.isnan(q[2])
+    assert np.allclose(q[[1, 3, 0, 4]], [0.04, 0.16 / 3, 0.16 / 3, 0.50])
+    assert np.all((q[np.isfinite(q)] >= 0) & (q[np.isfinite(q)] <= 1))
+
+
+def test_per_element_and_fdr_table():
+    sub = SNV[SNV.Element.isin(["F9", "HBB", "HBG1"])].copy()
+    sub["s_zero"] = 0.0
+    sub["s_same"] = 0.0
+    # s_signal tracks true label strongly on every element
+    sub["s_signal"] = np.where(sub.functional == 1, 2.0, 0.1)
+
+    pe = per_element(sub, "s_signal")
+    assert {"auroc_pval", "auroc_qval", "spearman_pval", "spearman_qval"}.issubset(pe.columns)
+    assert (pe["auroc_qval"] >= pe["auroc_pval"] - 1e-12).all()
+    assert (pe["auroc_qval"] < 0.05).all()
+
+    sgc = summarize_by_gc(sub, ["s_zero", "s_same", "s_signal"], ref="s_zero")
+    assert {"p_vs_ref", "q_vs_ref"}.issubset(sgc.columns)
+    assert np.isnan(sgc.loc[sgc.score == "s_zero", "q_vs_ref"]).all()
+    assert np.allclose(sgc.loc[sgc.score == "s_same", "p_vs_ref"], 1.0)
+
+    ft = fdr_table(sub, ["s_zero", "s_signal"], ref="s_zero")
+    assert {"n_auroc_p_lt_05", "n_auroc_fdr_within", "n_auroc_fdr_global", "q_vs_ref"}.issubset(ft.columns)
+    assert (ft.loc[ft.score == "s_signal", "n_auroc_fdr_global"] == 3).all()
+
+
+def test_cost_scaling_and_decision_rule():
+    hy = MEASURED_RUNS["hyena"]
+    # Exact measured full-run reconstruction at K=32, 3 levels
+    s_full = gpu_seconds_per_1k(hy, K=32, n_levels=3, sparse=False)
+    assert np.isclose(s_full * hy.n_snv / 1000.0, hy.wall_seconds, rtol=1e-6)
+    # K=0 uses 1 background vs 1+3*32=97
+    s_raw = gpu_seconds_per_1k(hy, K=0, n_levels=1, sparse=False)
+    assert np.isclose(s_raw, s_full / 97.0, rtol=1e-6)
+    # Selective gating saves compute compared to universal K=32 di-NullCal
+    gate = selective_gating_fraction()
+    assert 0.25 < gate < 0.40
+    tbl = build_cost_table()
+    assert {"gpu_sec_per_1k", "total_gpu_hours", "est_cloud_usd_t4"}.issubset(tbl.columns)
+    assert len(tbl) == 36
+    rule = decision_rule_summary()
+    assert len(rule["failure_modes_requiring_human_review"]) >= 5
+
+
+def test_synthetic_suite_scoring_and_palindrome_identity():
+    syn = pd.read_csv(ROOT / "data" / "synthetic_suite.csv")
+    # Small balanced slice covering all 5 tasks including Ebox palindrome pairs
+    sub = pd.concat([
+        syn[syn.task == "at_titration"].iloc[::25],
+        syn[syn.task == "motif_vs_scrambled"].groupby("motif").head(20),
+        syn[syn.task == "position_scan"].head(12),
+        syn[syn.task == "spacing"].head(12),
+        syn[syn.task == "strand_flip"].groupby("motif").head(10),
+    ], ignore_index=True)
+
+    sc_gc = score_synthetic_suite(sub, CompositionMockScorer(1.0), K=4, seed=7)
+    assert np.allclose(sum(sc_gc[c] for c in PART_COLUMNS), sc_gc.strand, atol=1e-6)
+    assert np.allclose(sc_gc.nullcal_diff, 0.0, atol=1e-6)
+    assert np.allclose(sc_gc.part_order, 0.0, atol=1e-6)
+
+    sc_mot = score_synthetic_suite(sub, MotifCompositionMockScorer(1.0, 5.0), K=4, seed=7)
+    summ, rep = evaluate_synthetic_suite(sc_mot)
+    assert abs(rep["at_titration_pearson_raw"]) > 0.9
+    assert abs(rep["at_titration_pearson_nullcal"]) < 0.15
+    assert rep["motif_vs_scrambled_q05_hits_nullcal"] == 4
+    assert rep["motif_vs_scrambled_inverted_q05_hits_nullcal"] == 0
+    assert rep["ebox_palindrome_max_abs_diff"] == 0.0
+    assert {"qval_bh"}.issubset(summ.columns)
+
+
+def test_p11_composition_predicts_gain():
+    # Construct 4 elements where element order share monotonically drops while gain rises
+    els = ["F9", "HBB", "HBG1", "LDLR"]
+    sub = SNV[SNV.Element.isin(els)].copy()
+    sub["raw"] = 0.0
+    sub["nullcal"] = 0.0
+    sub["part_mono"] = 0.0
+    sub["part_di"] = 0.0
+    sub["part_tri"] = 0.0
+    sub["part_order"] = 0.0
+    for idx, el in enumerate(els):
+        m = sub.Element == el
+        order_w = 0.9 - 0.25 * idx        # drops across elements: 0.9, 0.65, 0.4, 0.15
+        sub.loc[m, "part_order"] = order_w
+        sub.loc[m, "part_di"] = 1.0 - order_w
+        # nullcal gain improves monotonically as composition share rises
+        if idx >= 1:
+            frac_good = 0.25 * idx
+            func_mask = m & (sub.functional == 1)
+            n_flip = int(round(frac_good * func_mask.sum()))
+            flip_idx = sub.index[func_mask][:n_flip]
+            sub.loc[flip_idx, "nullcal"] = 2.0
+    el_df, sum_df = p11_composition_vs_gain(sub)
+    assert len(el_df[el_df.stratum == "all"]) == 4
+    row_all = sum_df[sum_df.stratum == "all"].iloc[0]
+    assert row_all["spearman_rho_order_vs_d"] < -0.8
+    assert bool(row_all["p11_pass"]) is True
+
+
+def test_window_sweep_decays_order_share():
+    out = run_window_sweep(
+        LocalContextMockScorer(radius=6),
+        SEQS,
+        SNV,
+        elements=("HBB",),
+        widths=(2, 10),
+        K=4,
+        seed=1,
+    )
+    all_rows = out[out.stratum == "all"].set_index("half_width")
+    assert all_rows.loc[2, "part_order"] > 0.15
+    assert all_rows.loc[10, "part_order"] < 0.05
+
+
+def test_recover_from_log_validates_and_merges(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from recover_from_log import recover_blocks
+
+    # 1. Reject diagnostic (<21 elements) and bare-NaN JSON
+    bad_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"caduceus_ph": {"n_elements": 3}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    assert recover_blocks(bad_log, tmp_path) == []
+    assert not (tmp_path / "glm_report.json").exists()
+
+    nan_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"hyena": {"n_elements": 21, "val": NaN}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    assert recover_blocks(nan_log, tmp_path) == []
+
+    # 2. Recover valid 21-element files and merge across two logs
+    good_log = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"hyena": {"n_elements": 21}}\n'
+        "--- END glm_report.json ---\n"
+        "--- BEGIN per_element_auroc_hyena.tsv ---\n"
+        "Element\traw\tnullcal\nHBB\t0.50\t0.51\n"
+        "--- END per_element_auroc_hyena.tsv ---\n"
+    )
+    written = recover_blocks(good_log, tmp_path)
+    assert set(written) == {"glm_report.json", "per_element_auroc_hyena.tsv"}
+
+    log2 = (
+        "--- BEGIN glm_report.json ---\n"
+        '{"caduceus_ps": {"n_elements": 21}}\n'
+        "--- END glm_report.json ---\n"
+    )
+    recover_blocks(log2, tmp_path)
+    import json
+    merged = json.loads((tmp_path / "glm_report.json").read_text())
+    assert set(merged.keys()) == {"hyena", "caduceus_ps"}
+
+
+def test_build_summary_hyena_and_scorecard(tmp_path):
+    import shutil
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from importlib import import_module
+    mod = import_module("11_build_scorecard")
+
+    for name in ("summary_by_gc_hyena.tsv", "summary_by_gc_caduceus_ps.tsv",
+                 "decomposition_hyena.tsv", "decomposition_caduceus_ps.tsv"):
+        shutil.copy(ROOT / "results" / name, tmp_path / name)
+
+    summ = mod.build_summary_hyena(tmp_path)
+    assert len(summ) == 6
+    assert set(summ["score"]) == {"raw", "strand", "mono_null", "random_shift", "nullcal", "tri_null"}
+    card = mod.build_predictions_scorecard(tmp_path)
+    assert list(card["id"]) == [f"P{k}" for k in range(1, 12)]
+    assert card.set_index("id").loc["P3", "overall_status"] == "FAIL"
+    assert card.set_index("id").loc["P10", "overall_status"] == "PASS"
+
+
+def test_synthetic_skip_rc_chunking_and_shard_merge(tmp_path):
+    from importlib import import_module
+    from nullcal.synthetic import _score_sequences
+
+    class _DummyMasked:
+        kind = "masked"
+        rc_equivariant = True
+
+        def masked_logprobs(self, seqs, pos):
+            # Deterministic base-dependent logits shaped [len(seqs), 4]
+            bases = "ACGT"
+            out = np.zeros((len(seqs), 4), dtype=float)
+            for idx, (s, p) in enumerate(zip(seqs, pos)):
+                b = bases.index(s[p])
+                out[idx] = -2.0
+                out[idx, b] = -0.25 - 0.01 * (p % 5)
+            return out
+
+    syn = pd.read_csv(ROOT / "data" / "synthetic_suite.csv")
+    sub = pd.concat([
+        syn[syn.task == "at_titration"].iloc[::25],
+        syn[syn.task == "motif_vs_scrambled"].groupby("motif").head(20),
+        syn[syn.task == "position_scan"].head(12),
+        syn[syn.task == "spacing"].head(12),
+        syn[syn.task == "strand_flip"].groupby("motif").head(10),
+    ], ignore_index=True)
+
+    # 1. Chunked masked scoring must match unchunked exactly
+    dummy = _DummyMasked()
+    test_seqs = sub["sequence"].iloc[:11].tolist()
+    a = _score_sequences(dummy, test_seqs, pll_stride=10, chunk_seqs=3)
+    b = _score_sequences(dummy, test_seqs, pll_stride=10, chunk_seqs=100)
+    assert np.allclose(a, b, atol=1e-12)
+
+    # 2. skip_rc=True matches skip_rc=False on an RC-equivariant scorer
+    scorer = MotifCompositionMockScorer(1.0, 5.0)
+    scorer.rc_equivariant = True
+    full = score_synthetic_suite(sub, scorer, K=4, seed=7)
+    ref = score_synthetic_suite(sub, scorer, K=4, seed=7, skip_rc=False)
+    assert np.allclose(full["raw"], ref["raw"], atol=1e-12)
+    assert np.allclose(full["strand"], ref["strand"], atol=1e-12)
+    assert np.allclose(full["nullcal_diff"], ref["nullcal_diff"], atol=1e-12)
+
+    # 3. Sharded scoring + merge_shards restores exact order and report
+    sys.path.insert(0, str(ROOT / "scripts"))
+    mod = import_module("08_score_synthetic")
+    for i in range(2):
+        part = score_synthetic_suite(sub.iloc[i::2].reset_index(drop=True), scorer, K=4, seed=7)
+        part.to_csv(tmp_path / f"synthetic_scores_dummy_part{i}of2.tsv.gz", sep="\t", index=False)
+
+    rep_merged = mod.merge_shards(sub, "dummy", 2, tmp_path, K=4, wall_seconds=1.5)
+    _, rep_ref = evaluate_synthetic_suite(full)
+    assert rep_merged["at_titration_pearson_raw"] == rep_ref["at_titration_pearson_raw"]
+    assert rep_merged["motif_vs_scrambled_positive_motifs"] == rep_ref["motif_vs_scrambled_positive_motifs"]
+    assert (tmp_path / "synthetic_scores_dummy.tsv.gz").exists()
+    assert not (tmp_path / "synthetic_scores_dummy_part0of2.tsv.gz").exists()

@@ -6,6 +6,7 @@ to the script that produces it.
 
 | paper | file | script | needs |
 |---|---|---|---|
+| Schematic | `fig0_method_schematic.png` | `scripts/12_figure_schematic.py` | nothing (self-contained) |
 | Figure 1 | `fig1_decomposition.png` | `scripts/06_figure_decomposition.py` | committed data only |
 | Figure 2 | `fig2_order_share.png` | `scripts/06_figure_decomposition.py` | committed data only |
 | Figure 3 | `fig3_paired_auroc.png` | `scripts/05_figures.py` | `per_element_auroc_<model>.tsv` |

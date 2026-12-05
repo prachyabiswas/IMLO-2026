@@ -19,13 +19,22 @@ parts that sum exactly to the observed value: what mononucleotide composition ex
 what dinucleotide composition adds, what trinucleotide composition adds, and what is left
 over for order and position.
 
-**Headline result (HyenaDNA, 21 elements, 29,404 SNVs).** About three-quarters of the
-score magnitude is k-let composition — 34.6% mono, 30.5% di, 10.8% tri — against **23.2%**
-for order and position. These are *median per-element shares*, so they sum to 0.99 rather
-than exactly 1.0; the four parts themselves sum to the observed score exactly, per variant
-(see `results/PROVENANCE.md`). The raw score's AUROC is 0.495, indistinguishable from chance, which is what a
-score made mostly of composition should give. On GC-changing substitutions the composition
-share rises to 75.3% and the raw score falls *below* chance, to 0.483.
+**Headline result (21 elements, 29,404 SNVs across two architectures).**
+- **HyenaDNA:** About three-quarters of the score magnitude is k-let composition — 34.6% mono,
+  30.5% di, 10.8% tri — against **23.2%** for order and position (`results/decomposition_hyena.tsv`).
+  The raw score's median AUROC is `0.495`, indistinguishable from chance; on GC-changing
+  substitutions the composition share is `75.3%` and the raw AUROC falls below chance (`0.483`).
+- **Caduceus-PS:** Replicates the split across an independent masked, bidirectional,
+  RC-equivariant SSM — `30.8%` mono, `30.6%` di, `9.3%` tri (`70.7%` total) against **21.6%**
+  for order and position (`results/decomposition_caduceus_ps.tsv`), with raw AUROC `0.492`
+  (`0.485` on GC-changing, `75.2%` composition).
+- *Note on medians:* These are *median per-element shares*, so they sum to `0.992` (HyenaDNA)
+  and `0.923` (Caduceus-PS) rather than `1.0` — renormalised, both architectures agree to
+  four decimals (`0.7660` vs `0.7659` composition; `0.2340` vs `0.2341` order). Per variant,
+  the four parts sum to the observed delta **exactly** (see `results/PROVENANCE.md`).
+- **NullCal outcome:** Removing dinucleotide composition reduces GC bias (`P2` passes on both
+  models), but fails to recover useful accuracy (`P3` fails on both models; no calibrated score
+  survives Benjamini–Hochberg FDR at `q < 0.05`).
 
 The comparison is made **within GC strata**, not pooled. In this dataset GC-changing
 substitutions are functional more often than GC-preserving ones — **20.6% against 16.0%**
@@ -140,50 +149,71 @@ edge on deletion rows.
 paper/PAPER.md          paper scaffold: every real number in place, prose to be rewritten
 predictions.md          pre-registered predictions (commit BEFORE running experiments)
 experiment_log.md       dated log: what changed, why, what happened
-figures/                committed: the submission needs them
+figures/                committed: all 8 paper figures (`figures/README.md`)
+notebooks/              Kaggle / Colab runner scripts (`01_score_gpu.py`, `02_evaluate_cpu.py`)
 src/nullcal/
   shuffle.py            k-let preserving Euler shuffle at any k, matched backgrounds
   decompose.py          the nested k-level decomposition
   nullcal.py            background construction and the per-variant score columns
-  scorers.py            HyenaDNA, Caduceus-Ph, Caduceus-PS, and a composition mock
+  scorers.py            HyenaDNA, Caduceus-Ph, Caduceus-PS, NT-500, and a composition mock
   composition.py        gLM-free baselines: GC, CpG, Markov 0/1/2
-  evaluate.py           per-element metrics, bootstrap, GC strata, abstention
+  evaluate.py           per-element metrics, bootstrap, BH FDR, GC strata, abstention
+  cost.py               Proposal 3: GPU-second scaling, cloud cost estimates, decision rule
+  synthetic.py          synthetic probe suite whole-sequence scoring and BH evaluation
+  window_sweep.py       fixed-window sensitivity sweep (`w`) for context reach
   data.py               loading, element reconstruction, primary-experiment choices
 scripts/
   00_smoke_test.py      model check, K chosen by measurement, run-time estimate
-  01_prepare_data.py .. 05_figures.py    the pipeline, in order
-  06_figure_decomposition.py   headline figures, runs from committed data alone
+  01_prepare_data.py .. 05_figures.py    core data, baselines, scoring, evaluation, and figures
+  06_figure_decomposition.py   headline decomposition figures from committed tables alone
+  07_cost_and_decision_rule.py   Proposal 3 cost table and decision rule JSON/TSV
+  08_score_synthetic.py          score and evaluate the 2,210-seq synthetic suite (--gpus N)
+  09_p11_composition_vs_gain.py  test P11 (composition share vs d_auroc across elements)
+  10_window_sweep.py             sweep fixed window half-width w across elements
+  11_build_scorecard.py          extract summary_hyena.tsv and compile P1-P11 scorecard
+  12_figure_schematic.py         draw NullCal & k-level decomposition schematic (fig0)
+  recover_from_log.py            parse BEGIN/END log blocks into results/ safely
+  make_submission_zip.py         package submission archive
   build_reference.py    builds and cross-checks data/elements_hg38.fasta (GRCh38 route)
   prepare_kircher.py    portal download -> annotated variant table (GRCh38 route)
   make_synthetic_suite.py
-tests/test_core.py      CPU tests: shuffle counts, nesting, uniformity, decomposition
+tests/test_core.py      CPU tests: shuffle counts, nesting, uniformity, decomposition, synthetic
 data/
   elements.fa           21 element sequences, GRCh37, the primary build
   variants.tsv          29,404 SNVs with measured effects
   elements_hg38.fasta   GRCh38 reference for the independent cross-check
   VERIFICATION.md       how the dataset was checked, and against what
-results/                small summary tables are committed; large tensors are not
+results/                committed summary tables, FDR, scorecard, and synthetic runs (`.tsv`/`.json`)
+                        raw per-variant `scores_*.tsv.gz` & `deltas/` excluded by `.gitignore`
 ```
 
 ## Running it
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q tests                       # CPU tests, no model weights needed
+python -m pytest -v tests                       # 31 CPU unit tests, no model weights needed
 
-# headline figures, from committed results -- no model, no GPU, runs in seconds
-python scripts/06_figure_decomposition.py
-
-# gLM-free baselines and the replicate ceiling (CPU)
+# Rebuild all committed CPU analyses & figures (no model, no GPU, seconds):
 python scripts/02_composition_and_ceiling.py
+python scripts/07_cost_and_decision_rule.py
+python scripts/11_build_scorecard.py
+python scripts/05_figures.py
+python scripts/06_figure_decomposition.py
+python scripts/12_figure_schematic.py
 
-# GPU: check the model, measure K, estimate the run
+# GPU environment (see requirements-gpu.txt; Mamba needs --no-build-isolation):
 python scripts/00_smoke_test.py --model caduceus_ps
-
-# GPU: score, then evaluate (CPU)
-python scripts/03_score_glm.py --model caduceus_ps --K 8
-python scripts/04_evaluate.py
+python scripts/03_score_glm.py --model caduceus_ps --K 32 --fp16
+python scripts/04_evaluate.py                    # + optional scripts/09_p11_composition_vs_gain.py
+python scripts/08_score_synthetic.py --model caduceus_ps --K 8 --batch 256 --fp16 --pll-stride 4 --gpus 2
+python scripts/10_window_sweep.py --model caduceus_ps --K 16 --fp16 --device cuda
 ```
+
+**Frozen experimental parameters:**
+- **Genome build:** `GRCh37` (`data/elements.fa`, `data/variants.tsv`; GRCh38 lift-over reverses `MSMB`, kept only as cross-check in `data/elements_hg38.fasta`).
+- **Shuffles per site & level:** `K = 32` (measured via `00_smoke_test.py` for `< 10%` null-mean noise/signal).
+- **Variant quality filters:** minimum MPRA barcode count `10` (Amendment A2; drops `505` SNVs) and exclusion of `i = 0` boundary positions (Amendment A3; `61` SNVs).
+- **Random seeds:** `2026` for scoring (`03_score_glm.py`) and synthetic suite generation (`make_synthetic_suite.py`); `0` for per-element tie-breaking and bootstrap CIs (`evaluate.py`).
 
 Order matters in one place: `predictions.md` must be committed before
 `03_score_glm.py` is run. A metric chosen after seeing the numbers is not
