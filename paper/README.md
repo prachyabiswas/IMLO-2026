@@ -53,13 +53,22 @@ Clarity of writing is worth 10 points across the whole report.
 
 1. **Rewrite every sentence.** The draft carries the argument and the numbers in the right
    order. The prose is a starting point and the team writes its own.
-2. **Works Cited is verified.** All nine entries were checked against the publishers in
+2. **Works Cited is verified.** All thirteen entries were checked against the publishers in
    December 2026. One was wrong and is now fixed: the Tomaz da Silva entry carried the
    *preprint* title ("...DNA language models reveals genomic functional elements") against
    the *journal* citation. The published Nature Genetics title is "Nucleotide Dependency
    Analysis of Genomic Language Models **Detects** Functional Elements" (vol. 57, no. 10,
    2025, pp. 2589–602). Caduceus gained its PMLR volume and page range (235:43632–48) and
    HyenaDNA its page range. Re-verify only if an entry is edited.
+
+   Four sources were added after a second search of 2023–2025 work, all verified: Benegas et
+   al. 2023 (GPN, the origin of zero-shot gLM variant scoring), Benegas et al. 2025 (GPN-MSA,
+   whose authors concede that human gLM variant prediction underperforms conservation
+   scores), Dalla-Torre et al. 2025 (Nucleotide Transformer), and Patel et al. 2024
+   (DART-Eval, the nearest precedent for shuffle controls and an independent finding of no
+   gain over simple baselines). Note the same preprint-versus-journal title trap as Tomaz da
+   Silva: GPN-MSA's bioRxiv title is not its Nature Biotechnology title. The entry here uses
+   the published one.
 3. **Add in-text page numbers where a specific claim is attributed.** MLA wants (Author
    page). The draft cites by author only. That is acceptable for a whole-work reference, and
    four of the nine sources are articles identified by article number rather than a page
