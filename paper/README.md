@@ -79,20 +79,19 @@ Clarity of writing is worth 10 points across the whole report.
    page number, top right of every page" among its requirements, so the document is now short
    of one stated requirement. Putting it back is a one-line change. If the objection was the
    name rather than the header, `Kumar et al.` or all three surnames both satisfy the rule.
-5. **The page budget is full.** The body occupies exactly ten pages and Works Cited begins
-   on page 10, so the report is inside the limit with no slack. Anything added needs a
-   corresponding cut.
+5. **The draft is deliberately over the limit.** All nine figures are in, which puts the body
+   at 14 pages against a limit of 10. This is on purpose: the figures are all there so the
+   authors can see them in place and cut the ones they do not want. `FIGURES.md` lists what
+   each figure claims, what it costs in pages, which pairs overlap, and which paragraph has
+   to go with it. `figure_contact_sheet.png` shows all nine at once.
 
-   The draft carries three figures and one table. Figure 1 is the nested-identity panel,
-   which does the work the old nesting paragraph did. Figure 2 replaced the composition
-   baseline table: it shows the same numbers and also shows that every score in the study
-   sits in a band of width 0.09 around chance while the ceiling stands at 0.96, which a table
-   cannot. Figure 3 replaced the decomposition table. The one surviving table holds the three
-   largest gains with their FDR-corrected q-values, because those four numbers are the
-   paper's central negative result and need to be read exactly.
+   One table survives, holding the three largest gains with their FDR-corrected q-values,
+   because those four numbers are the paper's central negative result and need to be read
+   exactly rather than estimated off a bar. The composition-baseline table and the
+   decomposition table were both replaced by figures that carry the same numbers.
 
-   Figures were sized to stay legible at 12 pt double spacing. Do not shrink them to make
-   room; cut words instead.
+   Figures are sized to stay legible at 12 pt double spacing. Do not shrink them to make
+   room; cut words or cut whole figures instead.
 
 ## Sources
 
