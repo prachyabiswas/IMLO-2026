@@ -1,0 +1,72 @@
+# The paper
+
+`NullCal-gLM-IMLO-2026.docx` is the submission draft and the source of truth. The old
+`PAPER.md` scaffold is gone: it was written to an IEEE shape before we had read IMLO's
+format page, and following it would have produced the wrong document.
+
+## What IMLO actually requires
+
+Taken from the format page, not from any paper we were using as a model:
+
+| | |
+|---|---|
+| Style | MLA, 9th edition |
+| Font | 12 pt Times New Roman |
+| Spacing | double throughout |
+| Margins | 1 inch on every side |
+| Header | last name and page number, top right of every page |
+| First page | names, school and date at top left, then a centred title |
+| Length | **ten pages at most**, not counting Works Cited |
+| File | one PDF |
+
+The draft is set up this way already. Do not change the page setup to fit more in: at 12 pt
+double-spaced a page holds roughly 250 words, so ten pages is about 2,500 words, and the
+fix for an overlong draft is cutting words.
+
+Current state: body ends on page 9, Works Cited runs 9–10. There is room, not pressure.
+
+## The section outline is IMLO's, not a conference's
+
+| Section | Pages | What it must answer |
+|---|---|---|
+| The problem | 1 | Who has it, why it matters, why machine learning fits |
+| What we tried | 3–4 | Data, baseline, each change, and what we changed course on |
+| Results | 2–3 | Honest evaluation, including what did not work |
+| Deployment | 1–2 | Users, running costs, failure modes, whether it is worth deploying |
+| Works Cited | extra | Every paper, dataset, model and library used |
+
+Two of these have no equivalent in a normal ML paper and both are easy to underwrite.
+**"What we changed course on"** is where P3's failure and the change of primary claim belong.
+**Deployment** is a required section, not an optional extra: running costs, failure modes and
+a verdict on whether to deploy.
+
+Clarity of writing is worth 10 points across the whole report.
+
+## Also required
+
+- **Code as one `.zip`** alongside the PDF. Python only, 150 MB max including data. Judges
+  do not read the code; they grade the report.
+- **An AI-use note** at the end, as the AI policy requires. A draft is in the document;
+  check it against the policy page before submitting.
+
+## Before this is submitted
+
+1. **Rewrite every sentence.** The draft carries the argument and the numbers in the right
+   order. The prose is a starting point and the team writes its own.
+2. **Verify the Works Cited entries.** The Kircher, Tang, Altschul, Gribskov, Karlin and
+   Benjamini-Hochberg entries are solid. **The HyenaDNA, Caduceus and Tomaz da Silva entries
+   were written from memory and must be checked against the actual papers** — volume, year,
+   article number, exact title. A wrong citation is worse than a missing one.
+3. **Add in-text page numbers.** MLA wants (Author page). The draft cites by author only,
+   which is acceptable for a whole-work reference but not where a specific claim or figure
+   is being attributed.
+4. **Decide the running header name.** It currently reads "Kumar", the first author's last
+   name. Confirm that is what the team wants for a three-author report.
+5. **Check whether figures earn their space.** The draft has three tables and no figures.
+   `figures/fig1_decomposition.png` is the obvious candidate if a visual would say it better
+   than Table 2, but it costs roughly half a page.
+
+## Numbers
+
+Every figure in the draft traces to a file in `results/`. If a number is changed in the
+document, change it because the file changed, not the other way round.
