@@ -60,6 +60,15 @@
 \setlength{\floatsep}{0.7\baselineskip}
 \setlength{\intextsep}{0.7\baselineskip}
 \renewcommand{\arraystretch}{1.1}
+
+% LaTeX's defaults require a page carrying floats to be at least 20% text and
+% a float-only page to be at least 50% float, which with six floats this size
+% strands whole pages. These let floats share pages with text. Typography is
+% untouched: same font, margins and spacing.
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.80}
 \captionsetup{font=normalsize,labelfont=bf,labelsep=period,
               justification=raggedright,singlelinecheck=false}
 
@@ -126,8 +135,10 @@ that frozen embeddings hardly outperform dinucleotide counts, while Tomaz da
 Silva et al.\ sidestepped likelihood deltas altogether with inter-position
 dependency scores (2591).
 
-What has been missing is an accounting of what the likelihood delta actually
-contains. Knowing whether a score fails because low-level base composition
+Cheng and Zhang found gLM likelihoods tracking AT/GC content on bacterial
+promoters and synthetic sequences, but proposed no correction and tested no human
+sequence. What has been missing is an accounting of what the
+likelihood delta actually contains on human non-coding variants. Knowing whether a score fails because low-level base composition
 drowns out syntax, or because syntax is barely represented at all, determines
 whether post-hoc calibration can rescue it. To find out, we partition any
 variant score into nested $k$-let composition terms and a residual order term
@@ -170,13 +181,16 @@ replicate ceiling (0.96).}
 
 \mlasub{Null calibration.} Let $S(x)$ be a model's score in context $x$. For a
 fixed order $k$, let $\mathrm{shuffle}_k^{(1)}, \dots, \mathrm{shuffle}_k^{(K)}$ be
-$K$ independent Euler-walk shuffles, each preserving exact $k$-let counts inside a
-window around the variant (Altschul and Erickson 528):
+$K$ independent Euler-walk shuffles of the sequence \emph{outside} a fixed window
+$[i-w,\,i+w]$ around the variant, each preserving the exact $k$-let counts of the
+shuffled flanks and the $k$-lets spanning their junctions with that window
+(Altschul and Erickson 528):
 \begin{equation*}
 S_{\text{null}}(x) \;=\; S(x) \;-\; \frac{1}{K}\sum_{r=1}^{K} S\big(\mathrm{shuffle}_k^{(r)}(x)\big).
 \end{equation*}
 If $S(x) = f(\text{$k$-let counts}) + g(x)$, every shuffle shares $f$, so
-subtracting their mean cancels $f$ exactly and isolates $g$. Because $S$ is a
+subtracting their mean cancels $f$ exactly and isolates $g$. Because the window is held
+fixed, $m_1$ carries that core as well as the flanks' base composition. Because $S$ is a
 log-probability, $S_{\text{null}}$ is a log-odds score akin to BLOSUM or BLAST
 E-values (Gribskov et al.; Karlin and Altschul), computed per variant against
 dinucleotide-shuffled controls (cf.\ Patel et al.\ at whole-element scale).
@@ -382,19 +396,20 @@ $K=32$ dinucleotide calibration runs \$1.35 and \$3.75, and a borderline gate
 \$0.42 and \$1.17 (Table~4). Runtime
 cost is clearly not the limiting factor; predictive signal is. Neither zero-shot
 likelihood score should be used on its own for variant classification, since
-both fall below a single GC-change indicator (0.536). Groups already committed
-to running these models can still gain modest value from selective abstention
-($|z| < 1$; Fig.~5), which lifts precision in the top tenth of calls from 0.100
-to 0.203 at 53 per cent coverage on Caduceus-PS (and from 0.087 to 0.143 at 43
-per cent on HyenaDNA) simply by refusing borderline sites. Abstention is not
-triage on its own: the 47 per cent it declines returns to the queue a clinician
-would have worked through anyway. The output is a worklist for a reviewing
-clinical geneticist, never a classification, and a variant it ranks low is
-unranked rather than benign.
+both fall below a single GC-change indicator (0.536). The comparison that
+matters is the base rate: 19.0 per cent of the variants we analyse are
+functional, so a random ranking yields 0.190 precision in the top tenth of calls.
+Raw gLM scores sit far below it, at 0.087 on HyenaDNA and 0.100 on Caduceus-PS,
+which is active anti-enrichment rather than weak prediction. Calibration with
+abstention ($|z| < 1$; Fig.~5) returns them to 0.143 and 0.203, at 43 and 53 per
+cent coverage: it removes the harm rather than adding signal. Neither ends up
+above chance, the 47 per cent it declines returns to a clinician's queue anyway,
+and a variant ranked low here is unranked rather than benign: the output is a
+worklist for a reviewing clinical geneticist, never a classification.
 
 \begin{table}[htbp]
 \centering
-\caption*{\textbf{Table 4.} Estimated clinical WES triage compute (50,000 sparse
+\caption*{\textbf{Table 4.} Estimated non-coding variant triage compute (50,000 sparse
 SNVs on Tesla T4 at \$0.35/GPU-hr).}
 {\small
 \begin{tabular}{@{}lrrrr@{}}
@@ -420,8 +435,9 @@ low-confidence variants ($|z| < \tau$) are abstained.}
 
 \mlasub{Conditional triage rule.} Where existing pipelines continue scoring
 variants zero-shot, a three-stage workflow captures most of the benefit at low
-cost: screen with raw deltas ($K=0$) and isolate the 66.7 per cent of SNVs that
-alter GC, apply $K=8$ NullCal across those candidates with $K=32$ refinement only
+cost: screen with raw deltas ($K=0$) and isolate GC-altering SNVs, which are
+66.7 per cent of this assay by construction, since two of the three substitutions
+at any base change GC status, apply $K=8$ NullCal across those candidates with $K=32$ refinement only
 for borderline values ($0.7 \le |z| \le 1.3$, saving 68.7 per cent GPU time),
 and abstain when $|z| < 1.0$.
 
@@ -491,6 +507,10 @@ the Royal Statistical Society: Series B}, vol.\ 57, no.\ 1, 1995, pp.\ 289--300.
 
 \wcentry{\textit{Caduceus-Ph and Caduceus-PS}. Kuleshov Group, Hugging Face,
 2024, huggingface.co/kuleshov-group.}
+
+\wcentry{Cheng, Bo, and Jian Zhang. ``The Mechanistic Invariance Test: Genomic
+Language Models Fail to Learn Positional Regulatory Logic.'' \textit{arXiv},
+2026, arXiv:2604.06549.}
 
 \wcentry{Dalla-Torre, Hugo, et al.\ ``Nucleotide Transformer: Building and
 Evaluating Robust Foundation Models for Human Genomics.'' \textit{Nature Methods},

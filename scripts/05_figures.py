@@ -123,6 +123,9 @@ if glm:
 
     # Fig 4: risk-coverage
     rc_models = [m for m in glm if (RES / f"risk_coverage_{m}.tsv").exists()]
+    FUNCTIONAL, NONFUNCTIONAL = 4039, 17202
+    BASE_RATE = FUNCTIONAL / (FUNCTIONAL + NONFUNCTIONAL)
+
     if rc_models:
         fig, axs = plt.subplots(1, len(rc_models), figsize=(2.4 * len(rc_models), 2.6), sharey=True)
         axs = np.atleast_1d(axs)
@@ -134,7 +137,13 @@ if glm:
             ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
             ax.set_xlabel("Coverage (fraction scored)")
             ax.invert_xaxis()
+            # A random ranking returns the functional base rate. Without this
+            # line a reader cannot tell that NullCal only reaches it.
+            ax.axhline(BASE_RATE, color=INK2, lw=1, ls=":")
         axs[0].set_ylabel("Precision of top-10% calls")
+        axs[0].text(0.02, BASE_RATE, f"random baseline {BASE_RATE:.3f}", fontsize=7,
+                    color=INK2, va="bottom", ha="left",
+                    transform=axs[0].get_yaxis_transform())
         axs[0].legend(frameon=False, fontsize=8)
         fig.savefig(FIG / "fig5_risk_coverage.png"); plt.close(fig)
 
