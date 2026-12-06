@@ -1,0 +1,18 @@
+# Line endings. All three of us are on Windows; without this, an editor that
+# writes CRLF makes git report an entire file as changed when one word moved,
+# which turns a one-line edit into a merge conflict for everyone else.
+* text=auto
+
+# Binary files. Without this git occasionally decides a PDF or a PNG is text
+# and prints the raw bytes into the terminal during a diff.
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.docx   binary
+*.zip    binary
+*.gz     binary
+
+# Data files are text, but diffing 29,404 rows is never what anyone wants.
+data/variants.tsv  -diff
+data/*.fa          -diff
+data/*.fasta       -diff

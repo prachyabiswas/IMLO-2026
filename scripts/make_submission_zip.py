@@ -18,9 +18,9 @@ SKIP_SUFFIX = {".pyc", ".pdf", ".jpg", ".docx"}
 SKIP_DIRS = {"__pycache__", ".ipynb_checkpoints", ".pytest_cache", "deltas", "diagnostic_caduceus_ph_fp32"}
 
 # IMLO accepts Python only. Data, results, figures and documentation are fine;
-# source in any other language is not. paper/build_paper.js is the one file in
-# this repository that trips this, and listing it by name would not stop the
-# next one, so the rule is enforced by extension and then checked again below.
+# source in any other language is not. paper/build_paper.js used to trip this
+# and has since been removed, but listing files by name would not stop the next
+# one, so the rule is enforced by extension and then checked again below.
 CODE_SUFFIX = {
     ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".zsh", ".r", ".rb", ".pl",
     ".java", ".c", ".cc", ".cpp", ".h", ".hpp", ".go", ".rs", ".lua", ".ps1", ".bat",

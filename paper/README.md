@@ -1,9 +1,15 @@
 # The paper
 
 `IMLO_Report.pdf` is the current submission draft, rewritten by the team on 6 December. It is
-the authoritative version. `NullCal-gLM-IMLO-2026.docx` and `build_paper.js` produced the
-earlier scaffold the team rewrote from; they are kept for provenance and are now behind the
-PDF. Do not edit the docx expecting it to reach the submission.
+the authoritative version, and it is built from LaTeX (MiKTeX pdfTeX).
+
+**The LaTeX source is not in this repository yet.** That is the one file that produces the
+submission, and until it is committed there is no shared copy of it and no history of what
+changed. Push the `.tex` (and any `.bib`) before doing anything else to the paper.
+
+`NullCal-gLM-IMLO-2026.docx` is the earlier scaffold the team rewrote from, kept for
+provenance. The Node script that built it, `build_paper.js`, was removed once the paper moved
+to LaTeX; it is still in the history if it is ever wanted.
 
 The scaffold The old
 `PAPER.md` scaffold is gone: it was written to an IEEE shape before we had read IMLO's
@@ -197,7 +203,13 @@ IMLO accepts Python only. The archive used to carry `paper/build_paper.js`, beca
 directory is included wholesale and the skip list covered only `.pyc`, `.pdf`, `.jpg` and
 `.docx`. The filter now skips source in any non-Python language, and the finished archive is
 checked again afterwards so the build fails rather than shipping something that breaks the
-rule. Rebuild after any change to the code, and commit the result.
+rule. That guard stays even though the `.js` itself is gone, so the next non-Python file
+cannot slip in. Rebuild after any change to the code, and commit the result.
+
+One open question: `.tex` is **not** in the filter's block list, so once the LaTeX source is
+committed it will go into the archive. A document source is arguably not "code" and so not a
+breach of a Python-only rule, but nobody has checked that against the format page. Decide it
+before submitting.
 
 ## Sources
 

@@ -49,4 +49,4 @@ choice of what the paper argues is the authors'.
 ## Do not shrink figures to make room
 
 Earlier drafts were squeezed until the decomposition bars were unreadable. Cut words or cut
-whole figures; leave the surviving ones at the sizes in `build_paper.js`.
+whole figures; leave the surviving ones at a size that stays readable at 12 pt double spacing.
