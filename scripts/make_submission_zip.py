@@ -24,6 +24,10 @@ SKIP_DIRS = {"__pycache__", ".ipynb_checkpoints", ".pytest_cache", "deltas", "di
 CODE_SUFFIX = {
     ".js", ".mjs", ".cjs", ".ts", ".sh", ".bash", ".zsh", ".r", ".rb", ".pl",
     ".java", ".c", ".cc", ".cpp", ".h", ".hpp", ".go", ".rs", ".lua", ".ps1", ".bat",
+    # LaTeX. A document source is arguably not code, but "Python only" is not
+    # a rule worth arguing with over a file no judge needs from a code archive:
+    # the compiled paper is submitted separately as the PDF.
+    ".tex", ".bib", ".cls", ".sty",
 }
 SKIP_SUFFIX |= CODE_SUFFIX
 
