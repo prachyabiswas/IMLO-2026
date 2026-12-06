@@ -26,9 +26,11 @@ authors:
     affiliation: "Bangladesh University of Engineering and Technology"
   - family-names: Biswas
     given-names: Prachya
+    alias: prachyabiswas
     affiliation: "BRAC University"
   - family-names: Chakraborty
     given-names: "Siddhartha Hrishit"
+    alias: Begula31415
     affiliation: "Bangladesh University of Engineering and Technology"
 
 references:
