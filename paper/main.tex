@@ -110,7 +110,8 @@ mutagenesis data. Tang et al.\ compared zero-shot gLM deltas against MPRA
 measurements and saw correlations near zero. Extending that comparison
 from four loci to twenty-one (29,404 SNVs), we observe median per-element
 AUROCs of 0.495 for HyenaDNA and 0.492 for Caduceus-PS, where random guessing
-gives 0.500. By contrast, predicting one experimental replicate from another on
+gives 0.500. A single binary flag for whether a substitution changes GC content
+scores higher than either, at 0.536. By contrast, predicting one experimental replicate from another on
 the same data yields a median AUROC of 0.958, showing that the weakness lies in
 the model scores rather than assay noise.
 
@@ -431,7 +432,9 @@ drop 61 element-start SNVs, and unaveraged strand asymmetry in non-equivariant
 models. Taken together,
 these experiments show that zero-shot likelihood failure on human regulatory DNA
 is not an artifact waiting for a better debiasing trick. Future work will get
-further with supervised models or evolutionary conservation features.
+further with supervised models or evolutionary conservation features: on this
+same assay Tang et al.\ report supervised Enformer at Pearson $r$ of 0.510 and
+0.685, where the best zero-shot gLM reaches 0.125.
 
 %======================================================================
 \mlasection{Note on the Use of AI}
