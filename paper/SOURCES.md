@@ -23,6 +23,20 @@ Preserves Dinucleotide and Codon Usage.* Molecular Biology and Evolution 2(6):52
 Why it matters: the Euler-walk shuffle we use, and the admission that nothing about our
 shuffle machinery is new. They already did the trinucleotide case in 1985.
 
+### 1b. Cheng and Zhang 2026 — the audit that motivated this
+
+*The Mechanistic Invariance Test: Genomic Language Models Fail to Learn Positional Regulatory
+Logic.* arXiv:2604.06549.
+
+- PDF: https://arxiv.org/pdf/2604.06549
+- Authors verified on the PDF itself: **Bryan Cheng** and **Jasper Zhang** (equal contribution).
+  An earlier draft of our Works Cited expanded the initials "B." and "J." into invented first
+  names. Never expand an initial you have not seen written out.
+
+Why it matters: it found gLM likelihoods tracking AT/GC content, on bacterial promoters and
+synthetic sequences, and proposed no correction. Our work is the human non-coding case with a
+correction attached.
+
 ### 2. Benegas, Batra and Song 2023 — GPN, where the idea starts
 
 *DNA Language Models Are Powerful Predictors of Genome-Wide Variant Effects.* PNAS

@@ -208,7 +208,7 @@ enforced in tests with zero learned parameters.
 \centering
 \includegraphics[width=5.0in]{fig0_method_schematic.png}
 \caption*{\textbf{Fig.~2.} Left: NullCal subtracts $K$ count-preserving Euler
-shuffles in window $[i{-}w, i{+}w]$. Right: nested $k$-let decomposition summing
+shuffles outside the fixed window $[i{-}w, i{+}w]$. Right: nested $k$-let decomposition summing
 exactly to observed $\Delta$.}
 \end{figure}
 
@@ -225,8 +225,9 @@ masked bidirectional state-space model built for reverse-complement equivariance
 returned all non-finite values and float32 produced degenerate scores identical
 across calibration levels (\texttt{part\_di} $= 0$).
 
-\mlasub{What we changed course on.} Prior to scoring any gLM we froze eleven
-predictions in \texttt{predictions.md}. The central one, P3, held that
+\mlasub{What we changed course on.} Prior to scoring any gLM we froze ten
+predictions in \texttt{predictions.md}, adding P11 later, before its own
+analysis ran and labelled as such. The central one, P3, held that
 dinucleotide calibration would lift AUROC by at least 0.02 with a bootstrap
 interval above zero; it failed on HyenaDNA ($+0.006$, CI $-0.021$ to $+0.036$)
 and on Caduceus-PS ($+0.020$, CI $-0.013$ to $+0.053$). We therefore stopped
@@ -250,8 +251,10 @@ coincidence of rounding rather than as precision, because twenty-one elements
 cannot support that. The durable finding is the direction. In both models the
 order share is higher on GC-preserving substitutions, 0.282 and 0.259, and lower
 on GC-changing ones, 0.227 and 0.221. Composition dominates most exactly where a
-GC shortcut is available, which is the direction the mechanism predicts, and two
-unrelated models show it.
+GC shortcut is available, which is the direction the mechanism predicts. Element
+by element it holds in 19 of 21 elements on HyenaDNA (two-sided sign test
+$p = 0.0002$) and 15 of 21 on Caduceus-PS ($p = 0.078$), so the effect is firm
+in one model and suggestive in the other.
 
 \begin{table}[htbp]
 \centering
@@ -399,11 +402,12 @@ likelihood score should be used on its own for variant classification, since
 both fall below a single GC-change indicator (0.536). The comparison that
 matters is the base rate: 19.0 per cent of the variants we analyse are
 functional, so a random ranking yields 0.190 precision in the top tenth of calls.
-Raw gLM scores sit far below it, at 0.087 on HyenaDNA and 0.100 on Caduceus-PS,
-which is active anti-enrichment rather than weak prediction. Calibration with
+Raw gLM scores sit far below it, at 0.087 on HyenaDNA and 0.100 on Caduceus-PS at
+matched coverage, and 0.115 and 0.139 at full coverage, which is active
+anti-enrichment rather than weak prediction. Calibration with
 abstention ($|z| < 1$; Fig.~5) returns them to 0.143 and 0.203, at 43 and 53 per
-cent coverage: it removes the harm rather than adding signal. Neither ends up
-above chance, the 47 per cent it declines returns to a clinician's queue anyway,
+cent coverage: it removes the harm rather than adding signal. Neither is
+distinguishable from chance, the 47 per cent it declines returns to a clinician's queue anyway,
 and a variant ranked low here is unranked rather than benign: the output is a
 worklist for a reviewing clinical geneticist, never a classification.
 
@@ -508,7 +512,7 @@ the Royal Statistical Society: Series B}, vol.\ 57, no.\ 1, 1995, pp.\ 289--300.
 \wcentry{\textit{Caduceus-Ph and Caduceus-PS}. Kuleshov Group, Hugging Face,
 2024, huggingface.co/kuleshov-group.}
 
-\wcentry{Cheng, Bo, and Jian Zhang. ``The Mechanistic Invariance Test: Genomic
+\wcentry{Cheng, Bryan, and Jasper Zhang. ``The Mechanistic Invariance Test: Genomic
 Language Models Fail to Learn Positional Regulatory Logic.'' \textit{arXiv},
 2026, arXiv:2604.06549.}
 
