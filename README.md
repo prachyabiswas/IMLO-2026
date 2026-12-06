@@ -227,9 +227,24 @@ python scripts/make_submission_zip.py
 
 ## Citation and data terms
 
+Two different lists serve two purposes. This one is what you are **obliged** to cite if you
+use this repository: the data, the models whose weights it runs, and the algorithms it
+depends on. The paper's scholarly bibliography is separate — 13 sources, each with a verified
+link and a note on which version to cite, in [`paper/SOURCES.md`](paper/SOURCES.md).
+
+**Data**
+
 - Kircher M, Xiong C, Martin B, et al. "Saturation mutagenesis of twenty disease-associated regulatory elements at single base-pair resolution." *Nature Communications* 10, article 3583 (2019). doi:10.1038/s41467-019-11526-w. Raw data: GEO GSE126550. Released under the Fort Lauderdale principle; the source publication must be cited for any use.
-- Cheng B, Zhang J. "The Mechanistic Invariance Test: Genomic Language Models Fail to Learn Positional Regulatory Logic." arXiv:2604.06549 (2026).
-- Jiang M, Anderson J, Gillespie J, Mayne M. "uShuffle: a useful tool for shuffling biological sequences while preserving the k-let counts." *BMC Bioinformatics* 9, 192 (2008).
 - Reference sequence retrieved from the UCSC Genome Browser REST API (hg38).
+
+**Models whose weights this code runs**
+
+- Nguyen E, Poli M, Faizi M, et al. "HyenaDNA: Long-Range Genomic Sequence Modeling at Single Nucleotide Resolution." *Advances in Neural Information Processing Systems* 36 (2023), 43177–201.
+- Schiff Y, Kao C-H, Gokaslan A, et al. "Caduceus: Bi-Directional Equivariant Long-Range DNA Sequence Modeling." *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235 (2024), 43632–48.
+
+**Algorithms and prior work this depends on**
+
+- Jiang M, Anderson J, Gillespie J, Mayne M. "uShuffle: a useful tool for shuffling biological sequences while preserving the k-let counts." *BMC Bioinformatics* 9, 192 (2008). The k-let preserving shuffle.
+- Cheng B, Zhang J. "The Mechanistic Invariance Test: Genomic Language Models Fail to Learn Positional Regulatory Logic." arXiv:2604.06549 (2026). The audit that motivated this work.
 
 To cite this repository itself, see `CITATION.cff` or use GitHub's **Cite this repository** button.
