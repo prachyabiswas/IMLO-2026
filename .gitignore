@@ -36,3 +36,6 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Built submission archive; rebuild with scripts/make_submission_zip.py
+IMLO2026_NullCal_code.zip
