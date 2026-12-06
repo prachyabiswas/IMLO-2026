@@ -122,15 +122,15 @@ See `data/README.md` for how to obtain and prepare both, and `data/VERIFICATION.
 
 ```
 paper/
-  IMLO_Report.pdf       the submission draft — the authoritative version
-  README.md             format rules, scoring rubric, open items, review findings
+  main.tex              the paper's source; compile with pdflatex twice
+  IMLO_Report.pdf       what it compiles to, and what gets submitted
+  README.md             format rules, scoring rubric, what was checked, what is open
   SOURCES.md            every citation with a verified link and which version to cite
-  FIGURES.md            what each figure claims, its page cost, which pairs overlap
 IMLO2026_NullCal_code.zip   the submission archive (Python only; rebuild before submitting)
 
 predictions.md          pre-registered predictions (committed BEFORE the experiments ran)
 experiment_log.md       dated log: what changed, why, what happened
-figures/                all 9 paper figures, with a mapping in `figures/README.md`
+figures/                8 figures, 6 of them in the paper; mapping in `figures/README.md`
 notebooks/              Kaggle / Colab runners (`01_score_gpu.py`, `02_evaluate_cpu.py`)
 
 src/nullcal/
