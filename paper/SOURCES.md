@@ -1,8 +1,9 @@
 # Works Cited — where to get each one
 
 Thirteen sources, in the order they appear in the paper's Works Cited. Every link below was
-checked in December 2026. Eleven of the thirteen are free to read; the two that are not are
-marked, with a free alternative where one exists.
+re-checked on 6 December 2026 by actually fetching each one. **All thirteen are free to read.**
+Four links in the earlier version of this file no longer worked and have been replaced; the
+dead ones are kept below each entry so nobody retries them.
 
 Where a paper has both a preprint and a journal version, **cite the journal version**. Three
 of these have different titles in the two places, which is the easiest citation error to make
@@ -15,7 +16,8 @@ and the easiest for a reviewer to catch.
 *Significance of Nucleotide Sequence Alignments: A Method for Random Sequence Permutation That
 Preserves Dinucleotide and Codon Usage.* Molecular Biology and Evolution 2(6):526–38.
 
-- PDF: https://typeset.io/pdf/significance-of-nucleotide-sequence-alignments-a-method-for-2k57r47jf9.pdf
+- PDF: https://scispace.com/pdf/significance-of-nucleotide-sequence-alignments-a-method-for-2k57r47jf9.pdf
+  — 13 pages, verified. typeset.io now redirects here; the domain was renamed.
 - Oxford version is paywalled.
 
 Why it matters: the Euler-walk shuffle we use, and the admission that nothing about our
@@ -54,7 +56,10 @@ language models have underperformed simpler conservation scores.
 *Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing.*
 Journal of the Royal Statistical Society: Series B 57(1):289–300.
 
-- **Paywalled** at Wiley and JSTOR. No verified free copy; many university libraries carry it.
+- PDF: https://www.dcscience.net/Benjamini-Hochberg-1995-FDR.pdf — verified, the full paper,
+  masthead reads J. R. Statist. Soc. B (1995) 57, No. 1, pp. 289-300.
+- Wiley and JSTOR are paywalled. An earlier version of this file said there was no free copy.
+  That was wrong.
 - DOI: 10.1111/j.2517-6161.1995.tb02031.x
 
 Why it matters: the procedure that removed both of our nominally significant results. It is
@@ -97,8 +102,10 @@ Why it matters: the theory behind BLAST E-values, the other half of the log-odds
 *Saturation Mutagenesis of Twenty Disease-Associated Regulatory Elements at Single Base-Pair
 Resolution.* Nature Communications 10:3583.
 
+- PDF: https://www.nature.com/articles/s41467-019-11526-w.pdf — Nature Communications is open
+  access, so the publisher's own PDF is the one to use.
 - Free full text: https://pmc.ncbi.nlm.nih.gov/articles/PMC6687891
-- PDF: https://krishna.gs.washington.edu/documents/kircher_nature_communications_2019.pdf
+- ~~https://krishna.gs.washington.edu/...~~ **dead**, redirects to shendurelab.github.io.
 - DOI: 10.1038/s41467-019-11526-w
 
 Why it matters: every measurement in the paper comes from here. Read at least the methods
@@ -144,8 +151,10 @@ gives us the one control that passes exactly.
 *Evaluating the Representational Power of Pre-Trained DNA Language Models for Regulatory
 Genomics.* Genome Biology 26:203.
 
-- PDF: https://repository.cshl.edu/41903/1/10.1186.s13059-025-03674-8.pdf
+- PDF: https://link.springer.com/content/pdf/10.1186/s13059-025-03674-8.pdf — Genome Biology is
+  fully open access.
 - Journal: https://link.springer.com/article/10.1186/s13059-025-03674-8
+- ~~https://repository.cshl.edu/41903/...~~ did not load on 6 December; use Springer.
 - DOI: 10.1186/s13059-025-03674-8
 
 Why it matters: our AUROC of 0.495 is an independent replication of their finding. They also
@@ -157,8 +166,10 @@ composition without measuring it. That gap is what our paper fills.
 *Nucleotide Dependency Analysis of Genomic Language Models Detects Functional Elements.*
 Nature Genetics 57(10):2589–602.
 
+- PDF: https://pmc.ncbi.nlm.nih.gov/articles/PMC12513839/pdf/ — serves 41588_2025_Article_2347.pdf,
+  and the title on page one confirms the **journal** version, not the preprint.
 - Free full text: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12513839/
-- PDF: https://push-zb.helmholtz-munich.de/deliver.php?id=42996
+- Also: https://push-zb.helmholtz-munich.de/deliver.php?id=42996 (downloads without a filename)
 - Preprint: https://www.biorxiv.org/content/10.1101/2024.07.27.605418.full.pdf
 - DOI: 10.1038/s41588-025-02347-3
 
@@ -177,6 +188,9 @@ rewrite keeps that.
 
 Two rules, both learned the hard way on this list:
 
+0. **Open the link before you trust it.** Four of these thirteen were stale when re-checked
+   in December 2026, after having been checked once already. A citation whose link 404s is
+   still a valid citation, but a reader who cannot reach it will assume the worst.
 1. **Take the title from the published version, not the preprint.** Three of the thirteen
    differ. A title that does not match its own citation is the first thing a reader checks.
 2. **Do not cite anything nobody on the team has opened.** A citation is a claim that you read
