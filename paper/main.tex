@@ -357,19 +357,21 @@ recoverable variant signal. Both models are small, and whether the three-quarter
 share survives at scale is untested: our code supports Nucleotide Transformer
 500M, but running it at $K = 32$ was beyond our GPU budget.
 
-\mlasub{Pre-registered scorecard.} Table~3 gives all eleven outcomes. For
-practical triage, P11 failed in both models. P5 failed on HyenaDNA too: the random-shift control, which matches no
-composition but averages the same $K$ backgrounds, edged past \texttt{nullcal}
-(0.5065 against 0.5033), so part of that model's small gain is variance
-reduction rather than composition removal. P11 failed because per-element order
-share does not correlate with calibration gain
+\mlasub{Pre-registered scorecard.} Table~3 gives all eleven outcomes. P5 failed
+on HyenaDNA: the random-shift control, which matches no composition but averages
+the same $K$ backgrounds, beat \texttt{strand} by 0.0126 (0.5065 against 0.4939)
+where the criterion allowed 0.01, and in doing so edged past \texttt{nullcal}
+itself (0.5033), so part of that model's small gain is variance
+reduction rather than composition removal. P11 failed in both models because
+per-element order share does not correlate with calibration gain
 ($\rho = +0.014$ for HyenaDNA and $+0.023$ for Caduceus-PS, versus the required
 $\le -0.3$), ruling out composition share as a label-free quality filter.
 
 \begin{table}[htbp]
 \centering
-\caption*{\textbf{Table 3.} Pre-registered predictions P1--P11 across HyenaDNA
-and Caduceus-PS.}
+\caption*{\textbf{Table 3.} Predictions P1--P11 across HyenaDNA
+and Caduceus-PS. P1--P10 were frozen before any model was scored; P11 was added
+later, before its own analysis ran.}
 {\small
 \begin{tabular}{@{}lllll@{}}
 \toprule
@@ -398,7 +400,7 @@ P11 & $\rho(\text{order}, \Delta\text{AUROC}) \le -0.3$ & $+0.014$ ($q=0.95$) & 
 tool like this: clinical genetics workflows triaging thousands of non-coding
 variants per patient, and MPRA laboratories choosing which elements merit weeks
 of bench work. Scaled from our Kaggle
-Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr , full
+Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr, full
 $K=32$ dinucleotide calibration runs \$1.35 and \$3.75, and a borderline gate
 \$0.42 and \$1.17 (Table~4). Runtime
 cost is clearly not the limiting factor; predictive signal is. Neither zero-shot
@@ -411,7 +413,8 @@ matched coverage, and 0.115 and 0.139 at full coverage, which is active
 anti-enrichment rather than weak prediction. Calibration with
 abstention ($|z| < 1$; Fig.~5) returns them to 0.143 and 0.203, at 43 and 53 per
 cent coverage: it removes the harm rather than adding signal. Neither is
-distinguishable from chance, the 47 per cent it declines returns to a clinician's queue anyway,
+distinguishable from chance, the 57 and 47 per cent they decline return to a
+clinician's queue anyway,
 and a variant ranked low here is unranked rather than benign: the output is a
 worklist for a reviewing clinical geneticist, never a classification.
 
