@@ -6,7 +6,9 @@ format page, and following it would have produced the wrong document.
 
 ## What IMLO actually requires
 
-Taken from the format page, not from any paper we were using as a model:
+Taken from the format page when we read it in early December 2026, not from any paper we were
+using as a model. The page could not be re-opened from this session afterwards, so the table
+below is the record. Check it against the live page before submitting.
 
 | | |
 |---|---|
@@ -23,7 +25,36 @@ The draft is set up this way already. Do not change the page setup to fit more i
 double-spaced a page holds roughly 250 words, so ten pages is about 2,500 words, and the
 fix for an overlong draft is cutting words.
 
-Current state: body ends on page 9, Works Cited runs 9–10. There is room, not pressure.
+Current state: the body runs 14 pages and holds 3,196 words, with Works Cited starting on
+page 14. That is four pages over, deliberately; see item 5 below.
+
+## A winner paper does not match this format
+
+One of the winning papers we were given as a model is 7 pages, 4,219 words in total and 3,471
+words of body before its references. It averages about 600 words a page. It matches almost
+none of the table above:
+
+| The format page asks for | That winner paper has |
+|---|---|
+| MLA 9th edition | an ACL/NeurIPS LaTeX template |
+| 12 pt Times New Roman | 10 pt |
+| Double spacing | single spacing |
+| One column | two columns |
+| Running header, last name and page number | no header |
+| "Works Cited" | "References" |
+| The problem / What we tried / Results / Deployment | 1 Introduction / 2 Related Work / 3 Theory / 4 Method / 5 Experiments / 6 Analysis / 7 Discussion |
+| Ten pages | seven, plus an unnumbered Limitations section and two appendices |
+
+The reason for the mismatch is not known. The format page may have changed between years, that
+paper may belong to another track or year, or the format may not be enforced. **Ask the
+organisers before deciding.**
+
+What the comparison does settle is that the problem with our draft is not length of writing.
+That paper carries 3,471 words of body against our 3,196, and fits them in half the pages,
+because a two-column 10 pt single-spaced page holds roughly 600 words where an MLA
+double-spaced page holds roughly 250. In the winner's format our draft would be about seven
+pages with all nine figures and nothing cut. In MLA it is fourteen. The format is doing all
+of the work.
 
 ## The section outline is IMLO's, not a conference's
 
@@ -40,7 +71,23 @@ Two of these have no equivalent in a normal ML paper and both are easy to underw
 **Deployment** is a required section, not an optional extra: running costs, failure modes and
 a verdict on whether to deploy.
 
-Clarity of writing is worth 10 points across the whole report.
+## How it is scored
+
+From IMLO's own call for judges: two judges read each submission independently, about ninety
+minutes each, and score it out of 100 across four criteria. A gap wider than ten points sends
+the report to a third judge. Schools and countries are hidden from judges.
+
+| Criterion | Points |
+|---|---|
+| The story behind the work | 35 |
+| Real-world feasibility | 30 |
+| Technical soundness | 25 |
+| Clarity of writing | 10 |
+
+This decides what to protect when cutting. **Deployment is worth 30 points**, nearly as much
+as the story, which makes Fig. 9 expensive to lose: it is the only evidence behind the advice
+to abstain. Technical soundness at 25 covers the decomposition and the FDR correction. Writing
+quality is 10, so a tightly written page that drops an argument is a bad trade.
 
 ## Also required
 
