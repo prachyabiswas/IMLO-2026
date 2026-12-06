@@ -21,6 +21,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}            % Times text + matching math
 % \usepackage{newtxtext,newtxmath}  % alternative if a newer Times is wanted
+% Typewriter family for \texttt{}. Pinned to Latin Modern because it ships a
+% Type 1 (vector) face on every distribution. Left at the default, a TeX
+% install without the Type 1 CM typewriter silently substitutes a bitmap,
+% which embeds as a Type 3 font with no Unicode map: the file names and
+% identifiers in \texttt{} then become pictures, not selectable or searchable
+% text, and they alias when zoomed or printed. Check with: pdffonts main.pdf
+\renewcommand{\ttdefault}{lmtt}
 
 %---------- Page setup: 1 in margins on every side ---------------------
 \usepackage[letterpaper,margin=1in,headheight=15pt,headsep=20pt]{geometry}
