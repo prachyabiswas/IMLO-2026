@@ -198,7 +198,7 @@ shuffles in window $[i{-}w, i{+}w]$. Right: nested $k$-let decomposition summing
 exactly to observed $\Delta$.}
 \end{figure}
 
-\mlasub{Window, pivot, and models.} All shuffles operate within half-width $w = 2$
+\mlasub{Window and models.} All shuffles operate within half-width $w = 2$
 for single-nucleotide tokenisers, enough to span every $k$-let ($k \le 3$)
 overlapping the mutated base. We set $K = 32$ shuffles per site and level,
 chosen by measurement in \texttt{00\_smoke\_test.py} as the smallest $K$ holding
@@ -276,7 +276,14 @@ Benjamini--Hochberg correction across the six scores tested per stratum (293):
 HyenaDNA pooled \texttt{tri\_null} moves to $q = 0.449$, Caduceus-PS
 GC-changing \texttt{mono\_null} moves to $q = 0.152$, and no score passes
 $q < 0.05$. Looking element by element (Fig.~4A), calibration helps roughly as
-many loci as it hurts. At the same time, the procedure succeeds in what it was
+many loci as it hurts. The clearest remaining error is FOXE1, a GC-rich element
+(GC 0.72) carrying only 5 functional variants among 1,800. Composition accounts
+for 0.79 and 0.83 of its score, the highest share of any element we scored, and
+calibration drives both models from near chance to strongly anti-correlated:
+0.475 to 0.238 on HyenaDNA, 0.478 to 0.253 on Caduceus-PS. With five positives
+the estimate is barely identified, and that is the lesson rather than an aside:
+the correction is least trustworthy exactly where labels are sparsest and the
+composition share is highest. At the same time, the procedure succeeds in what it was
 built to fix: raw score magnitudes run 1.17$\times$ larger on GC-changing SNVs
 than GC-preserving ones for HyenaDNA and 1.35$\times$ for Caduceus-PS, and
 NullCal pulls those ratios down to 1.07 and 1.06 (Fig.~4B). Compositional bias
@@ -418,6 +425,12 @@ alter GC, apply $K=8$ NullCal across those candidates with $K=32$ refinement onl
 for borderline values ($0.7 \le |z| \le 1.3$, saving 68.7 per cent GPU time),
 and abstain when $|z| < 1.0$.
 
+\mlasub{What a lab needs.} Auditing a new gLM checkpoint this way takes one
+T4-class GPU, a script turning a VCF into windowed FASTA, and a single run of the
+synthetic suite and the decomposition. No labelled data is required, which is the
+point: the diagnostic can be run on a checkpoint before anyone knows whether it
+predicts anything, and rerun whenever the checkpoint changes.
+
 \mlasub{Scope.} These results cover single-nucleotide substitutions in 21
 disease-associated elements in one reporter assay's cell types. Nothing here
 shows the same shares hold in other tissues, in distal enhancers, or in native
@@ -434,6 +447,13 @@ is not an artifact waiting for a better debiasing trick. Future work will get
 further with supervised models or evolutionary conservation features: on this
 same assay Tang et al.\ report supervised Enformer at Pearson $r$ of 0.510 and
 0.685, where the best zero-shot gLM reaches 0.125.
+
+\mlasub{What we would try next.} Two experiments follow directly. First, whether
+the three-quarters composition share holds from 500M to 7B parameters, which our
+scoring code already supports for Nucleotide Transformer. Second, running the
+same nested decomposition on an inter-position dependency score rather than a
+likelihood delta, which would separate what is a property of the score from what
+is a property of the model.
 
 %======================================================================
 \mlasection{Note on the Use of AI}
