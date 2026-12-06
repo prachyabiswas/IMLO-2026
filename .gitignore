@@ -42,3 +42,6 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.toc
+
+# Build output. The submitted copy is paper/IMLO_Report.pdf.
+paper/main.pdf

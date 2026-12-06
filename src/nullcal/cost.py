@@ -74,7 +74,7 @@ def gpu_seconds_per_1k(
 
 def selective_gating_fraction(
     gc_changing_frac: float = 19609 / 29404,
-    borderline_frac: float = 0.25,
+    borderline_frac: float = 5018 / 19609,
     K_screen: int = 8,
     K_refine: int = 32,
     n_levels: int = 1,
@@ -82,7 +82,8 @@ def selective_gating_fraction(
     """Expected fraction of full K_refine NullCal compute used by two-stage gating:
       1. K=0 screen on all variants (always paid).
       2. K=K_screen (e.g. K=8) only on GC-changing variants (66.7% of SNVs).
-      3. K=K_refine (e.g. K=32) only on borderline candidates near |z|=1.0.
+      3. K=K_refine (e.g. K=32) only on borderline candidates near |z|=1.0
+         (0.7 <= |z| <= 1.3; measured 5,018 / 19,609 = 25.59% on HyenaDNA).
     Returns fraction relative to running (1 + n_levels * K_refine) on 100% of variants.
     """
     full_bgs = 1 + n_levels * K_refine
@@ -158,12 +159,14 @@ def decision_rule_summary() -> dict[str, Any]:
             "step_2_selective_nullcal": (
                 "Run K=8 dinucleotide NullCal (~19% null-mean noise/signal) on GC-changing variants, "
                 "and escalate to K=32 (~9% noise/signal) only for borderline calls near |z|=1.0 "
-                "(0.7 <= |z| <= 1.3), reducing calibration GPU cost by ~71% vs universal K=32."
+                "(0.7 <= |z| <= 1.3; measured 25.6% on HyenaDNA), reducing calibration GPU cost by "
+                "68.4% vs universal K=32."
             ),
             "step_3_abstention_gate": (
-                "Abstain whenever |z_nullcal| < 1.0. Measured on HyenaDNA, abstention keeps 52.9% "
+                "Abstain whenever |z_nullcal| < 1.0. Measured on Caduceus-PS, abstention keeps 52.9% "
                 "coverage while doubling precision in the top-10% calls from 0.1000 (raw) to "
-                "0.2029 (+10.3 percentage points, passing pre-registered P7)."
+                "0.2029 (+10.3 percentage points, passing pre-registered P7; HyenaDNA keeps 43.4% "
+                "coverage, 0.0870 to 0.1429)."
             ),
         },
         "failure_modes_requiring_human_review": [

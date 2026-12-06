@@ -1,13 +1,13 @@
 {
   "t4_usd_per_hour_estimate": 0.35,
-  "selective_gating_cost_fraction_vs_K32": 0.3132,
-  "selective_gating_savings_pct": 68.7,
+  "selective_gating_cost_fraction_vs_K32": 0.3161,
+  "selective_gating_savings_pct": 68.4,
   "decision_rule": {
     "primary_deployment_recommendation": "Do NOT deploy zero-shot HyenaDNA (AUROC 0.495) or Caduceus-PS (AUROC 0.492) alone for clinical variant classification: both perform near chance, below the single-feature GC-change baseline (0.536) and far below the replicate ceiling (0.958).",
     "conditional_triage_rule": {
       "step_1_pre_filter": "Compute raw + RC delta (K=0; ~5.6-7.8 s / 1k saturated SNVs). Separate GC-preserving (33.3% of SNVs) from GC-changing (66.7% of SNVs) variants; GC-changing variants carry most of the mononucleotide+dinucleotide shortcut (65.6% HyenaDNA, 66.9% Caduceus-PS).",
-      "step_2_selective_nullcal": "Run K=8 dinucleotide NullCal (~19% null-mean noise/signal) on GC-changing variants, and escalate to K=32 (~9% noise/signal) only for borderline calls near |z|=1.0 (0.7 <= |z| <= 1.3), reducing calibration GPU cost by ~71% vs universal K=32.",
-      "step_3_abstention_gate": "Abstain whenever |z_nullcal| < 1.0. Measured on HyenaDNA, abstention keeps 52.9% coverage while doubling precision in the top-10% calls from 0.1000 (raw) to 0.2029 (+10.3 percentage points, passing pre-registered P7)."
+      "step_2_selective_nullcal": "Run K=8 dinucleotide NullCal (~19% null-mean noise/signal) on GC-changing variants, and escalate to K=32 (~9% noise/signal) only for borderline calls near |z|=1.0 (0.7 <= |z| <= 1.3; measured 25.6% on HyenaDNA), reducing calibration GPU cost by 68.4% vs universal K=32.",
+      "step_3_abstention_gate": "Abstain whenever |z_nullcal| < 1.0. Measured on Caduceus-PS, abstention keeps 52.9% coverage while doubling precision in the top-10% calls from 0.1000 (raw) to 0.2029 (+10.3 percentage points, passing pre-registered P7; HyenaDNA keeps 43.4% coverage, 0.0870 to 0.1429)."
     },
     "failure_modes_requiring_human_review": [
       {
@@ -273,9 +273,9 @@
       "workload": "MPRA 21 elements (29,404 SNVs, saturated)",
       "n_variants": 29404,
       "sparse": false,
-      "gpu_sec_per_1k": 58.18,
-      "total_gpu_sec": 1710.8,
-      "total_gpu_hours": 0.475,
+      "gpu_sec_per_1k": 58.72,
+      "total_gpu_sec": 1726.5,
+      "total_gpu_hours": 0.48,
       "est_cloud_usd_t4": 0.17
     },
     {
@@ -288,8 +288,8 @@
       "workload": "Targeted panel (1,000 SNVs, sparse)",
       "n_variants": 1000,
       "sparse": true,
-      "gpu_sec_per_1k": 87.28,
-      "total_gpu_sec": 87.3,
+      "gpu_sec_per_1k": 88.07,
+      "total_gpu_sec": 88.1,
       "total_gpu_hours": 0.024,
       "est_cloud_usd_t4": 0.01
     },
@@ -303,10 +303,10 @@
       "workload": "Clinical WES triage (50,000 SNVs, sparse)",
       "n_variants": 50000,
       "sparse": true,
-      "gpu_sec_per_1k": 87.28,
-      "total_gpu_sec": 4363.8,
-      "total_gpu_hours": 1.212,
-      "est_cloud_usd_t4": 0.42
+      "gpu_sec_per_1k": 88.07,
+      "total_gpu_sec": 4403.6,
+      "total_gpu_hours": 1.223,
+      "est_cloud_usd_t4": 0.43
     },
     {
       "model_key": "caduceus_ps",
@@ -543,9 +543,9 @@
       "workload": "MPRA 21 elements (29,404 SNVs, saturated)",
       "n_variants": 29404,
       "sparse": false,
-      "gpu_sec_per_1k": 80.5,
-      "total_gpu_sec": 2366.9,
-      "total_gpu_hours": 0.657,
+      "gpu_sec_per_1k": 81.23,
+      "total_gpu_sec": 2388.6,
+      "total_gpu_hours": 0.663,
       "est_cloud_usd_t4": 0.23
     },
     {
@@ -558,9 +558,9 @@
       "workload": "Targeted panel (1,000 SNVs, sparse)",
       "n_variants": 1000,
       "sparse": true,
-      "gpu_sec_per_1k": 241.49,
-      "total_gpu_sec": 241.5,
-      "total_gpu_hours": 0.067,
+      "gpu_sec_per_1k": 243.7,
+      "total_gpu_sec": 243.7,
+      "total_gpu_hours": 0.068,
       "est_cloud_usd_t4": 0.02
     },
     {
@@ -573,10 +573,10 @@
       "workload": "Clinical WES triage (50,000 SNVs, sparse)",
       "n_variants": 50000,
       "sparse": true,
-      "gpu_sec_per_1k": 241.49,
-      "total_gpu_sec": 12074.5,
-      "total_gpu_hours": 3.354,
-      "est_cloud_usd_t4": 1.17
+      "gpu_sec_per_1k": 243.7,
+      "total_gpu_sec": 12184.8,
+      "total_gpu_hours": 3.385,
+      "est_cloud_usd_t4": 1.18
     }
   ]
 }

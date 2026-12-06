@@ -50,7 +50,7 @@ renumbering the rest by hand.
 Page limit
 ----------
 Body is 10 pages including the AI-use note, which is the limit; Works Cited
-runs from page 11 to page 13; 13 pages in total. The limit covers figures,
+runs from page 11 to page 12; 12 pages in total. The limit covers figures,
 tables and the AI-use note - Works Cited is the only exception. If you add
 text, something else has to come out. Do not shrink the type, the margins or
 the line spacing to make room: 12 pt Times New Roman, 1 inch margins and

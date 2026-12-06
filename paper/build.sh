@@ -7,4 +7,4 @@ if [ ! -f figures/fig0_method_schematic.png ]; then
 fi
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
-echo "Done. main.pdf should be 13 pages: body 1-10, Works Cited 11-13."
+echo "Done. main.pdf should be 12 pages: body 1-10, Works Cited 11-12."

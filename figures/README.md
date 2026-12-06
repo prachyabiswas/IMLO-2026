@@ -40,11 +40,22 @@ the decomposition bars could not be read.
 ## The trap to avoid
 
 `glm_report.json`, `per_element_auroc_<model>.tsv` and `risk_coverage_<model>.tsv` are
-committed, and they are the **21-element** HyenaDNA and Caduceus-PS runs. Running
-`scripts/05_figures.py` on a clean checkout therefore reproduces every paper figure
-byte for byte, and that is the check to run before shipping a build: if `git status
-figures/` is not empty afterwards, the figures in the working tree did not come from
-`results/` and the PDF built from them does not trace to a committed artifact.
+committed, and they are the **21-element** HyenaDNA and Caduceus-PS runs, so every
+paper figure regenerates from a clean checkout with no scoring run.
+
+Run `scripts/05_figures.py` and `scripts/12_figure_schematic.py` before shipping a
+build and check `git status figures/`. On the machine that last wrote a figure the
+output is byte-identical and the status comes back clean; that is the strong form of
+the check, and it is what caught three figures that had been built from an older
+`results/` and were still sitting in a release zip.
+
+Across machines, expect `fig0_method_schematic.png` and `fig5_risk_coverage.png` to
+differ by a few pixels of canvas width even on matplotlib 3.11.2. Both place text
+through `fig.legend` or `tight_layout`, so the available fonts decide the final
+figure size; the other four are byte-identical anywhere. A width change in those two
+alone is the harmless case. **A change in any other figure, or a change in the plotted
+values, is not** — that means the working tree did not come from `results/`, and a PDF
+built from it does not trace to a committed artifact.
 
 These three files come out of `scripts/04_evaluate.py` on a scoring run's deltas, so
 overwriting them with a different run silently changes every figure.

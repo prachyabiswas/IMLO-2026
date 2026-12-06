@@ -296,14 +296,11 @@ and all strata, the largest median AUROC gain over raw deltas is $+0.039$ for
 Caduceus-PS \texttt{nullcal} on GC-preserving SNVs (CI $-0.016$ to $+0.065$),
 still far short of the 0.958 assay ceiling. Only two comparisons have positive
 bootstrap intervals excluding zero (Table~2), and neither holds after
-Benjamini--Hochberg correction across the six scores tested per stratum (293):
+Benjamini--Hochberg correction across the fifteen score--stratum comparisons per model (293):
 HyenaDNA pooled \texttt{tri\_null} moves to $q = 0.449$, Caduceus-PS
 GC-changing \texttt{mono\_null} moves to $q = 0.152$, and no score passes
 $q < 0.05$. Looking element by element (Fig.~4A), calibration helps roughly as
-many loci as it hurts. The clearest remaining error is FOXE1, a GC-rich element
-(GC 0.72) carrying only 5 functional variants among 1,800. Composition accounts
-for 0.79 and 0.83 of its score, the highest share of any element we scored, and
-calibration drives both models from near chance to strongly anti-correlated:
+many loci as it hurts. The clearest remaining error is FOXE1, a GC-rich element (GC 0.72) carrying only 5 functional variants among 1,800. Composition accounts for 0.79 and 0.83 of its score, among the highest shares in our panel, and calibration drives both models from near chance to strongly anti-correlated:
 0.475 to 0.238 on HyenaDNA, 0.478 to 0.253 on Caduceus-PS. With five positives
 the estimate is barely identified, and that is the lesson rather than an aside:
 the correction is least trustworthy exactly where labels are sparsest and the
@@ -356,11 +353,7 @@ motifs (GCbox) with 1 inverted (CCAAT); on Caduceus-PS ($K = 8$), AT
 correlation drops from 0.374 to 0.047, E-box palindromes match to 0.0, and 0/4
 motifs survive BH correction ($q \ge 0.238$; median order share 0.023). The $w = 2$ window is
 narrow, so we checked what it discards: sweeping $w = 2 \dots 40$ on three
-elements from low to high GC (HBB, HBG1, TERT-HEK), order share decays monotonically (HyenaDNA 0.194 to 0.101;
-Caduceus-PS 0.200 to 0.087) while mononucleotide share rises (0.347 to 0.661 and
-0.400 to 0.745), yet nullcal AUROC shows no systematic trend with $w$ (HyenaDNA
-0.44--0.49, Caduceus-PS 0.54--0.58): beyond about 40 bp, added context carries no
-recoverable variant signal. Both models are small, and whether the three-quarters
+elements from low to high GC (HBB, HBG1, TERT-HEK), raw order share falls from 0.194 to 0.101 (HyenaDNA) and 0.200 to 0.087 (Caduceus-PS) while mononucleotide share rises (0.347 to 0.661; 0.400 to 0.745), yet nullcal AUROC shows no trend (0.44--0.49; 0.54--0.58): even preserving sequence out to $\pm 40$ bp fails to recover variant signal, and under 10 per cent of the delta depends on flanks beyond it. Both models are small, and whether the three-quarters
 share survives at scale is untested: our code supports Nucleotide Transformer
 500M, but running it at $K = 32$ was beyond our GPU budget.
 
@@ -409,7 +402,7 @@ variants per patient, and MPRA laboratories choosing which elements merit weeks
 of bench work. Scaled from our Kaggle
 Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr, full
 $K=32$ dinucleotide calibration runs \$1.35 and \$3.75, and a borderline gate
-\$0.42 and \$1.17 (Table~4). Runtime
+\$0.43 and \$1.18 (Table~4). Runtime
 cost is clearly not the limiting factor; predictive signal is. Neither zero-shot
 likelihood score should be used on its own for variant classification, since
 both fall below a single GC-change indicator (0.536). The comparison that
@@ -436,7 +429,7 @@ Regime & Hyena (h) & Hyena (USD) & Caduceus-PS (h) & Caduceus-PS (USD)\\
 \midrule
 $K=0$ raw (+RC)             & 0.12 & \$0.04 & 0.32  & \$0.11\\
 $K=8$ NullCal (di)          & 1.06 & \$0.37 & 2.92  & \$1.02\\
-Two-stage gate (68.7\% cut) & 1.21 & \$0.42 & 3.35  & \$1.17\\
+Two-stage gate (68.4\% cut) & 1.22 & \$0.43 & 3.39  & \$1.18\\
 $K=32$ NullCal (di)         & 3.87 & \$1.35 & 10.71 & \$3.75\\
 $K=32$ Full 3-level decomp  & 11.38 & \$3.98 & 31.48 & \$11.02\\
 \bottomrule
@@ -451,13 +444,13 @@ $K=32$ Full 3-level decomp  & 11.38 & \$3.98 & 31.48 & \$11.02\\
 low-confidence variants ($|z| < \tau$) are abstained.}
 \end{figure}
 
-\mlasub{Conditional triage rule.} Where existing pipelines continue scoring
-variants zero-shot, a three-stage workflow captures most of the benefit at low
-cost: screen with raw deltas ($K=0$) and isolate GC-altering SNVs, which are
-66.7 per cent of this assay by construction, since two of the three substitutions
-at any base change GC status, apply $K=8$ NullCal across those candidates with $K=32$ refinement only
-for borderline values ($0.7 \le |z| \le 1.3$, saving 68.7 per cent GPU time),
-and abstain when $|z| < 1.0$.
+\mlasub{Conditional triage rule.} Because NullCal removes anti-enrichment rather
+than adding signal, zero-shot scoring should not be newly adopted for variant
+triage; where legacy pipelines already run it, a three-stage gate limits the
+harm cheaply: screen with raw deltas ($K=0$) and isolate GC-altering SNVs
+(66.7 per cent of saturated SNVs by construction), run $K=8$ NullCal with
+$K=32$ refinement only on borderline calls ($0.7 \le |z| \le 1.3$; 68.4 per cent savings at the measured 25.6 per cent
+HyenaDNA rate), and abstain when $|z| < 1.0$.
 
 \mlasub{What a lab needs.} Auditing a new gLM checkpoint this way takes one
 T4-class GPU, a script turning a VCF into windowed FASTA, and a single run of the
@@ -471,11 +464,11 @@ shows the same shares hold in other tissues, in distal enhancers, or in native
 chromatin. Indels fall outside a construction that assumes reference and
 alternate share a length and a composition baseline.
 
-\mlasub{Failure modes and recommendation.} Any practical pipeline must watch
-for silent failure modes we encountered during evaluation: broken LM heads such
-as Caduceus-Ph, position-0 blindness in causal architectures, affecting the
-61 element-start SNVs, and unaveraged strand asymmetry in non-equivariant
-models. Taken together,
+\mlasub{Failure modes and recommendation.} Practical pipelines must guard against
+silent failures we observed: broken LM heads (Caduceus-Ph), position-0
+blindness in causal models (61 surviving element-start SNVs in
+\texttt{variants.tsv}), unaveraged strand asymmetry in non-equivariant models,
+and fixed-window leakage when $w$ traps motifs inside the core. Taken together,
 these experiments show that zero-shot likelihood failure on human regulatory DNA
 is not an artifact waiting for a better debiasing trick. Future work will get
 further with supervised models or evolutionary conservation features: on this
@@ -492,11 +485,11 @@ is a property of the model.
 %======================================================================
 \mlasection{Note on the Use of AI}
 
-We used AI assistants (Claude and Gemini) for literature search, for drafting
-and debugging analysis code, for checking numerical consistency and formatting,
-and for discussing the design of the decomposition and controls. Every experiment
-was specified, run and checked by the authors, and every number traces to a
-committed artifact at github.com/prachyabiswas/IMLO-2026.
+We used AI assistants (Claude and Gemini) for literature search, code drafting
+and debugging, consistency checks, and design discussion. Authors rewrote the
+AI-assisted draft, verified every claim and number against committed artifacts
+at github.com/prachyabiswas/IMLO-2026, and take responsibility for the analysis,
+conclusions, and any remaining errors.
 
 %======================================================================
 \newpage
@@ -510,21 +503,21 @@ Sequence Alignments: A Method for Random Sequence Permutation That Preserves
 Dinucleotide and Codon Usage.'' \textit{Molecular Biology and Evolution}, vol.\
 2, no.\ 6, 1985, pp.\ 526--38.}
 
-\wcentry{Benegas, Gonzalo, et al.\ ``DNA Language Models Are Powerful Predictors
-of Genome-Wide Variant Effects.'' \textit{Proceedings of the National Academy of
-Sciences}, vol.\ 120, no.\ 44, 2023, article e2311219120,
-doi:10.1073/pnas.2311219120.}
+\wcentry{Benegas, Gonzalo, et al.\ ``A DNA Language Model Based on Multispecies
+Alignment Predicts the Effects of Genome-Wide Variants.'' \textit{Nature
+Biotechnology}, vol.\ 43, no.\ 12, 2025, pp.\ 1960--65,
+doi:10.1038/s41587-024-02511-w.}
 
-\wcentry{---. ``A DNA Language Model Based on Multispecies Alignment Predicts the
-Effects of Genome-Wide Variants.'' \textit{Nature Biotechnology}, vol.\ 43, no.\
-12, 2025, pp.\ 1960--65, doi:10.1038/s41587-024-02511-w.}
+\wcentry{---. ``DNA Language Models Are Powerful Predictors of Genome-Wide Variant
+Effects.'' \textit{Proceedings of the National Academy of Sciences}, vol.\ 120,
+no.\ 44, 2023, article e2311219120, doi:10.1073/pnas.2311219120.}
 
 \wcentry{Benjamini, Yoav, and Yosef Hochberg. ``Controlling the False Discovery
 Rate: A Practical and Powerful Approach to Multiple Testing.'' \textit{Journal of
 the Royal Statistical Society: Series B}, vol.\ 57, no.\ 1, 1995, pp.\ 289--300.}
 
-\wcentry{\textit{Caduceus-Ph and Caduceus-PS}. Kuleshov Group, Hugging Face,
-2024, huggingface.co/kuleshov-group.}
+\wcentry{\textit{Caduceus-Ph and Caduceus-PS} (seqlen-131k, d\_model-256,
+n\_layer-16). Kuleshov Group, Hugging Face, 2024, huggingface.co/kuleshov-group.}
 
 \wcentry{Cheng, Bryan, and Jasper Zhang. ``The Mechanistic Invariance Test: Genomic
 Language Models Fail to Learn Positional Regulatory Logic.'' \textit{arXiv},
@@ -538,8 +531,7 @@ vol.\ 22, no.\ 2, 2025, pp.\ 287--97, doi:10.1038/s41592-024-02523-z.}
 Related Proteins.'' \textit{Proceedings of the National Academy of Sciences}, vol.\
 84, no.\ 13, 1987, pp.\ 4355--58.}
 
-\wcentry{Gu, Albert, and Tri Dao. \textit{mamba-ssm} and \textit{causal-conv1d}.
-State Spaces, GitHub, github.com/state-spaces/mamba.}
+\wcentry{Gu, Albert, and Tri Dao. \textit{mamba-ssm} and \textit{causal-conv1d}. github.com/state-spaces/mamba.}
 
 \wcentry{\textit{HyenaDNA Small 32k}. LongSafari, Hugging Face, 2023,
 huggingface.co/LongSafari/hyenadna-small-32k-seqlen-hf.}
@@ -552,8 +544,7 @@ no.\ 6, 1990, pp.\ 2264--68.}
 \wcentry{Kircher, Martin, et al.\ ``Saturation Mutagenesis of Twenty
 Disease-Associated Regulatory Elements at Single Base-Pair Resolution.''
 \textit{Nature Communications}, vol.\ 10, no.\ 1, 2019, article 3583,
-doi:10.1038/s41467-019-11526-w. Dataset portal: \textit{satMutMPRA}, Kircher
-Lab, kircherlab.bihealth.org/satMutMPRA/, and NCBI GEO GSE126550.}
+doi:10.1038/s41467-019-11526-w; GEO GSE126550.}
 
 \wcentry{Matplotlib. Version 3.11.2, Matplotlib Development Team, matplotlib.org.}
 
@@ -567,9 +558,9 @@ Systems}, vol.\ 36, 2023, pp.\ 43177--201.}
 
 \wcentry{Patel, Aman, et al.\ ``DART-Eval: A Comprehensive DNA Language Model
 Evaluation Benchmark on Regulatory DNA.'' \textit{Advances in Neural Information
-Processing Systems 37: Datasets and Benchmarks Track}, 2024.}
+Processing Systems}, vol.\ 37, 2024.}
 
-\wcentry{PyTorch. PyTorch Contributors, pytorch.org.}
+\wcentry{PyTorch. Version 2.x, PyTorch Contributors, pytorch.org.}
 
 \wcentry{Python. Version 3.13, Python Software Foundation, python.org.}
 
@@ -589,8 +580,7 @@ Biology}, vol.\ 26, no.\ 1, 2025, article 203, doi:10.1186/s13059-025-03674-8.}
 Genomic Language Models Detects Functional Elements.'' \textit{Nature Genetics},
 vol.\ 57, no.\ 10, 2025, pp.\ 2589--602, doi:10.1038/s41588-025-02347-3.}
 
-\wcentry{Transformers. Version 4.x, Hugging Face,
-huggingface.co/docs/transformers.}
+\wcentry{Transformers. Ver.\ 4.x, Hugging Face, huggingface.co/docs/transformers.}
 
 \end{doublespacing}
 \end{document}

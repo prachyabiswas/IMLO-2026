@@ -16,5 +16,5 @@ if not exist "figures\fig0_method_schematic.png" (
 pdflatex -interaction=nonstopmode main.tex
 pdflatex -interaction=nonstopmode main.tex
 echo.
-echo Done. Open main.pdf: it should be 13 pages, body 1-10, Works Cited 11-13.
+echo Done. Open main.pdf: it should be 12 pages, body 1-10, Works Cited 11-12.
 pause

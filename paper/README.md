@@ -10,7 +10,7 @@ Current state, verified on the compiled PDF:
 |---|---|
 | Body | **10 pages**, which is the limit |
 | Works Cited | starts on page 11 |
-| Total | 13 pages |
+| Total | 12 pages |
 | Figures | 5 (Fig. 4 has an A and a B panel) |
 | Tables | 4 |
 | AI-use note | page 10, inside the body, where the limit requires it |
