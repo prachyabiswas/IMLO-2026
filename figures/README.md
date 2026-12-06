@@ -40,8 +40,14 @@ the decomposition bars could not be read.
 ## The trap to avoid
 
 `glm_report.json`, `per_element_auroc_<model>.tsv` and `risk_coverage_<model>.tsv` are
-**not committed**. They come out of `scripts/04_evaluate.py` on a scoring run's deltas, and
-the ones the paper needs are from the **21-element** HyenaDNA and Caduceus-PS runs.
+committed, and they are the **21-element** HyenaDNA and Caduceus-PS runs. Running
+`scripts/05_figures.py` on a clean checkout therefore reproduces every paper figure
+byte for byte, and that is the check to run before shipping a build: if `git status
+figures/` is not empty afterwards, the figures in the working tree did not come from
+`results/` and the PDF built from them does not trace to a committed artifact.
+
+These three files come out of `scripts/04_evaluate.py` on a scoring run's deltas, so
+overwriting them with a different run silently changes every figure.
 
 A `glm_report.json` also exists in the log of the Caduceus-Ph float32 diagnostic, which
 covered **3 elements** and whose scores are degenerate. Copying that file into `results/`
