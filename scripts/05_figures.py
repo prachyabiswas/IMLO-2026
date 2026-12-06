@@ -124,18 +124,37 @@ if glm:
     # Fig 4: risk-coverage
     rc_models = [m for m in glm if (RES / f"risk_coverage_{m}.tsv").exists()]
     if rc_models:
-        fig, axs = plt.subplots(1, len(rc_models), figsize=(2.4 * len(rc_models), 2.6), sharey=True)
+        comp_meta = json.load(open(RES / "composition_and_ceiling.json"))
+        base_rate = comp_meta["n_functional"] / (comp_meta["n_functional"] + comp_meta["n_nonfunctional"])
+        fig, axs = plt.subplots(1, len(rc_models), figsize=(2.6 * len(rc_models), 2.75), sharey=True)
         axs = np.atleast_1d(axs)
-        for ax, m in zip(axs, rc_models):
+        for idx, (ax, m) in enumerate(zip(axs, rc_models)):
             rc = pd.read_csv(RES / f"risk_coverage_{m}.tsv", sep="\t")
             for sc, col, nm in (("raw", ORANGE, "Raw"), ("nullcal", BLUE, "NullCal")):
                 r = rc[rc.score == sc]
-                ax.plot(r.coverage, r.precision_top10, "-o", color=col, ms=4, lw=2, label=nm)
-            ax.set_title(MODEL_NAMES.get(m, m), fontsize=10)
+                ax.plot(r.coverage, r.precision_top10, "-o", color=col, ms=4, lw=2,
+                        label=nm if idx == 0 else None)
+            ax.axhline(base_rate, color=AQUA, lw=1.2, ls=":",
+                       label=f"Random ({base_rate:.3f})" if idx == 0 else None)
+            if "abstain_coverage" in glm[m]:
+                cov = glm[m]["abstain_coverage"]
+                p_nc = glm[m]["precision_top10_nullcal_accepted"]
+                p_raw = glm[m]["precision_top10_raw_same_coverage"]
+                ax.axvline(cov, color=INK2, lw=0.85, ls="--", alpha=0.6)
+                ax.plot(cov, p_nc, "*", color=BLUE, ms=9, mec="white", mew=0.7, zorder=5,
+                        label=r"$|z|\geq 1$" if idx == 0 else None)
+                ax.plot(cov, p_raw, "*", color=ORANGE, ms=9, mec="white", mew=0.7, zorder=5)
+                ax.text(cov - 0.02, 0.244, f"$|z|\\geq 1$ ({cov:.2f})", fontsize=7.2,
+                        color=INK2, ha="left", va="top")
+            ax.set_ylim(0.065, 0.252)
+            ax.set_title(MODEL_NAMES.get(m, m), fontsize=10, pad=6)
             ax.set_xlabel("Coverage (fraction scored)")
             ax.invert_xaxis()
         axs[0].set_ylabel("Precision of top-10% calls")
-        axs[0].legend(frameon=False, fontsize=8)
+        handles, labels = axs[0].get_legend_handles_labels()
+        fig.legend(handles, labels, frameon=False, fontsize=8.0, ncol=4,
+                   loc="upper center", bbox_to_anchor=(0.52, 1.03), columnspacing=1.1, handletextpad=0.4)
+        fig.tight_layout(rect=[0, 0, 1, 0.92])
         fig.savefig(FIG / "fig5_risk_coverage.png"); plt.close(fig)
 
     # Fig 5: paired per-element AUROC

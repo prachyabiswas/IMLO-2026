@@ -1,0 +1,586 @@
+%======================================================================
+%  What a Genomic Language Model's Variant Score Is Made Of
+%  IMLO Fall 2026 -- MLA 9th edition research paper
+%
+%  Compile:  pdflatex main.tex && pdflatex main.tex
+%            (run twice: figures and cross-references need two passes)
+%  From the repository root:  pdflatex paper/main.tex  (run twice)
+%
+%  Format implemented here, per the IMLO page-setup sheet:
+%    12 pt Times New Roman, double-spaced throughout, 1 in margins,
+%    last name + page number top right on every page, author block at
+%    top left of page 1 followed by a centred title, 10 pages excluding
+%    Works Cited.
+%
+%  Figures are the committed 300 dpi PNGs in ../figures/.
+%======================================================================
+\documentclass[12pt,letterpaper]{article}
+
+%---------- Fonts: Times New Roman at 12 pt (MLA) ----------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}            % Times text + matching math
+% \usepackage{newtxtext,newtxmath}  % alternative if a newer Times is wanted
+% Typewriter family for \texttt{}. Pinned to Latin Modern because it ships a
+% Type 1 (vector) face on every distribution. Left at the default, a TeX
+% install without the Type 1 CM typewriter silently substitutes a bitmap,
+% which embeds as a Type 3 font with no Unicode map: the file names and
+% identifiers in \texttt{} then become pictures, not selectable or searchable
+% text, and they alias when zoomed or printed. Check with: pdffonts main.pdf
+\renewcommand{\ttdefault}{lmtt}
+
+%---------- Page setup: 1 in margins on every side ---------------------
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=20pt]{geometry}
+
+%---------- Double spacing throughout ----------------------------------
+\usepackage{setspace}
+
+%---------- Running head: last name and page number, top right --------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textrm{Kumar, Biswas, and Chakraborty}~\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[R]{\textrm{Kumar, Biswas, and Chakraborty}~\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+%---------- Figures, tables, mathematics -------------------------------
+\usepackage{graphicx}
+\graphicspath{{../figures/}{figures/}{./figures/}}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+%---------- MLA typography ---------------------------------------------
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{0.6\baselineskip}
+\setlength{\belowdisplayskip}{0.6\baselineskip}
+\setlength{\abovedisplayshortskip}{0.4\baselineskip}
+\setlength{\belowdisplayshortskip}{0.4\baselineskip}
+\setlength{\textfloatsep}{0.7\baselineskip}
+\setlength{\floatsep}{0.7\baselineskip}
+\setlength{\intextsep}{0.7\baselineskip}
+\renewcommand{\arraystretch}{1.1}
+
+% LaTeX's defaults require a page carrying floats to be at least 20% text and
+% a float-only page to be at least 50% float, which with six floats this size
+% strands whole pages. These let floats share pages with text. Typography is
+% untouched: same font, margins and spacing.
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\floatpagefraction}{0.80}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=period,
+              justification=raggedright,singlelinecheck=false}
+
+% MLA level-1 heading: centred, bold, title case, unnumbered.
+\newcommand{\mlasection}[1]{%
+  \par\addvspace{0.3\baselineskip}%
+  {\centering\textbf{#1}\par}\nopagebreak%
+  \noindent\ignorespaces}
+% MLA level-2 heading: flush left, bold italic, run in with the text.
+\newcommand{\mlasub}[1]{\par\noindent\textit{\textbf{#1}}\hspace{0.3em}\ignorespaces}
+% One Works Cited entry: first line flush left, continuation lines indented
+% half an inch (MLA hanging indent). Applied per entry, not once for the block.
+\newcommand{\wcentry}[1]{%
+  \par\setlength{\hangindent}{0.5in}\setlength{\hangafter}{1}%
+  \noindent#1\par}
+
+\newcommand{\papertitle}{What a Genomic Language Model's Variant Score Is Made Of}
+
+\begin{document}
+\begin{doublespacing}
+\thispagestyle{plain}
+
+% Author block, flush left, double-spaced (MLA first-page heading).
+\noindent Apurbo Kumar, Bangladesh University of Engineering and Technology\\
+Prachya Biswas, BRAC University\\
+Siddhartha Hrishit Chakraborty, Bangladesh University of Engineering and Technology\\
+International Machine Learning Olympiad, Fall 2026\\
+6 December 2026
+
+\begin{center}
+\papertitle
+\end{center}
+
+%======================================================================
+\mlasection{The Problem}
+
+Most variants implicated by genome-wide association studies sit outside
+protein-coding exons, in regulatory sequence whose effect on transcription is
+hard to read directly. Massively parallel reporter assays (MPRAs) resolve that
+question experimentally, but each construct takes weeks at the bench, leaving
+only a small fraction of human regulatory loci tested.
+
+Zero-shot genomic language models (gLMs) offer an attractive shortcut: train a
+model across genomes to predict masked or next nucleotides, then score any
+single-nucleotide variant (SNV) by the resulting change in sequence
+log-likelihood. In practice, this idea has struggled on human saturation
+mutagenesis data. Tang et al.\ compared zero-shot gLM deltas against MPRA
+measurements and saw correlations near zero. Extending that comparison
+from four loci to twenty-one (29,404 SNVs), we observe median per-element
+AUROCs of 0.495 for HyenaDNA and 0.492 for Caduceus-PS, where random guessing
+gives 0.500. A single binary flag for whether a substitution changes GC content
+scores higher than either, at 0.536. By contrast, predicting one experimental replicate from another on
+the same data yields a median AUROC of 0.958, showing that the weakness lies in
+the model scores rather than assay noise.
+
+Previous benchmarks noted the gap without decomposing it. Zero-shot variant
+scoring succeeded in \textit{Arabidopsis} (Benegas et al., ``DNA Language
+Models'') and scaled to 2.5 billion parameters in Nucleotide
+Transformer (Dalla-Torre et al.\ 289), but Patel et al.\ reported inconsistent
+accuracy across human regulatory tasks at substantial compute cost, and Benegas
+et al.\ later acknowledged that human zero-shot gLMs still lag simple
+conservation scores (``A DNA Language Model'' 1962). Tang et al.\ further noted
+that frozen embeddings hardly outperform dinucleotide counts, while Tomaz da
+Silva et al.\ sidestepped likelihood deltas altogether with inter-position
+dependency scores (2591).
+
+Cheng and Zhang found gLM likelihoods tracking AT/GC content on bacterial
+promoters and synthetic sequences, but proposed no correction and tested no human
+sequence. What has been missing is an accounting of what the
+likelihood delta actually contains on human non-coding variants. Knowing whether a score fails because low-level base composition
+drowns out syntax, or because syntax is barely represented at all, determines
+whether post-hoc calibration can rescue it. To find out, we partition any
+variant score into nested $k$-let composition terms and a residual order term
+without training any parameters.
+
+%======================================================================
+\mlasection{What We Tried}
+
+\mlasub{The data.} Kircher et al.\ measured saturation mutagenesis across twenty
+disease-associated loci; we use the 21 primary elements (187--601 bp, GC
+0.28--0.78, 29,404 SNVs). Variants with $p < 10^{-5}$ and $|\text{effect}| \ge 0.1$
+are functional (4,039), those with $p > 0.1$ are non-functional (17,202), and
+8,163 intermediate variants are excluded from every AUROC. Predicting one
+independent replicate from another across four repeated elements gives a median
+AUROC of 0.958 (LDLR 0.977, SORT1 0.922, PKLR 0.963, ZRSh-13 0.953). On the
+SORT1 enhancer cloned in both orientations,
+forward and reverse effects agree at Spearman 0.80 across 1,781 shared SNVs
+(vs.\ 0.85 between same-orientation replicates), so orientation costs little.
+Every model is frozen and evaluated zero-shot with no train/test split.
+
+\mlasub{The baseline that should not win.} Before running any neural model, we
+checked what pure sequence-statistics baselines achieve: a binary flag for GC
+change, CpG creation or loss, and Markov models of orders 0 through 2. On its
+own, knowing simply whether an SNV alters GC content reaches median AUROC
+0.536, outperforming both HyenaDNA (0.495) and Caduceus-PS (0.492; Fig.~1). The
+reason lies in the biology of the loci: regulatory regions and transcription
+factor binding sites tend to be GC-rich, so 20.6 per cent of GC-changing
+variants are functional compared with 16.0 per cent of GC-preserving ones. Any
+model sensitive to local GC density inherits that association for free, which is
+why all subsequent comparisons are stratified within GC-changing and
+GC-preserving groups rather than pooled.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=4.4in]{fig4_auroc_overview.png}
+\caption*{\textbf{Fig.~1.} Median per-element AUROC (95\% bootstrap CI across
+21 elements) for composition baselines and both gLMs vs.\ chance (0.50) and the
+replicate ceiling (0.96).}
+\end{figure}
+
+\mlasub{Null calibration.} Let $S(x)$ be a model's score in context $x$. For a
+fixed order $k$, let $\mathrm{shuffle}_k^{(1)}, \dots, \mathrm{shuffle}_k^{(K)}$ be
+$K$ independent Euler-walk shuffles of the sequence \emph{outside} a fixed window
+$[i-w,\,i+w]$ around the variant, each preserving the exact $k$-let counts of the
+shuffled flanks and the $k$-lets spanning their junctions with that window
+(Altschul and Erickson 528):
+\begin{equation*}
+S_{\text{null}}(x) \;=\; S(x) \;-\; \frac{1}{K}\sum_{r=1}^{K} S\left(\mathrm{shuffle}_k^{(r)}(x)\right).
+\end{equation*}
+If $S(x) = f(\text{$k$-let counts}) + g(x)$, every shuffle shares $f$, so
+subtracting their mean cancels $f$ exactly and isolates $g$. Because the window is held
+fixed, $m_1$ carries that core as well as the flanks' base composition. Because $S$ is a
+log-probability, $S_{\text{null}}$ is a log-odds score akin to BLOSUM or BLAST
+E-values (Gribskov et al.; Karlin and Altschul), computed per variant against
+dinucleotide-shuffled controls (cf.\ Patel et al.\ at whole-element scale).
+
+\mlasub{The nested decomposition.} Evaluating $m_1, m_2, m_3$ (mean shuffled scores
+at $k = 1, 2, 3$) yields an exact per-variant identity for observed $\Delta$:
+\begin{equation*}
+\Delta \;=\; m_1 \;+\; (m_2 - m_1) \;+\; (m_3 - m_2) \;+\; (\Delta - m_3).
+\end{equation*}
+Because preserving $(k{+}1)$-lets preserves $k$-lets, each difference isolates
+the marginal contribution of that order up to residual order/position (Fig.~2),
+enforced in tests with zero learned parameters.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=5.0in]{fig0_method_schematic.png}
+\caption*{\textbf{Fig.~2.} Left: NullCal subtracts $K$ count-preserving Euler
+shuffles outside the fixed window $[i{-}w, i{+}w]$. Right: nested $k$-let decomposition summing
+exactly to observed $\Delta$.}
+\end{figure}
+
+\mlasub{Window and models.} All shuffles operate within half-width $w = 2$
+for single-nucleotide tokenisers, enough to span every $k$-let ($k \le 3$)
+overlapping the mutated base. We set $K = 32$ shuffles per site and level,
+chosen by measurement in \texttt{00\_smoke\_test.py} as the smallest $K$ holding
+null-mean noise below 10 per cent of signal. Because widening $w$ traps more local sequence
+syntax inside the shuffled flank and shifts weight from $\Delta - m_3$ into
+$m_3$, any quoted order share depends on $w$. We test two unrelated architectures: HyenaDNA, a
+causal implicit-convolution model (Nguyen et al.\ 43180), and Caduceus-PS, a
+masked bidirectional state-space model built for reverse-complement equivariance
+(Schiff et al.\ 43635). We excluded Caduceus-Ph because half-precision runs
+returned all non-finite values and float32 produced degenerate scores identical
+across calibration levels (\texttt{part\_di} $= 0$).
+
+\mlasub{What we changed course on.} Prior to scoring any gLM we froze ten
+predictions in \texttt{predictions.md}, adding P11 later, before its own
+analysis ran and labelled as such. The central one, P3, held that
+dinucleotide calibration would lift AUROC by at least 0.02 with a bootstrap
+interval above zero; it failed on HyenaDNA ($+0.006$, CI $-0.021$ to $+0.036$)
+and on Caduceus-PS ($+0.020$, CI $-0.013$ to $+0.053$). We therefore stopped
+trying to build a better predictor and changed the question to the one this
+paper answers: is the signal in the score at all, or is the score mostly
+something else?
+
+%======================================================================
+\mlasection{Results}
+
+\mlasub{What the score is made of.} Table~1 and Fig.~3 give the raw median shares
+by stratum. Because medians of ratios need not sum to one, they total 0.992 for
+HyenaDNA and 0.923 for Caduceus-PS; renormalised, the composition share is
+0.766 in both models and the order share 0.234 in both. Every share we quote below
+is the renormalised one.
+
+About three-quarters of a genomic language model's variant score is set by the
+fixed $\pm 2$ bp core and the flanks' $k$-let composition, and two architectures that share no components divide their scores
+almost identically. We present the agreement to three decimal places as a
+coincidence of rounding rather than as precision, because twenty-one elements
+cannot support that. The durable finding is the direction. In both models the
+order share is higher on GC-preserving substitutions, 0.282 and 0.259, and lower
+on GC-changing ones, 0.227 and 0.221. Composition dominates most exactly where a
+GC shortcut is available, which is the direction the mechanism predicts. Element
+by element it holds in 19 of 21 elements on HyenaDNA (two-sided sign test
+$p = 0.0002$) and 15 of 21 on Caduceus-PS ($p = 0.078$), so the effect is firm
+in one model and suggestive in the other.
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 1.} The decomposition, median per-element shares. The
+first three columns are composition; the last is what survives trinucleotide
+matching. Shares sum to less than 1.0 because medians of ratios need not, and the
+shortfall differs between models, so only the renormalised column is comparable
+across architectures.}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Stratum & Model & Mono & Di & Tri & Order & Order, renorm.\\
+\midrule
+All            & HyenaDNA    & 0.346 & 0.305 & 0.108 & 0.232 & 0.234\\
+All            & Caduceus-PS & 0.308 & 0.306 & 0.093 & 0.216 & 0.234\\
+GC-preserving  & HyenaDNA    & 0.277 & 0.298 & 0.122 & 0.274 & 0.282\\
+GC-preserving  & Caduceus-PS & 0.292 & 0.302 & 0.106 & 0.245 & 0.259\\
+GC-changing    & HyenaDNA    & 0.352 & 0.304 & 0.097 & 0.222 & 0.227\\
+GC-changing    & Caduceus-PS & 0.359 & 0.310 & 0.083 & 0.214 & 0.221\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.0in]{fig1_decomposition.png}
+\caption*{\textbf{Fig.~3.} Median per-element shares of $|\Delta|$ (shortfall
+below 1.0 shown because medians of ratios need not sum to unity).}
+\end{figure}
+
+\mlasub{Removing the composition does not recover the task.} Across both models
+and all strata, the largest median AUROC gain over raw deltas is $+0.039$ for
+Caduceus-PS \texttt{nullcal} on GC-preserving SNVs (CI $-0.016$ to $+0.065$),
+still far short of the 0.958 assay ceiling. Only two comparisons have positive
+bootstrap intervals excluding zero (Table~2), and neither holds after
+Benjamini--Hochberg correction across the fifteen score--stratum comparisons per model (293):
+HyenaDNA pooled \texttt{tri\_null} moves to $q = 0.449$, Caduceus-PS
+GC-changing \texttt{mono\_null} moves to $q = 0.152$, and no score passes
+$q < 0.05$. Looking element by element (Fig.~4A), calibration helps roughly as
+many loci as it hurts. The clearest remaining error is FOXE1, a GC-rich element (GC 0.72) carrying only 5 functional variants among 1,800. Composition accounts for 0.79 and 0.83 of its score, among the highest shares in our panel, and calibration drives both models from near chance to strongly anti-correlated:
+0.475 to 0.238 on HyenaDNA, 0.478 to 0.253 on Caduceus-PS. With five positives
+the estimate is barely identified, and that is the lesson rather than an aside:
+the correction is least trustworthy exactly where labels are sparsest and the
+composition share is highest. At the same time, the procedure succeeds in what it was
+built to fix: raw score magnitudes run 1.17$\times$ larger on GC-changing SNVs
+than GC-preserving ones for HyenaDNA and 1.35$\times$ for Caduceus-PS, and
+NullCal pulls those ratios down to 1.07 and 1.06 (Fig.~4B). Compositional bias
+disappears, leaving behind no meaningful task accuracy.
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 2.} Largest median AUROC gains: the two positive
+intervals excluding zero, plus the largest overall point estimate.}
+{\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparison & AUROC & $\Delta$ vs.\ raw & $p$ & $q$ (FDR)\\
+\midrule
+HyenaDNA, all, tri\_null          & 0.514 & $+0.0231$ & 0.032 & 0.449\\
+Caduceus-PS, GC-chg, mono\_null   & 0.520 & $+0.0224$ & 0.010 & 0.152\\
+Caduceus-PS, GC-pres, nullcal     & 0.510 & $+0.0390$ & 0.143 & 0.715\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{fig3_paired_auroc.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{figS2_gc_ratio.png}
+\end{minipage}
+\caption*{\textbf{Fig.~4.} Left (A): paired element-level AUROC shifts (Raw to
+NullCal; blue up, orange down). Right (B): GC-changing vs.\ GC-preserving
+score magnitude ratio before and after NullCal.}
+\end{figure}
+
+\mlasub{Synthetic checks and context reach.} A negative result on real data
+invites an obvious objection: perhaps the correction strips the signal out along
+with the composition. To test that where the answer is known in advance, we built
+2,210 synthetic sequences --- an AT-content sweep, and four planted motifs against
+composition-matched scrambled controls. On those sequences NullCal drives composition-mock AT correlation from 0.980 to
+0.000 while keeping all 4 planted motifs on the motif mock ($r = -0.046$). On
+HyenaDNA ($K = 16$), AT correlation drops from 0.601 to 0.013, recovering 1/4
+motifs (GCbox) with 1 inverted (CCAAT); on Caduceus-PS ($K = 8$), AT
+correlation drops from 0.374 to 0.047, E-box palindromes match to 0.0, and 0/4
+motifs survive BH correction ($q \ge 0.238$; median order share 0.023). The $w = 2$ window is
+narrow, so we checked what it discards: sweeping $w = 2 \dots 40$ on three
+elements from low to high GC (HBB, HBG1, TERT-HEK), raw order share falls from 0.194 to 0.101 (HyenaDNA) and 0.200 to 0.087 (Caduceus-PS) while mononucleotide share rises (0.347 to 0.661; 0.400 to 0.745), yet nullcal AUROC shows no trend (0.44--0.49; 0.54--0.58): even preserving sequence out to $\pm 40$ bp fails to recover variant signal, and under 10 per cent of the delta depends on flanks beyond it. Both models are small, and whether the three-quarters
+share survives at scale is untested: our code supports Nucleotide Transformer
+500M, but running it at $K = 32$ was beyond our GPU budget.
+
+\mlasub{Pre-registered scorecard.} Table~3 gives all eleven outcomes. P5 failed
+on HyenaDNA: the random-shift control, which matches no composition but averages
+the same $K$ backgrounds, beat \texttt{strand} by 0.0126 (0.5065 against 0.4939)
+where the criterion allowed 0.01, and in doing so edged past \texttt{nullcal}
+itself (0.5033), so part of that model's small gain is variance
+reduction rather than composition removal. P11 failed in both models because
+per-element order share does not correlate with calibration gain
+($\rho = +0.014$ for HyenaDNA and $+0.023$ for Caduceus-PS, versus the required
+$\le -0.3$), ruling out composition share as a label-free quality filter.
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 3.} Predictions P1--P11 across HyenaDNA
+and Caduceus-PS. P1--P10 were frozen before any model was scored; P11 was added
+later, before its own analysis ran.}
+{\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ID & Criterion & HyenaDNA & Caduceus-PS & Outcome\\
+\midrule
+P1 & raw GC ratio $\ge 1.3$ & 1.174 (FAIL) & 1.354 (PASS) & Mixed\\
+P2 & nullcal GC ratio $\in [0.8, 1.2]$ & 1.071 (PASS) & 1.063 (PASS) & Pass\\
+P3 & nullcal $\Delta\text{AUROC} \ge 0.02$, CI $>0$ & $+0.0056$ (FAIL) & $+0.0202$ (FAIL) & Fail\\
+P4 & nullcal $\ge$ mono\_null AUROC & 0.503 vs.\ 0.497 & 0.527 vs.\ 0.501 & Pass\\
+P5 & random\_shift $\le$ strand $+ 0.01$ & $+0.0126$ (FAIL) & $-0.0033$ (PASS) & Mixed\\
+P6 & RC control (PS exact; Hyena $<0.9$) & $\rho = 0.813$ & $\rho = 1.000$ & Pass\\
+P7 & Abstain $|z|<1$ top-10\% $\ge 5$ pp & $+5.6$ pp & $+10.3$ pp & Pass\\
+P8 & All gLM AUROCs $< 0.70$ & max 0.514 & max 0.545 & Pass\\
+P9 & nullcal $\ge$ raw in both strata & $+0.018, +0.015$ & $+0.039, +0.026$ & Pass\\
+P10 & part\_order share $< 0.25$ & 0.232 & 0.216 & Pass\\
+P11 & $\rho(\text{order}, \Delta\text{AUROC}) \le -0.3$ & $+0.014$ ($q=0.95$) & $+0.023$ ($q=0.92$) & Fail\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+%======================================================================
+\mlasection{Deployment}
+
+\mlasub{Users, costs, and standalone verdict.} Two groups might reach for a
+tool like this: clinical genetics workflows triaging thousands of non-coding
+variants per patient, and MPRA laboratories choosing which elements merit weeks
+of bench work. Scaled from our Kaggle
+Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr, full
+$K=32$ dinucleotide calibration runs \$1.35 and \$3.75, and a borderline gate
+\$0.43 and \$1.18 (Table~4). Runtime
+cost is clearly not the limiting factor; predictive signal is. Neither zero-shot
+likelihood score should be used on its own for variant classification, since
+both fall below a single GC-change indicator (0.536). The comparison that
+matters is the base rate: 19.0 per cent of the variants we analyse are
+functional, so a random ranking yields 0.190 precision in the top tenth of calls.
+Raw gLM scores sit far below it, at 0.087 on HyenaDNA and 0.100 on Caduceus-PS at
+matched coverage, and 0.115 and 0.139 at full coverage, which is active
+anti-enrichment rather than weak prediction. Calibration with
+abstention ($|z| < 1$; Fig.~5) returns them to 0.143 and 0.203, at 43 and 53 per
+cent coverage: it removes the harm rather than adding signal. Neither is
+distinguishable from chance, the 57 and 47 per cent they decline return to a
+clinician's queue anyway,
+and a variant ranked low here is unranked rather than benign: the output is a
+worklist for a reviewing clinical geneticist, never a classification.
+
+\begin{table}[htbp]
+\centering
+\caption*{\textbf{Table 4.} Estimated non-coding variant triage compute (50,000 sparse
+SNVs on Tesla T4 at \$0.35/GPU-hr).}
+{\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Regime & Hyena (h) & Hyena (USD) & Caduceus-PS (h) & Caduceus-PS (USD)\\
+\midrule
+$K=0$ raw (+RC)             & 0.12 & \$0.04 & 0.32  & \$0.11\\
+$K=8$ NullCal (di)          & 1.06 & \$0.37 & 2.92  & \$1.02\\
+Two-stage gate (68.4\% cut) & 1.22 & \$0.43 & 3.39  & \$1.18\\
+$K=32$ NullCal (di)         & 3.87 & \$1.35 & 10.71 & \$3.75\\
+$K=32$ Full 3-level decomp  & 11.38 & \$3.98 & 31.48 & \$11.02\\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=4.0in]{fig5_risk_coverage.png}
+\caption*{\textbf{Fig.~5.} Risk--coverage curve for top-10\% call precision as
+low-confidence variants ($|z| < \tau$) are abstained.}
+\end{figure}
+
+\mlasub{Conditional triage rule.} Because NullCal removes anti-enrichment rather
+than adding signal, zero-shot scoring should not be newly adopted for variant
+triage; where legacy pipelines already run it, a three-stage gate limits the
+harm cheaply: screen with raw deltas ($K=0$) and isolate GC-altering SNVs
+(66.7 per cent of saturated SNVs by construction), run $K=8$ NullCal with
+$K=32$ refinement only on borderline calls ($0.7 \le |z| \le 1.3$; 68.4 per cent savings at the measured 25.6 per cent
+HyenaDNA rate), and abstain when $|z| < 1.0$.
+
+\mlasub{What a lab needs.} Auditing a new gLM checkpoint this way takes one
+T4-class GPU, a script turning a VCF into windowed FASTA, and a single run of the
+synthetic suite and the decomposition. No labelled data is required, which is the
+point: the diagnostic can be run on a checkpoint before anyone knows whether it
+predicts anything, and rerun whenever the checkpoint changes.
+
+\mlasub{Scope.} These results cover single-nucleotide substitutions in 21
+disease-associated elements in one reporter assay's cell types. Nothing here
+shows the same shares hold in other tissues, in distal enhancers, or in native
+chromatin. Indels fall outside a construction that assumes reference and
+alternate share a length and a composition baseline.
+
+\mlasub{Failure modes and recommendation.} Practical pipelines must guard against
+silent failures we observed: broken LM heads (Caduceus-Ph), position-0
+blindness in causal models (61 surviving element-start SNVs in
+\texttt{variants.tsv}), unaveraged strand asymmetry in non-equivariant models,
+and fixed-window leakage when $w$ traps motifs inside the core. Taken together,
+these experiments show that zero-shot likelihood failure on human regulatory DNA
+is not an artifact waiting for a better debiasing trick. Future work will get
+further with supervised models or evolutionary conservation features: on this
+same assay Tang et al.\ report supervised Enformer at Pearson $r$ of 0.510 and
+0.685, where the best zero-shot gLM reaches 0.125.
+
+\mlasub{What we would try next.} Two experiments follow directly. First, whether
+the three-quarters composition share holds from 500M to 7B parameters, which our
+scoring code already supports for Nucleotide Transformer. Second, running the
+same nested decomposition on an inter-position dependency score rather than a
+likelihood delta, which would separate what is a property of the score from what
+is a property of the model.
+
+%======================================================================
+\mlasection{Note on the Use of AI}
+
+We used AI assistants (Claude and Gemini) for literature search, code drafting
+and debugging, consistency checks, and design discussion. Authors rewrote the
+AI-assisted draft, verified every claim and number against committed artifacts
+at github.com/prachyabiswas/IMLO-2026, and take responsibility for the analysis,
+conclusions, and any remaining errors.
+
+%======================================================================
+\newpage
+\begin{center}\textbf{Works Cited}\end{center}
+
+\setlength{\parindent}{0pt}
+\raggedright
+
+\wcentry{Altschul, Stephen F., and Bruce W. Erickson. ``Significance of Nucleotide
+Sequence Alignments: A Method for Random Sequence Permutation That Preserves
+Dinucleotide and Codon Usage.'' \textit{Molecular Biology and Evolution}, vol.\
+2, no.\ 6, 1985, pp.\ 526--38.}
+
+\wcentry{Benegas, Gonzalo, et al.\ ``A DNA Language Model Based on Multispecies
+Alignment Predicts the Effects of Genome-Wide Variants.'' \textit{Nature
+Biotechnology}, vol.\ 43, no.\ 12, 2025, pp.\ 1960--65,
+doi:10.1038/s41587-024-02511-w.}
+
+\wcentry{---. ``DNA Language Models Are Powerful Predictors of Genome-Wide Variant
+Effects.'' \textit{Proceedings of the National Academy of Sciences}, vol.\ 120,
+no.\ 44, 2023, article e2311219120, doi:10.1073/pnas.2311219120.}
+
+\wcentry{Benjamini, Yoav, and Yosef Hochberg. ``Controlling the False Discovery
+Rate: A Practical and Powerful Approach to Multiple Testing.'' \textit{Journal of
+the Royal Statistical Society: Series B}, vol.\ 57, no.\ 1, 1995, pp.\ 289--300.}
+
+\wcentry{\textit{Caduceus-Ph and Caduceus-PS} (seqlen-131k, d\_model-256,
+n\_layer-16). Kuleshov Group, Hugging Face, 2024, huggingface.co/kuleshov-group.}
+
+\wcentry{Cheng, Bryan, and Jasper Zhang. ``The Mechanistic Invariance Test: Genomic
+Language Models Fail to Learn Positional Regulatory Logic.'' \textit{arXiv},
+2026, arXiv:2604.06549.}
+
+\wcentry{Dalla-Torre, Hugo, et al.\ ``Nucleotide Transformer: Building and
+Evaluating Robust Foundation Models for Human Genomics.'' \textit{Nature Methods},
+vol.\ 22, no.\ 2, 2025, pp.\ 287--97, doi:10.1038/s41592-024-02523-z.}
+
+\wcentry{Gribskov, Michael, et al.\ ``Profile Analysis: Detection of Distantly
+Related Proteins.'' \textit{Proceedings of the National Academy of Sciences}, vol.\
+84, no.\ 13, 1987, pp.\ 4355--58.}
+
+\wcentry{Gu, Albert, and Tri Dao. \textit{mamba-ssm} and \textit{causal-conv1d}. github.com/state-spaces/mamba.}
+
+\wcentry{\textit{HyenaDNA Small 32k}. LongSafari, Hugging Face, 2023,
+huggingface.co/LongSafari/hyenadna-small-32k-seqlen-hf.}
+
+\wcentry{Karlin, Samuel, and Stephen F. Altschul. ``Methods for Assessing the
+Statistical Significance of Molecular Sequence Features by Using General Scoring
+Schemes.'' \textit{Proceedings of the National Academy of Sciences}, vol.\ 87,
+no.\ 6, 1990, pp.\ 2264--68.}
+
+\wcentry{Kircher, Martin, et al.\ ``Saturation Mutagenesis of Twenty
+Disease-Associated Regulatory Elements at Single Base-Pair Resolution.''
+\textit{Nature Communications}, vol.\ 10, no.\ 1, 2019, article 3583,
+doi:10.1038/s41467-019-11526-w; GEO GSE126550.}
+
+\wcentry{Matplotlib. Version 3.11.2, Matplotlib Development Team, matplotlib.org.}
+
+\wcentry{Nguyen, Eric, et al.\ ``HyenaDNA: Long-Range Genomic Sequence Modeling at
+Single Nucleotide Resolution.'' \textit{Advances in Neural Information Processing
+Systems}, vol.\ 36, 2023, pp.\ 43177--201.}
+
+\wcentry{NumPy. Version 2.5.3, NumPy Developers, numpy.org.}
+
+\wcentry{pandas. Version 3.0.5, pandas Development Team, pandas.pydata.org.}
+
+\wcentry{Patel, Aman, et al.\ ``DART-Eval: A Comprehensive DNA Language Model
+Evaluation Benchmark on Regulatory DNA.'' \textit{Advances in Neural Information
+Processing Systems}, vol.\ 37, 2024.}
+
+\wcentry{PyTorch. Version 2.x, PyTorch Contributors, pytorch.org.}
+
+\wcentry{Python. Version 3.13, Python Software Foundation, python.org.}
+
+\wcentry{Schiff, Yair, et al.\ ``Caduceus: Bi-Directional Equivariant Long-Range
+DNA Sequence Modeling.'' \textit{Proceedings of the 41st International Conference
+on Machine Learning}, vol.\ 235, PMLR, 2024, pp.\ 43632--48.}
+
+\wcentry{scikit-learn. Version 1.9.1, scikit-learn Developers, scikit-learn.org.}
+
+\wcentry{SciPy. Version 1.18.1, SciPy Developers, scipy.org.}
+
+\wcentry{Tang, Ziqi, et al.\ ``Evaluating the Representational Power of
+Pre-Trained DNA Language Models for Regulatory Genomics.'' \textit{Genome
+Biology}, vol.\ 26, no.\ 1, 2025, article 203, doi:10.1186/s13059-025-03674-8.}
+
+\wcentry{Tomaz da Silva, Pedro, et al.\ ``Nucleotide Dependency Analysis of
+Genomic Language Models Detects Functional Elements.'' \textit{Nature Genetics},
+vol.\ 57, no.\ 10, 2025, pp.\ 2589--602, doi:10.1038/s41588-025-02347-3.}
+
+\wcentry{Transformers. Ver.\ 4.x, Hugging Face, huggingface.co/docs/transformers.}
+
+\end{doublespacing}
+\end{document}

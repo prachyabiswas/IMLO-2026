@@ -105,7 +105,17 @@ Implementation: `evaluate.summarize_by_gc`, written to
 lowest is 1. Those are measurements in name only. The threshold is fixed at 10
 and applied before any metric is computed.
 
-**A3. Variants at position i = 0 are reported and excluded.**
+**A3. Variants at position i = 0 are reported.**
+
+> **Checked 6 December 2026.** The mechanism is confirmed: the causal scorer sums
+> next-token log-probabilities from index 1 (`scorers.py`, `seq_logprob`), so a
+> variant at i = 0 is invisible on the forward strand. The 61 such variants exist
+> in the 21 analysis elements and 47 of them carry functional/non-functional
+> labels. **No code was found that removes them from the metrics**, so the claim
+> below that they are "excluded from the primary metrics" is not demonstrably
+> implemented. The paper now states the mechanism rather than an exclusion.
+> Either implement the filter and recompute, or keep the paper's wording.
+
 The causal scorer sums token log-probabilities from index 1, so the 61 variants
 at the first position of an element are invisible on the forward strand and are
 half-counted after strand averaging. They are excluded from the primary metrics
