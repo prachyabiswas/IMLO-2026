@@ -244,8 +244,8 @@ HyenaDNA and 0.923 for Caduceus-PS; renormalised, the composition share is
 0.766 in both models and the order share 0.234 in both. Every share we quote below
 is the renormalised one.
 
-About three-quarters of a genomic language model's variant score is $k$-let
-composition, and two architectures that share no components divide their scores
+About three-quarters of a genomic language model's variant score is set by the
+fixed $\pm 2$ bp core and the flanks' $k$-let composition, and two architectures that share no components divide their scores
 almost identically. We present the agreement to three decimal places as a
 coincidence of rounding rather than as precision, because twenty-one elements
 cannot support that. The durable finding is the direction. In both models the
@@ -358,7 +358,11 @@ share survives at scale is untested: our code supports Nucleotide Transformer
 500M, but running it at $K = 32$ was beyond our GPU budget.
 
 \mlasub{Pre-registered scorecard.} Table~3 gives all eleven outcomes. For
-practical triage, P11 failed in both models: per-element order share does not correlate with calibration gain
+practical triage, P11 failed in both models. P5 failed on HyenaDNA too: the random-shift control, which matches no
+composition but averages the same $K$ backgrounds, edged past \texttt{nullcal}
+(0.5065 against 0.5033), so part of that model's small gain is variance
+reduction rather than composition removal. P11 failed because per-element order
+share does not correlate with calibration gain
 ($\rho = +0.014$ for HyenaDNA and $+0.023$ for Caduceus-PS, versus the required
 $\le -0.3$), ruling out composition share as a label-free quality filter.
 
@@ -459,8 +463,8 @@ alternate share a length and a composition baseline.
 
 \mlasub{Failure modes and recommendation.} Any practical pipeline must watch
 for silent failure modes we encountered during evaluation: broken LM heads such
-as Caduceus-Ph, position-0 blindness in causal architectures that forced us to
-drop 61 element-start SNVs, and unaveraged strand asymmetry in non-equivariant
+as Caduceus-Ph, position-0 blindness in causal architectures, affecting the
+61 element-start SNVs, and unaveraged strand asymmetry in non-equivariant
 models. Taken together,
 these experiments show that zero-shot likelihood failure on human regulatory DNA
 is not an artifact waiting for a better debiasing trick. Future work will get
