@@ -15,12 +15,6 @@ IMLO Fall 2026 submission. Submission deadline 6 December 2026, 11:59 pm AoE.
 | Apurbo Kumar, Bangladesh University of Engineering and Technology | |
 | Prachya Biswas, BRAC University | [@prachyabiswas](https://github.com/prachyabiswas) |
 | Siddhartha Hrishit Chakraborty, Bangladesh University of Engineering and Technology | [@Begula31415](https://github.com/Begula31415) |
-
-Commit history is the record of who wrote what. On `main` as of this commit: 33 commits from
-[@prachyabiswas](https://github.com/prachyabiswas) and 14 from
-[@Begula31415](https://github.com/Begula31415), the latter being the audit branch that added
-the FDR correction, the synthetic probe suite and the Caduceus-Ph diagnostic.
-
 ## Research question
 
 Zero-shot genomic language model (gLM) variant scores are known to perform poorly on
