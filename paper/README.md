@@ -1,6 +1,11 @@
 # The paper
 
-`NullCal-gLM-IMLO-2026.docx` is the submission draft and the source of truth. The old
+`IMLO_Report.pdf` is the current submission draft, rewritten by the team on 6 December. It is
+the authoritative version. `NullCal-gLM-IMLO-2026.docx` and `build_paper.js` produced the
+earlier scaffold the team rewrote from; they are kept for provenance and are now behind the
+PDF. Do not edit the docx expecting it to reach the submission.
+
+The scaffold The old
 `PAPER.md` scaffold is gone: it was written to an IEEE shape before we had read IMLO's
 format page, and following it would have produced the wrong document.
 
@@ -139,6 +144,60 @@ quality is 10, so a tightly written page that drops an argument is a bad trade.
 
    Figures are sized to stay legible at 12 pt double spacing. Do not shrink them to make
    room; cut words or cut whole figures instead.
+
+## Review of the 6 December draft
+
+Every number in `IMLO_Report.pdf` was checked against `results/`. Tables 1 to 4 and all eleven
+rows of the pre-registered scorecard match the committed files exactly, as do the replicate
+ceiling and its four element values, the SORT1 orientation figures, the GC baseline, the window
+sweep, the synthetic runs and the package versions. The cost table's USD column is the hours
+column times $0.35 in every row. The draft is 10 body pages and 12 in total, which fits.
+
+Five things were still open at the time of review.
+
+1. **Two citation locators are article numbers, not pages.** Tang et al. is Genome Biology 26,
+   *article* 203, and Kircher et al. is Nature Communications 10, *article* 3583. The in-text
+   `(203)` and `(3583)` therefore point at pages that do not exist. `e2311219120` on the first
+   Benegas citation is the same kind of locator. MLA takes no page locator for an
+   article-numbered source: delete all three and keep the shortened title on Benegas, which is
+   needed to separate his two works. The Works Cited entries themselves are correct.
+
+2. **"yet AUROC stays flat" overstates the window sweep.** The calibrated AUROCs move across
+   w: HyenaDNA 0.482 / 0.441 / 0.479 / 0.487 / 0.480 and Caduceus-PS 0.540 / 0.567 / 0.558 /
+   0.579 / 0.557. The spread is 0.046 and 0.039, which is as large as the +0.039 the paper
+   calls its biggest gain. "No systematic trend with w" is what the data supports.
+
+3. **"61 element-start SNVs" does not trace to a committed artifact.** Every other number in
+   the report does. Either point it at the file that produces it or drop the exact count.
+
+4. **The `k` in the NullCal equation is overloaded, and the literal reading is wrong.**
+   `shuffle_k` is defined as preserving k-let counts, then the sum runs k = 1 to K, which reads
+   as averaging a mononucleotide, a dinucleotide and a trinucleotide shuffle. NullCal draws K
+   independent shuffles at one fixed k. Everywhere else in the paper K is unambiguously the
+   shuffle count, so one symbol in the method's defining equation contradicts the rest. Fix by
+   indexing the shuffles separately, for example `S_null(x) = S(x) - (1/K) sum_{r=1}^{K}
+   S(shuffle_k^(r)(x))`, and pin k as the order in the sentence above it.
+
+5. **No tool-usage section, and no statement of scope.** Software is listed in Works Cited,
+   which is a bibliography rather than a tool disclosure. Separately, the Deployment section
+   names clinical genetics as a user but never says a human reviews the output, and nowhere
+   states that the study covers single-nucleotide substitutions only, in one reporter assay's
+   cell types, in 21 disease-associated elements. Indels are outside the construction, which
+   assumes reference and alternate share a length and a composition baseline. Page 10 holds
+   248 words against a full page of about 255, so there is no slack: the closing paragraph
+   restates Results and is the cheapest place to find the words.
+
+## The code ZIP
+
+`IMLO2026_NullCal_code.zip` is built by `scripts/make_submission_zip.py` and committed here so
+it can be downloaded without rebuilding. 103 files, 5.1 MB against a 150 MB limit, 32 Python
+files.
+
+IMLO accepts Python only. The archive used to carry `paper/build_paper.js`, because the paper
+directory is included wholesale and the skip list covered only `.pyc`, `.pdf`, `.jpg` and
+`.docx`. The filter now skips source in any non-Python language, and the finished archive is
+checked again afterwards so the build fails rather than shipping something that breaks the
+rule. Rebuild after any change to the code, and commit the result.
 
 ## Sources
 
