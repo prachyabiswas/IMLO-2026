@@ -186,7 +186,7 @@ $[i-w,\,i+w]$ around the variant, each preserving the exact $k$-let counts of th
 shuffled flanks and the $k$-lets spanning their junctions with that window
 (Altschul and Erickson 528):
 \begin{equation*}
-S_{\text{null}}(x) \;=\; S(x) \;-\; \frac{1}{K}\sum_{r=1}^{K} S\big(\mathrm{shuffle}_k^{(r)}(x)\big).
+S_{\text{null}}(x) \;=\; S(x) \;-\; \frac{1}{K}\sum_{r=1}^{K} S\left(\mathrm{shuffle}_k^{(r)}(x)\right).
 \end{equation*}
 If $S(x) = f(\text{$k$-let counts}) + g(x)$, every shuffle shares $f$, so
 subtracting their mean cancels $f$ exactly and isolates $g$. Because the window is held
