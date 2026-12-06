@@ -141,8 +141,8 @@ disease-associated loci; we use the 21 primary elements (187--601 bp, GC
 are functional (4,039), those with $p > 0.1$ are non-functional (17,202), and
 8,163 intermediate variants are excluded from every AUROC. Predicting one
 independent replicate from another across four repeated elements gives a median
-AUROC of 0.958 (LDLR 0.977, SORT1 0.922, PKLR 0.963, ZRSh-13 0.953), confirming
-high assay learnability. On the SORT1 enhancer cloned in both orientations,
+AUROC of 0.958 (LDLR 0.977, SORT1 0.922, PKLR 0.963, ZRSh-13 0.953). On the
+SORT1 enhancer cloned in both orientations,
 forward and reverse effects agree at Spearman 0.80 across 1,781 shared SNVs
 (vs.\ 0.85 between same-orientation replicates; Fig.~1), so orientation costs little.
 Every model is frozen and evaluated zero-shot with no train/test split.
@@ -226,10 +226,9 @@ across calibration levels (\texttt{part\_di} $= 0$).
 %======================================================================
 \mlasection{Results}
 
-\mlasub{What the score is made of.} The raw median shares are 0.346, 0.305, 0.108
-and 0.232 for HyenaDNA and 0.308, 0.306, 0.093 and 0.216 for Caduceus-PS (Table~1,
-Fig.~4). Because these are medians across elements and medians of ratios need not
-sum to one, they sum to 0.992 and 0.923; renormalised, the composition share is
+\mlasub{What the score is made of.} Table~1 and Fig.~4 give the raw median shares
+by stratum. Because medians of ratios need not sum to one, they total 0.992 for
+HyenaDNA and 0.923 for Caduceus-PS; renormalised, the composition share is
 0.766 in both models and the order share 0.234 in both. Every share we quote below
 is the renormalised one.
 
@@ -330,14 +329,12 @@ HBG1, TERT-HEK), order share decays monotonically (HyenaDNA 0.194 to 0.101;
 Caduceus-PS 0.200 to 0.087) while mononucleotide share rises (0.347 to 0.661 and
 0.400 to 0.745), yet nullcal AUROC shows no systematic trend with $w$ (HyenaDNA
 0.44--0.49, Caduceus-PS 0.54--0.58): beyond about 40 bp, added context carries no
-recoverable variant signal. Both models here are small, and we cannot say whether
-the three-quarters composition share survives at scale: our scoring code supports
-Nucleotide Transformer 500M, but running it across 29,404 SNVs at $K = 32$ was
-beyond the GPU budget for this work.
+recoverable variant signal. Both models are small, and whether the three-quarters
+share survives at scale is untested: our code supports Nucleotide Transformer
+500M, but running it at $K = 32$ was beyond our GPU budget.
 
-\mlasub{Pre-registered scorecard.} Table~3 lists the outcomes across all eleven
-pre-registered checks. For practical triage, P11 failed in both
-models: per-element order share does not correlate with calibration gain
+\mlasub{Pre-registered scorecard.} Table~3 gives all eleven outcomes. For
+practical triage, P11 failed in both models: per-element order share does not correlate with calibration gain
 ($\rho = +0.014$ for HyenaDNA and $+0.023$ for Caduceus-PS, versus the required
 $\le -0.3$), ruling out composition share as a label-free quality filter.
 
@@ -370,12 +367,12 @@ P11 & $\rho(\text{order}, \Delta\text{AUROC}) \le -0.3$ & $+0.014$ ($q=0.95$) & 
 \mlasection{Deployment}
 
 \mlasub{Users, costs, and standalone verdict.} Two groups might reach for a
-tool like this: clinical genetics workflows triaging thousands of unannotated
-non-coding exome or genome variants per patient, and MPRA laboratories choosing
-which regulatory elements merit weeks of bench work. Scaled from our Kaggle
-Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr (Table~4), full
-$K=32$ dinucleotide calibration runs \$1.35 on HyenaDNA and \$3.75 on
-Caduceus-PS, while a borderline gate drops that to \$0.42 and \$1.17. Runtime
+tool like this: clinical genetics workflows triaging thousands of non-coding
+variants per patient, and MPRA laboratories choosing which elements merit weeks
+of bench work. Scaled from our Kaggle
+Tesla T4 timings to 50,000 sparse SNVs at \$0.35/GPU-hr , full
+$K=32$ dinucleotide calibration runs \$1.35 and \$3.75, and a borderline gate
+\$0.42 and \$1.17 (Table~4). Runtime
 cost is clearly not the limiting factor; predictive signal is. Neither zero-shot
 likelihood score should be used on its own for variant classification, since
 both fall below a single GC-change indicator (0.536). Groups already committed
@@ -383,13 +380,12 @@ to running these models can still gain modest value from selective abstention
 ($|z| < 1$; Fig.~6), which lifts precision in the top tenth of calls from 0.100
 to 0.203 at 53 per cent coverage on Caduceus-PS (and from 0.087 to 0.143 at 43
 per cent on HyenaDNA) simply by refusing borderline sites. Abstention is not
-triage on its own: the 47 per cent it declines on Caduceus-PS, and 57 per cent on
-HyenaDNA, return to the queue a clinician would have worked through anyway. The
-output is a ranked worklist for a reviewing clinical geneticist, never a
-classification, and a variant this method ranks low is unranked rather than
-benign.
+triage on its own: the 47 per cent it declines returns to the queue a clinician
+would have worked through anyway. The output is a worklist for a reviewing
+clinical geneticist, never a classification, and a variant it ranks low is
+unranked rather than benign.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption*{\textbf{Table 4.} Estimated clinical WES triage compute (50,000 sparse
 SNVs on Tesla T4 at \$0.35/GPU-hr).}
@@ -408,7 +404,7 @@ $K=32$ Full 3-level decomp  & 11.38 & \$3.98 & 31.48 & \$11.02\\
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=4.0in]{fig5_risk_coverage.png}
 \caption*{\textbf{Fig.~6.} Risk--coverage curve for top-10\% call precision as
@@ -423,44 +419,31 @@ for borderline values ($0.7 \le |z| \le 1.3$, saving 68.7 per cent GPU time),
 and abstain when $|z| < 1.0$.
 
 \mlasub{Scope.} These results cover single-nucleotide substitutions in 21
-disease-associated regulatory elements, measured in a reporter assay in its own
-cell types. Nothing here shows the same shares hold in other tissues, in distal
-enhancers, or in native chromatin. Indels fall outside the construction, which
-assumes reference and alternate share a length and a composition baseline.
+disease-associated elements in one reporter assay's cell types. Nothing here
+shows the same shares hold in other tissues, in distal enhancers, or in native
+chromatin. Indels fall outside a construction that assumes reference and
+alternate share a length and a composition baseline.
 
 \mlasub{Failure modes and recommendation.} Any practical pipeline must watch
 for silent failure modes we encountered during evaluation: broken LM heads such
-as Caduceus-Ph (all-NaN outputs in float16 and zero \texttt{part\_di} in
-float32), position-0 blindness in causal architectures that forced us to drop 61
-element-start SNVs, unaveraged strand asymmetry in non-equivariant models, and
-wider shuffle windows that quietly pull order share downward. Taken together,
+as Caduceus-Ph, position-0 blindness in causal architectures that forced us to
+drop 61 element-start SNVs, and unaveraged strand asymmetry in non-equivariant
+models. Taken together,
 these experiments show that zero-shot likelihood failure on human regulatory DNA
 is not an artifact waiting for a better debiasing trick. Future work will get
 further with supervised models or evolutionary conservation features.
 
 %======================================================================
-\newpage
-%======================================================================
 \mlasection{Note on the Use of AI}
 
 We used AI assistants (Claude and Gemini) for literature search, for drafting
-and debugging analysis code, for checking numerical consistency and paper
-formatting, and for discussing the design of the decomposition and controls.
-Every experiment was specified, run and checked by the authors, and every number
-traces to a committed artifact in the repository.
+and debugging analysis code, for checking numerical consistency and formatting,
+and for discussing the design of the decomposition and controls. Every experiment
+was specified, run and checked by the authors, and every number traces to a
+committed artifact at github.com/prachyabiswas/IMLO-2026.
 
 %======================================================================
-\mlasection{Tools Used}
-
-Models: HyenaDNA Small 32k (LongSafari) and Caduceus-PS (Kuleshov Group), both
-frozen and evaluated zero-shot, loaded through Hugging Face Transformers.
-Compute: Kaggle Tesla T4 for all GPU scoring; CPU for evaluation, statistics and
-figures. Libraries: PyTorch, Transformers, mamba-ssm, causal-conv1d, NumPy 2.5.3,
-pandas 3.0.5, SciPy 1.18.1, scikit-learn 1.9.1, Matplotlib 3.11.2, on Python
-3.13. Data: Kircher et al.\ satMutMPRA portal and NCBI GEO GSE126550. All code,
-exact versions and committed results: github.com/prachyabiswas/IMLO-2026.
-
-%======================================================================
+\newpage
 \begin{center}\textbf{Works Cited}\end{center}
 
 \setlength{\parindent}{0pt}

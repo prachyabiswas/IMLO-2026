@@ -29,7 +29,7 @@ below is the record. Check it against the live page before submitting.
 | Margins | 1 inch on every side |
 | Header | last name and page number, top right of every page — **currently removed at the team's request; see below** |
 | First page | names, school and date at top left, then a centred title |
-| Length | **ten pages at most**, not counting Works Cited |
+| Length | **ten pages at most**, counting figures, tables and the AI-use note; Works Cited is the only exception |
 | File | one PDF |
 
 The draft is set up this way already. Do not change the page setup to fit more in: at 12 pt
