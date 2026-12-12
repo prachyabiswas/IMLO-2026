@@ -16,11 +16,12 @@ from nullcal.cost import (  # noqa: E402
     MEASURED_RUNS, build_cost_table, decision_rule_summary,
     gpu_seconds_per_1k, selective_gating_fraction,
 )
-from nullcal.data import read_fasta  # noqa: E402
-from nullcal.decompose import PART_COLUMNS, explained_fraction  # noqa: E402
+from nullcal.data import ELEMENT_METADATA, PRIMARY_ELEMENTS, read_fasta  # noqa: E402
+from nullcal.decompose import PART_COLUMNS, explained_fraction, variance_decomposition  # noqa: E402
 from nullcal.evaluate import (  # noqa: E402
-    benjamini_hochberg, fdr_table, p11_composition_vs_gain, per_element,
-    summarize_by_gc,
+    abstention_comparison, benjamini_hochberg, decomposition_diagnostics, fdr_table,
+    p11_composition_vs_gain, per_element, regulatory_class_summary, summarize_by_gc,
+    weighted_element_summary,
 )
 from nullcal.nullcal import element_deltas, variant_scores  # noqa: E402
 from nullcal.scorers import CompositionMockScorer, KmerMaskedScorer  # noqa: E402
@@ -469,3 +470,73 @@ def test_synthetic_skip_rc_chunking_and_shard_merge(tmp_path):
     assert rep_merged["motif_vs_scrambled_positive_motifs"] == rep_ref["motif_vs_scrambled_positive_motifs"]
     assert (tmp_path / "synthetic_scores_dummy.tsv.gz").exists()
     assert not (tmp_path / "synthetic_scores_dummy_part0of2.tsv.gz").exists()
+
+
+def test_phase1_variance_auprc_abstention_w0_and_metadata():
+    # 1. ELEMENT_METADATA covers every PRIMARY_ELEMENT with promoter/enhancer labels
+    assert set(ELEMENT_METADATA) == set(PRIMARY_ELEMENTS)
+    assert all(v[0] in {"promoter", "enhancer"} for v in ELEMENT_METADATA.values())
+
+    # 2. w=0 allowed for mono (k-1=0) while still disallowed for di/tri
+    s = SEQS["HBB"]
+    b0 = matched_background(s, 30, np.random.default_rng(11), "mono", half_width=0)
+    assert len(b0) == len(s) and b0[30] == s[30] and klet_counts(b0, 1) == klet_counts(s, 1)
+    with pytest.raises(ValueError):
+        matched_background(s, 30, np.random.default_rng(11), "di", half_width=0)
+
+    # 3. variance_decomposition identities: cov_share and seq_r2 each sum to 1.0
+    rng = np.random.default_rng(42)
+    parts = {
+        "part_mono": rng.normal(0, 1.0, 200),
+        "part_di": rng.normal(0, 0.7, 200),
+        "part_tri": rng.normal(0, 0.3, 200),
+        "part_order": rng.normal(0, 0.5, 200),
+    }
+    vd = variance_decomposition(parts)
+    assert np.isclose(sum(vd[f"cov_share_{c}"] for c in PART_COLUMNS), 1.0, atol=1e-9)
+    assert np.isclose(sum(vd[f"seq_r2_{c}"] for c in PART_COLUMNS), 1.0, atol=1e-9)
+    assert vd["cancellation_ratio"] >= 1.0
+
+    # 4. AUPRC, signed concordance, weighted summary, abstention_comparison, reg_class
+    sub = SNV[SNV.Element.isin(["F9", "HBB", "HBG1", "SORT1"])].copy()
+    sub["raw"] = np.where(sub.functional == 1, 2.5, 0.2) * np.sign(sub.effect.replace(0, 1.0))
+    sub["nullcal_diff"] = sub["raw"] * 0.9
+    sub["nullcal"] = sub["nullcal_diff"] / 0.8
+    for c in PART_COLUMNS:
+        sub[c] = sub["raw"] * 0.25
+    pe = per_element(sub, "raw")
+    assert {"auprc", "auprc_baseline", "spearman_signed", "pearson_abs", "n_func_eval"}.issubset(pe.columns)
+    assert (pe["auprc"] > pe["auprc_baseline"]).all()
+    w_sum = weighted_element_summary(pe)
+    assert w_sum["w_auroc"] > 0.9 and w_sum["w_auprc"] > w_sum["w_auprc_baseline"]
+
+    ab = abstention_comparison(sub)
+    assert len(ab) == 7 and {"nullcal_diff", "nullcal", "raw"} <= set(ab["score"])
+    dd = decomposition_diagnostics(sub)
+    assert {"all", "gc_preserving", "gc_changing"} <= set(dd["stratum"])
+    rc = regulatory_class_summary(sub)
+    assert set(rc["reg_type"]) == {"promoter", "enhancer"}
+
+
+def test_phase2_window_variant_score_and_ctx_offset():
+    from nullcal.nullcal import window_variant_score
+
+    s = SEQS["HBB"]
+    # 1. Single-SNP window scoring matches additive identity and produces no NaNs
+    scorer = CompositionMockScorer(gc_weight=1.0, noise=0.01, seed=0)
+    pos = len(s) // 2
+    ref = s[pos]
+    alt = [b for b in "ACGT" if b != ref][0]
+    out = window_variant_score(scorer, s, pos=pos, alt=alt, K=4, seed=13)
+    part_sum = out["part_mono"] + out["part_di"] + out["part_tri"] + out["part_order"]
+    assert np.isclose(out["strand"], part_sum, atol=1e-6)
+    assert np.isfinite(out["nullcal"]) and np.isfinite(out["null_sd"])
+
+    # 2. Target-position slicing inside padded genomic context avoids NaNs over central oligo
+    flank = "ACGTACGTAC"
+    ctx = flank + s + flank
+    D_full = element_deltas(scorer, ctx, K=4, seed=5, positions=range(len(flank), len(flank) + 5))
+    D_slice = D_full[len(flank): len(flank) + 5]
+    assert D_slice.shape == (5, 1 + 3 * 4, 2, 3)
+    assert not np.isnan(D_slice).any()
+    assert np.isnan(D_full[:len(flank)]).all()

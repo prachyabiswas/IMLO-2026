@@ -1,0 +1,43 @@
+{
+  "n_total": 808,
+  "window_len": 401,
+  "flank": 200,
+  "counts": [
+    {
+      "group": "coding",
+      "label": 0,
+      "n": 150,
+      "gc_mean": 0.485174
+    },
+    {
+      "group": "coding",
+      "label": 1,
+      "n": 150,
+      "gc_mean": 0.4932166666666667
+    },
+    {
+      "group": "noncoding",
+      "label": 0,
+      "n": 150,
+      "gc_mean": 0.44228333333333336
+    },
+    {
+      "group": "noncoding",
+      "label": 1,
+      "n": 58,
+      "gc_mean": 0.5163396551724138
+    },
+    {
+      "group": "splice",
+      "label": 0,
+      "n": 150,
+      "gc_mean": 0.47523200000000004
+    },
+    {
+      "group": "splice",
+      "label": 1,
+      "n": 150,
+      "gc_mean": 0.455048
+    }
+  ]
+}

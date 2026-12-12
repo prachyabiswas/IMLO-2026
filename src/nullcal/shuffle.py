@@ -169,9 +169,9 @@ def matched_background(seq: str, i: int, rng: np.random.Generator, kind: str = "
         raise ValueError(f"kind must be one of {sorted(KIND_K)}")
     k = KIND_K[kind]
     w = FIXED_HALF_WIDTH if half_width is None else int(half_width)
-    if w < FIXED_HALF_WIDTH:
+    if w < k - 1:
         raise ValueError(
-            f"half_width must be at least {FIXED_HALF_WIDTH} so that every k-let "
+            f"half_width must be at least {k - 1} for kind='{kind}' so that every k-let "
             f"touching the variant stays inside the fixed window; got {w}")
     lo, hi = max(i - w, 0), min(i + w + 1, len(seq))
     left, mid, right = seq[:lo], seq[lo:hi], seq[hi:]

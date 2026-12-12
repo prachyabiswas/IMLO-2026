@@ -102,6 +102,33 @@ def write_fasta(elements: dict[str, Element], path: str | Path) -> None:
                 f.write(e.seq[k:k + 80] + "\n")
 
 
+# Regulatory class, hg38 coordinates, and MPRA cell line for the 21 primary elements
+# (matching scripts/build_reference.py).
+ELEMENT_METADATA: dict[str, tuple[str, str, int, int, str]] = {
+    "BCL11A": ("enhancer", "chr2", 60494940, 60495539, "HEL 92.1.7"),
+    "F9": ("promoter", "chrX", 139530463, 139530765, "HepG2"),
+    "FOXE1": ("promoter", "chr9", 97853255, 97853854, "HeLa"),
+    "GP1BA": ("promoter", "chr22", 19723266, 19723650, "HEL 92.1.7"),
+    "HBB": ("promoter", "chr11", 5227022, 5227208, "HEL 92.1.7"),
+    "HBG1": ("promoter", "chr11", 5249805, 5250078, "HEL 92.1.7"),
+    "HNF4A": ("promoter", "chr20", 44355520, 44355804, "HEK293T"),
+    "IRF4": ("enhancer", "chr6", 396143, 396593, "SK-MEL-28"),
+    "IRF6": ("enhancer", "chr1", 209815790, 209816390, "HaCaT"),
+    "LDLR": ("promoter", "chr19", 11089231, 11089548, "HepG2"),
+    "MSMB": ("promoter", "chr10", 46046244, 46046834, "HEK293T"),
+    "MYCrs11986220": ("enhancer", "chr8", 127519270, 127519732, "LNCaP + 100nM DHT"),
+    "MYCrs6983267": ("enhancer", "chr8", 127400829, 127401428, "HEK293T"),
+    "PKLR-24h": ("promoter", "chr1", 155301395, 155301864, "K562"),
+    "RET": ("enhancer", "chr10", 43086479, 43087078, "Neuro-2a"),
+    "SORT1": ("enhancer", "chr1", 109274651, 109275251, "HepG2"),
+    "TCF7L2": ("enhancer", "chr10", 112998240, 112998839, "MIN6"),
+    "TERT-HEK": ("promoter", "chr5", 1294989, 1295247, "HEK293T / SF7996"),
+    "UC88": ("enhancer", "chr2", 161238408, 161238998, "Neuro-2a"),
+    "ZFAND3": ("enhancer", "chr6", 37807499, 37808077, "MIN6"),
+    "ZRSh-13": ("enhancer", "chr7", 156791119, 156791604, "NIH/3T3"),
+}
+
+
 def read_fasta(path: str | Path) -> dict[str, str]:
     out, name = {}, None
     opener = gzip.open if str(path).endswith(".gz") else open

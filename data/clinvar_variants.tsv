@@ -1,0 +1,809 @@
+variant_id	Element	group	consequence	label	Value	chrom	Position	hg19_pos	Ref	Alt	pos_in_window	window_len	gc_window	review_status
+CV_0001	CV_0001	coding	NON_SYNONYMOUS	1	1.0	chr1	173873145	173873145	G	A	200	401	0.414	reviewed by expert panel
+CV_0002	CV_0002	coding	NON_SYNONYMOUS	1	1.0	chr10	89653841	89653841	A	G	200	401	0.3067	reviewed by expert panel
+CV_0003	CV_0003	coding	NON_SYNONYMOUS	1	1.0	chr11	14316390	14316390	T	A	200	401	0.3566	criteria provided, multiple submitters, no conflicts
+CV_0004	CV_0004	coding	NON_SYNONYMOUS	1	1.0	chr12	103245487	103245487	C	T	200	401	0.4763	criteria provided, multiple submitters, no conflicts
+CV_0005	CV_0005	coding	NON_SYNONYMOUS	1	1.0	chr13	32936830	32936830	G	C	200	401	0.409	reviewed by expert panel
+CV_0006	CV_0006	coding	NON_SYNONYMOUS	1	1.0	chr14	95560476	95560476	C	T	200	401	0.4439	reviewed by expert panel
+CV_0007	CV_0007	coding	NON_SYNONYMOUS	1	1.0	chr15	48729163	48729163	C	T	200	401	0.3616	reviewed by expert panel
+CV_0008	CV_0008	coding	NON_SYNONYMOUS	1	1.0	chr16	68771320	68771320	T	G	200	401	0.7057	criteria provided, multiple submitters, no conflicts
+CV_0009	CV_0009	coding	NON_SYNONYMOUS	1	1.0	chr17	78082610	78082610	C	T	200	401	0.6334	reviewed by expert panel
+CV_0010	CV_0010	coding	NON_SYNONYMOUS	1	1.0	chr18	52896218	52896218	C	T	200	401	0.5436	reviewed by expert panel
+CV_0011	CV_0011	coding	NON_SYNONYMOUS	1	1.0	chr19	11224052	11224052	G	T	200	401	0.6284	reviewed by expert panel
+CV_0012	CV_0012	coding	NON_SYNONYMOUS	1	1.0	chr2	152417726	152417726	C	A	200	401	0.3766	reviewed by expert panel
+CV_0013	CV_0013	coding	NON_SYNONYMOUS	1	1.0	chr20	43251680	43251680	C	T	200	401	0.586	reviewed by expert panel
+CV_0014	CV_0014	coding	NON_SYNONYMOUS	1	1.0	chr21	36231782	36231782	C	T	200	401	0.5037	reviewed by expert panel
+CV_0015	CV_0015	coding	NON_SYNONYMOUS	1	1.0	chr3	37035040	37035040	T	G	200	401	0.5636	reviewed by expert panel
+CV_0016	CV_0016	coding	NON_SYNONYMOUS	1	1.0	chr4	52895065	52895065	G	C	200	401	0.3292	criteria provided, multiple submitters, no conflicts
+CV_0017	CV_0017	coding	NON_SYNONYMOUS	1	1.0	chr5	35867565	35867565	G	A	200	401	0.3566	reviewed by expert panel
+CV_0018	CV_0018	coding	NON_SYNONYMOUS	1	1.0	chr7	44192995	44192995	T	G	200	401	0.6409	criteria provided, multiple submitters, no conflicts
+CV_0019	CV_0019	coding	NON_SYNONYMOUS	1	1.0	chrX	138643854	138643854	C	T	200	401	0.4015	reviewed by expert panel
+CV_0020	CV_0020	coding	NON_SYNONYMOUS	1	1.0	chr1	171605471	171605471	G	A	200	401	0.5262	criteria provided, multiple submitters, no conflicts
+CV_0021	CV_0021	coding	NON_SYNONYMOUS	1	1.0	chr10	89725051	89725051	T	C	200	401	0.3217	reviewed by expert panel
+CV_0022	CV_0022	coding	NON_SYNONYMOUS	1	1.0	chr11	108098353	108098353	T	C	200	401	0.2943	criteria provided, multiple submitters, no conflicts
+CV_0023	CV_0023	coding	NON_SYNONYMOUS	1	1.0	chr12	103234250	103234250	C	A	200	401	0.4464	reviewed by expert panel
+CV_0024	CV_0024	coding	NON_SYNONYMOUS	1	1.0	chr13	20763718	20763718	C	T	200	401	0.4938	reviewed by expert panel
+CV_0025	CV_0025	coding	NON_SYNONYMOUS	1	1.0	chr14	23894969	23894969	C	A	200	401	0.5112	criteria provided, multiple submitters, no conflicts
+CV_0026	CV_0026	coding	NON_SYNONYMOUS	1	1.0	chr15	25615745	25615745	G	A	200	401	0.3317	criteria provided, multiple submitters, no conflicts
+CV_0027	CV_0027	coding	NON_SYNONYMOUS	1	1.0	chr16	68862107	68862107	G	A	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0028	CV_0028	coding	NON_SYNONYMOUS	1	1.0	chr17	41215926	41215926	C	T	200	401	0.3691	reviewed by expert panel
+CV_0029	CV_0029	coding	NON_SYNONYMOUS	1	1.0	chr19	1399179	1399179	G	A	200	401	0.6633	criteria provided, multiple submitters, no conflicts
+CV_0030	CV_0030	coding	NON_SYNONYMOUS	1	1.0	chr2	47637354	47637354	T	G	200	401	0.404	reviewed by expert panel
+CV_0031	CV_0031	coding	NON_SYNONYMOUS	1	1.0	chr20	43052787	43052787	T	C	200	401	0.6085	reviewed by expert panel
+CV_0032	CV_0032	coding	NON_SYNONYMOUS	1	1.0	chr21	36252895	36252895	G	T	200	401	0.409	reviewed by expert panel
+CV_0033	CV_0033	coding	NON_SYNONYMOUS	1	1.0	chr3	37055984	37055984	T	C	200	401	0.3641	reviewed by expert panel
+CV_0034	CV_0034	coding	NON_SYNONYMOUS	1	1.0	chr4	980873	980873	A	G	200	401	0.7855	reviewed by expert panel
+CV_0035	CV_0035	coding	NON_SYNONYMOUS	1	1.0	chr7	117282519	117282519	G	A	200	401	0.3791	reviewed by expert panel
+CV_0036	CV_0036	coding	NON_SYNONYMOUS	1	1.0	chrX	70329165	70329165	G	A	200	401	0.4913	reviewed by expert panel
+CV_0037	CV_0037	coding	NON_SYNONYMOUS	1	1.0	chr1	173879999	173879999	T	C	200	401	0.4638	reviewed by expert panel
+CV_0038	CV_0038	coding	NON_SYNONYMOUS	1	1.0	chr10	14987156	14987156	G	A	200	401	0.3367	reviewed by expert panel
+CV_0039	CV_0039	coding	NON_SYNONYMOUS	1	1.0	chr11	533553	533553	T	C	200	401	0.6808	reviewed by expert panel
+CV_0040	CV_0040	coding	NON_SYNONYMOUS	1	1.0	chr12	121431482	121431482	G	C	200	401	0.5686	reviewed by expert panel
+CV_0041	CV_0041	coding	NON_SYNONYMOUS	1	1.0	chr13	32937507	32937507	A	C	200	401	0.3915	criteria provided, multiple submitters, no conflicts
+CV_0042	CV_0042	coding	NON_SYNONYMOUS	1	1.0	chr14	23895179	23895179	C	T	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0043	CV_0043	coding	NON_SYNONYMOUS	1	1.0	chr15	48789469	48789469	A	C	200	401	0.3367	reviewed by expert panel
+CV_0044	CV_0044	coding	NON_SYNONYMOUS	1	1.0	chr17	78086424	78086424	C	T	200	401	0.6808	criteria provided, multiple submitters, no conflicts
+CV_0045	CV_0045	coding	NON_SYNONYMOUS	1	1.0	chr19	11216263	11216263	C	G	200	401	0.5561	reviewed by expert panel
+CV_0046	CV_0046	coding	NON_SYNONYMOUS	1	1.0	chr2	203397437	203397437	T	C	200	401	0.3416	reviewed by expert panel
+CV_0047	CV_0047	coding	NON_SYNONYMOUS	1	1.0	chr20	43048382	43048382	G	A	200	401	0.5511	criteria provided, multiple submitters, no conflicts
+CV_0048	CV_0048	coding	NON_SYNONYMOUS	1	1.0	chr21	36252962	36252962	C	G	200	401	0.4065	reviewed by expert panel
+CV_0049	CV_0049	coding	NON_SYNONYMOUS	1	1.0	chr3	138091793	138091793	G	T	200	401	0.4838	criteria provided, multiple submitters, no conflicts
+CV_0050	CV_0050	coding	NON_SYNONYMOUS	1	1.0	chr4	995298	995298	C	G	200	401	0.6135	reviewed by expert panel
+CV_0051	CV_0051	coding	NON_SYNONYMOUS	1	1.0	chr7	44191999	44191999	G	C	200	401	0.6185	reviewed by expert panel
+CV_0052	CV_0052	coding	NON_SYNONYMOUS	1	1.0	chrX	149809827	149809827	C	T	200	401	0.4165	criteria provided, multiple submitters, no conflicts
+CV_0053	CV_0053	coding	NON_SYNONYMOUS	1	1.0	chr1	68914336	68914336	A	G	200	401	0.5162	criteria provided, multiple submitters, no conflicts
+CV_0054	CV_0054	coding	NON_SYNONYMOUS	1	1.0	chr10	89711892	89711892	T	A	200	401	0.3267	reviewed by expert panel
+CV_0055	CV_0055	coding	NON_SYNONYMOUS	1	1.0	chr11	533883	533883	G	A	200	401	0.6484	reviewed by expert panel
+CV_0056	CV_0056	coding	NON_SYNONYMOUS	1	1.0	chr12	121432064	121432064	C	T	200	401	0.6459	criteria provided, multiple submitters, no conflicts
+CV_0057	CV_0057	coding	NON_SYNONYMOUS	1	1.0	chr13	20763205	20763205	C	G	200	401	0.4763	reviewed by expert panel
+CV_0058	CV_0058	coding	NON_SYNONYMOUS	1	1.0	chr14	50649239	50649239	A	T	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0059	CV_0059	coding	NON_SYNONYMOUS	1	1.0	chr15	89860677	89860677	C	A	200	401	0.5087	criteria provided, multiple submitters, no conflicts
+CV_0060	CV_0060	coding	NON_SYNONYMOUS	1	1.0	chr17	78081612	78081612	T	C	200	401	0.6858	reviewed by expert panel
+CV_0061	CV_0061	coding	NON_SYNONYMOUS	1	1.0	chr19	11200225	11200225	A	C	200	401	0.5835	reviewed by expert panel
+CV_0062	CV_0062	coding	NON_SYNONYMOUS	1	1.0	chr2	47672729	47672729	T	C	200	401	0.3017	reviewed by expert panel
+CV_0063	CV_0063	coding	NON_SYNONYMOUS	1	1.0	chr20	43036074	43036074	G	C	200	401	0.5761	reviewed by expert panel
+CV_0064	CV_0064	coding	NON_SYNONYMOUS	1	1.0	chr3	37038182	37038182	C	A	200	401	0.3766	reviewed by expert panel
+CV_0065	CV_0065	coding	NON_SYNONYMOUS	1	1.0	chr7	117304875	117304875	T	A	200	401	0.4414	reviewed by expert panel
+CV_0066	CV_0066	coding	NON_SYNONYMOUS	1	1.0	chrX	153296899	153296899	G	A	200	401	0.5561	reviewed by expert panel
+CV_0067	CV_0067	coding	NON_SYNONYMOUS	1	1.0	chr1	173878986	173878986	T	G	200	401	0.4713	reviewed by expert panel
+CV_0068	CV_0068	coding	NON_SYNONYMOUS	1	1.0	chr10	89692800	89692800	C	T	200	401	0.3416	reviewed by expert panel
+CV_0069	CV_0069	coding	NON_SYNONYMOUS	1	1.0	chr11	22291977	22291977	A	G	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0070	CV_0070	coding	NON_SYNONYMOUS	1	1.0	chr12	121416572	121416572	A	T	200	401	0.6908	reviewed by expert panel
+CV_0071	CV_0071	coding	NON_SYNONYMOUS	1	1.0	chr15	25650608	25650608	A	G	200	401	0.3267	reviewed by expert panel
+CV_0072	CV_0072	coding	NON_SYNONYMOUS	1	1.0	chr17	45369883	45369883	T	G	200	401	0.5786	reviewed by expert panel
+CV_0073	CV_0073	coding	NON_SYNONYMOUS	1	1.0	chr19	39068594	39068594	C	T	200	401	0.6035	criteria provided, multiple submitters, no conflicts
+CV_0074	CV_0074	coding	NON_SYNONYMOUS	1	1.0	chr2	48026315	48026315	T	A	200	401	0.4539	reviewed by expert panel
+CV_0075	CV_0075	coding	NON_SYNONYMOUS	1	1.0	chr20	43042334	43042334	C	A	200	401	0.6085	reviewed by expert panel
+CV_0076	CV_0076	coding	NON_SYNONYMOUS	1	1.0	chr3	12645694	12645694	A	T	200	401	0.4439	criteria provided, multiple submitters, no conflicts
+CV_0077	CV_0077	coding	NON_SYNONYMOUS	1	1.0	chr7	117292931	117292931	C	G	200	401	0.3067	practice guideline
+CV_0078	CV_0078	coding	NON_SYNONYMOUS	1	1.0	chrX	138644168	138644168	G	A	200	401	0.3915	reviewed by expert panel
+CV_0079	CV_0079	coding	NON_SYNONYMOUS	1	1.0	chr1	229567379	229567379	G	C	200	401	0.6309	criteria provided, multiple submitters, no conflicts
+CV_0080	CV_0080	coding	NON_SYNONYMOUS	1	1.0	chr10	14995907	14995907	G	C	200	401	0.6608	criteria provided, multiple submitters, no conflicts
+CV_0081	CV_0081	coding	NON_SYNONYMOUS	1	1.0	chr12	121426700	121426700	C	T	200	401	0.6185	criteria provided, multiple submitters, no conflicts
+CV_0082	CV_0082	coding	NON_SYNONYMOUS	1	1.0	chr15	42681194	42681194	G	A	200	401	0.5087	criteria provided, multiple submitters, no conflicts
+CV_0083	CV_0083	coding	NON_SYNONYMOUS	1	1.0	chr17	42461008	42461008	C	T	200	401	0.606	reviewed by expert panel
+CV_0084	CV_0084	coding	NON_SYNONYMOUS	1	1.0	chr19	11240274	11240274	C	A	200	401	0.5661	reviewed by expert panel
+CV_0085	CV_0085	coding	NON_SYNONYMOUS	1	1.0	chr2	39249915	39249915	T	C	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0086	CV_0086	coding	NON_SYNONYMOUS	1	1.0	chr20	42984445	42984445	A	G	200	401	0.6309	reviewed by expert panel
+CV_0087	CV_0087	coding	NON_SYNONYMOUS	1	1.0	chr3	128780848	128780848	G	A	200	401	0.7082	reviewed by expert panel
+CV_0088	CV_0088	coding	NON_SYNONYMOUS	1	1.0	chr7	44186183	44186183	C	G	200	401	0.6534	reviewed by expert panel
+CV_0089	CV_0089	coding	NON_SYNONYMOUS	1	1.0	chrX	154185324	154185324	T	C	200	401	0.394	reviewed by expert panel
+CV_0090	CV_0090	coding	NON_SYNONYMOUS	1	1.0	chr1	229568474	229568474	C	T	200	401	0.6209	criteria provided, multiple submitters, no conflicts
+CV_0091	CV_0091	coding	NON_SYNONYMOUS	1	1.0	chr10	89692908	89692908	C	T	200	401	0.3541	reviewed by expert panel
+CV_0092	CV_0092	coding	NON_SYNONYMOUS	1	1.0	chr12	103288666	103288666	A	G	200	401	0.3865	reviewed by expert panel
+CV_0093	CV_0093	coding	NON_SYNONYMOUS	1	1.0	chr15	48725140	48725140	C	T	200	401	0.4314	reviewed by expert panel
+CV_0094	CV_0094	coding	NON_SYNONYMOUS	1	1.0	chr17	78086765	78086765	G	A	200	401	0.6633	reviewed by expert panel
+CV_0095	CV_0095	coding	NON_SYNONYMOUS	1	1.0	chr19	38939352	38939352	G	A	200	401	0.6259	reviewed by expert panel
+CV_0096	CV_0096	coding	NON_SYNONYMOUS	1	1.0	chr2	48026561	48026561	T	A	200	401	0.4489	reviewed by expert panel
+CV_0097	CV_0097	coding	NON_SYNONYMOUS	1	1.0	chr3	37048483	37048483	G	C	200	401	0.3092	reviewed by expert panel
+CV_0098	CV_0098	coding	NON_SYNONYMOUS	1	1.0	chr7	44185114	44185114	A	T	200	401	0.6409	reviewed by expert panel
+CV_0099	CV_0099	coding	NON_SYNONYMOUS	1	1.0	chrX	154133273	154133273	C	T	200	401	0.384	reviewed by expert panel
+CV_0100	CV_0100	coding	NON_SYNONYMOUS	1	1.0	chr1	173883881	173883881	G	A	200	401	0.5312	reviewed by expert panel
+CV_0101	CV_0101	coding	NON_SYNONYMOUS	1	1.0	chr12	103238205	103238205	T	C	200	401	0.4239	criteria provided, multiple submitters, no conflicts
+CV_0102	CV_0102	coding	NON_SYNONYMOUS	1	1.0	chr15	48762876	48762876	A	G	200	401	0.4638	reviewed by expert panel
+CV_0103	CV_0103	coding	NON_SYNONYMOUS	1	1.0	chr17	41267755	41267755	T	C	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0104	CV_0104	coding	NON_SYNONYMOUS	1	1.0	chr19	11221364	11221364	C	G	200	401	0.601	reviewed by expert panel
+CV_0105	CV_0105	coding	NON_SYNONYMOUS	1	1.0	chr2	203329555	203329555	T	C	200	401	0.3167	reviewed by expert panel
+CV_0106	CV_0106	coding	NON_SYNONYMOUS	1	1.0	chr3	37061954	37061954	G	T	200	401	0.4713	reviewed by expert panel
+CV_0107	CV_0107	coding	NON_SYNONYMOUS	1	1.0	chr7	44189645	44189645	T	C	200	401	0.5661	reviewed by expert panel
+CV_0108	CV_0108	coding	NON_SYNONYMOUS	1	1.0	chrX	153297737	153297737	G	C	200	401	0.5611	reviewed by expert panel
+CV_0109	CV_0109	coding	NON_SYNONYMOUS	1	1.0	chr1	11217231	11217231	A	G	200	401	0.4763	reviewed by expert panel
+CV_0110	CV_0110	coding	NON_SYNONYMOUS	1	1.0	chr12	103246606	103246606	A	C	200	401	0.5012	reviewed by expert panel
+CV_0111	CV_0111	coding	NON_SYNONYMOUS	1	1.0	chr15	48779385	48779385	C	T	200	401	0.399	reviewed by expert panel
+CV_0112	CV_0112	coding	NON_SYNONYMOUS	1	1.0	chr17	7128285	7128285	C	T	200	401	0.611	reviewed by expert panel
+CV_0113	CV_0113	coding	NON_SYNONYMOUS	1	1.0	chr19	11240330	11240330	G	A	200	401	0.5711	reviewed by expert panel
+CV_0114	CV_0114	coding	NON_SYNONYMOUS	1	1.0	chr2	166198975	166198975	G	A	200	401	0.3317	criteria provided, multiple submitters, no conflicts
+CV_0115	CV_0115	coding	NON_SYNONYMOUS	1	1.0	chr3	128780652	128780652	T	C	200	401	0.6808	criteria provided, multiple submitters, no conflicts
+CV_0116	CV_0116	coding	NON_SYNONYMOUS	1	1.0	chr7	117230407	117230407	A	C	200	401	0.3117	reviewed by expert panel
+CV_0117	CV_0117	coding	NON_SYNONYMOUS	1	1.0	chrX	154132357	154132357	T	C	200	401	0.389	reviewed by expert panel
+CV_0118	CV_0118	coding	NON_SYNONYMOUS	1	1.0	chr1	229568754	229568754	C	A	200	401	0.6633	criteria provided, multiple submitters, no conflicts
+CV_0119	CV_0119	coding	NON_SYNONYMOUS	1	1.0	chr12	121431989	121431989	G	T	200	401	0.6359	reviewed by expert panel
+CV_0120	CV_0120	coding	NON_SYNONYMOUS	1	1.0	chr15	48764754	48764754	A	T	200	401	0.4589	reviewed by expert panel
+CV_0121	CV_0121	coding	NON_SYNONYMOUS	1	1.0	chr17	41197778	41197778	A	G	200	401	0.5012	reviewed by expert panel
+CV_0122	CV_0122	coding	NON_SYNONYMOUS	1	1.0	chr19	11218109	11218109	G	T	200	401	0.5237	reviewed by expert panel
+CV_0123	CV_0123	coding	NON_SYNONYMOUS	1	1.0	chr2	47703590	47703590	G	T	200	401	0.409	reviewed by expert panel
+CV_0124	CV_0124	coding	NON_SYNONYMOUS	1	1.0	chr3	37089023	37089023	T	C	200	401	0.4389	reviewed by expert panel
+CV_0125	CV_0125	coding	NON_SYNONYMOUS	1	1.0	chr7	44189416	44189416	C	T	200	401	0.596	reviewed by expert panel
+CV_0126	CV_0126	coding	NON_SYNONYMOUS	1	1.0	chrX	154194728	154194728	G	A	200	401	0.419	reviewed by expert panel
+CV_0127	CV_0127	coding	NON_SYNONYMOUS	1	1.0	chr1	229568140	229568140	C	T	200	401	0.7257	criteria provided, multiple submitters, no conflicts
+CV_0128	CV_0128	coding	NON_SYNONYMOUS	1	1.0	chr12	103246690	103246690	G	A	200	401	0.5287	criteria provided, multiple submitters, no conflicts
+CV_0129	CV_0129	coding	NON_SYNONYMOUS	1	1.0	chr15	25616944	25616944	G	T	200	401	0.3117	reviewed by expert panel
+CV_0130	CV_0130	coding	NON_SYNONYMOUS	1	1.0	chr17	78087081	78087081	G	T	200	401	0.6958	reviewed by expert panel
+CV_0131	CV_0131	coding	NON_SYNONYMOUS	1	1.0	chr19	44015606	44015606	C	T	200	401	0.5262	reviewed by expert panel
+CV_0132	CV_0132	coding	NON_SYNONYMOUS	1	1.0	chr2	47693946	47693946	A	T	200	401	0.3541	reviewed by expert panel
+CV_0133	CV_0133	coding	NON_SYNONYMOUS	1	1.0	chr3	37081785	37081785	G	T	200	401	0.4514	reviewed by expert panel
+CV_0134	CV_0134	coding	NON_SYNONYMOUS	1	1.0	chr7	44192924	44192924	C	T	200	401	0.6284	criteria provided, multiple submitters, no conflicts
+CV_0135	CV_0135	coding	NON_SYNONYMOUS	1	1.0	chrX	154175999	154175999	G	A	200	401	0.4015	reviewed by expert panel
+CV_0136	CV_0136	coding	NON_SYNONYMOUS	1	1.0	chr1	173881079	173881079	C	T	200	401	0.4589	reviewed by expert panel
+CV_0137	CV_0137	coding	NON_SYNONYMOUS	1	1.0	chr12	103260417	103260417	C	G	200	401	0.4688	reviewed by expert panel
+CV_0138	CV_0138	coding	NON_SYNONYMOUS	1	1.0	chr15	66727442	66727442	T	C	200	401	0.5137	reviewed by expert panel
+CV_0139	CV_0139	coding	NON_SYNONYMOUS	1	1.0	chr17	18034837	18034837	G	A	200	401	0.601	criteria provided, multiple submitters, no conflicts
+CV_0140	CV_0140	coding	NON_SYNONYMOUS	1	1.0	chr19	11227558	11227558	T	G	200	401	0.5711	reviewed by expert panel
+CV_0141	CV_0141	coding	NON_SYNONYMOUS	1	1.0	chr2	47705451	47705451	G	A	200	401	0.3441	reviewed by expert panel
+CV_0142	CV_0142	coding	NON_SYNONYMOUS	1	1.0	chr3	37035100	37035100	C	A	200	401	0.596	reviewed by expert panel
+CV_0143	CV_0143	coding	NON_SYNONYMOUS	1	1.0	chr7	117170984	117170984	T	G	200	401	0.3716	reviewed by expert panel
+CV_0144	CV_0144	coding	NON_SYNONYMOUS	1	1.0	chrX	154182171	154182171	C	A	200	401	0.3641	reviewed by expert panel
+CV_0145	CV_0145	coding	NON_SYNONYMOUS	1	1.0	chr1	11188164	11188164	G	C	200	401	0.5112	reviewed by expert panel
+CV_0146	CV_0146	coding	NON_SYNONYMOUS	1	1.0	chr12	25398254	25398254	T	C	200	401	0.3242	reviewed by expert panel
+CV_0147	CV_0147	coding	NON_SYNONYMOUS	1	1.0	chr17	78086713	78086713	G	A	200	401	0.6584	reviewed by expert panel
+CV_0148	CV_0148	coding	NON_SYNONYMOUS	1	1.0	chr19	1401343	1401343	A	T	200	401	0.7631	reviewed by expert panel
+CV_0149	CV_0149	coding	NON_SYNONYMOUS	1	1.0	chr2	152382489	152382489	T	G	200	401	0.4688	reviewed by expert panel
+CV_0150	CV_0150	coding	NON_SYNONYMOUS	1	1.0	chr3	37092136	37092136	A	G	200	401	0.384	reviewed by expert panel
+CV_0151	CV_0151	coding	NON_SYNONYMOUS	0	0.0	chr1	68897002	68897002	G	A	200	401	0.3815	criteria provided, multiple submitters, no conflicts
+CV_0152	CV_0152	coding	NON_SYNONYMOUS	0	0.0	chr10	112771421	112771421	A	G	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0153	CV_0153	coding	NON_SYNONYMOUS	0	0.0	chr11	36614841	36614841	T	C	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0154	CV_0154	coding	NON_SYNONYMOUS	0	0.0	chr12	6128280	6128280	T	C	200	401	0.611	reviewed by expert panel
+CV_0155	CV_0155	coding	NON_SYNONYMOUS	0	0.0	chr13	32914947	32914947	C	A	200	401	0.3267	reviewed by expert panel
+CV_0156	CV_0156	coding	NON_SYNONYMOUS	0	0.0	chr14	95599737	95599737	G	A	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0157	CV_0157	coding	NON_SYNONYMOUS	0	0.0	chr15	89861826	89861826	T	C	200	401	0.5237	reviewed by expert panel
+CV_0158	CV_0158	coding	NON_SYNONYMOUS	0	0.0	chr16	23641448	23641448	A	G	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0159	CV_0159	coding	NON_SYNONYMOUS	0	0.0	chr17	18046898	18046898	T	C	200	401	0.6584	criteria provided, multiple submitters, no conflicts
+CV_0160	CV_0160	coding	NON_SYNONYMOUS	0	0.0	chr18	52895482	52895482	C	T	200	401	0.414	reviewed by expert panel
+CV_0161	CV_0161	coding	NON_SYNONYMOUS	0	0.0	chr19	17946804	17946804	G	A	200	401	0.5611	reviewed by expert panel
+CV_0162	CV_0162	coding	NON_SYNONYMOUS	0	0.0	chr2	165947256	165947256	C	T	200	401	0.4589	reviewed by expert panel
+CV_0163	CV_0163	coding	NON_SYNONYMOUS	0	0.0	chr20	43255220	43255220	T	C	200	401	0.5711	reviewed by expert panel
+CV_0164	CV_0164	coding	NON_SYNONYMOUS	0	0.0	chr21	36259324	36259324	A	G	200	401	0.6658	reviewed by expert panel
+CV_0165	CV_0165	coding	NON_SYNONYMOUS	0	0.0	chr22	19711755	19711755	C	T	200	401	0.7855	criteria provided, multiple submitters, no conflicts
+CV_0166	CV_0166	coding	NON_SYNONYMOUS	0	0.0	chr3	10183605	10183605	C	T	200	401	0.7207	criteria provided, multiple submitters, no conflicts
+CV_0167	CV_0167	coding	NON_SYNONYMOUS	0	0.0	chr4	996165	996165	G	A	200	401	0.7282	criteria provided, multiple submitters, no conflicts
+CV_0168	CV_0168	coding	NON_SYNONYMOUS	0	0.0	chr5	112179153	112179153	C	G	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0169	CV_0169	coding	NON_SYNONYMOUS	0	0.0	chr7	140487375	140487375	T	C	200	401	0.2943	reviewed by expert panel
+CV_0170	CV_0170	coding	NON_SYNONYMOUS	0	0.0	chr8	133637659	133637659	G	A	200	401	0.3741	criteria provided, multiple submitters, no conflicts
+CV_0171	CV_0171	coding	NON_SYNONYMOUS	0	0.0	chr9	94495608	94495608	T	C	200	401	0.6584	criteria provided, multiple submitters, no conflicts
+CV_0172	CV_0172	coding	NON_SYNONYMOUS	0	0.0	chrX	154088838	154088838	T	C	200	401	0.4364	reviewed by expert panel
+CV_0173	CV_0173	coding	NON_SYNONYMOUS	0	0.0	chr1	173878929	173878929	G	T	200	401	0.5237	reviewed by expert panel
+CV_0174	CV_0174	coding	NON_SYNONYMOUS	0	0.0	chr10	14977469	14977469	C	T	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0175	CV_0175	coding	NON_SYNONYMOUS	0	0.0	chr11	36597313	36597313	A	G	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0176	CV_0176	coding	NON_SYNONYMOUS	0	0.0	chr12	121432124	121432124	C	T	200	401	0.6259	criteria provided, multiple submitters, no conflicts
+CV_0177	CV_0177	coding	NON_SYNONYMOUS	0	0.0	chr13	32914277	32914277	A	G	200	401	0.3367	reviewed by expert panel
+CV_0178	CV_0178	coding	NON_SYNONYMOUS	0	0.0	chr14	95574253	95574253	C	T	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0179	CV_0179	coding	NON_SYNONYMOUS	0	0.0	chr15	89867424	89867424	C	T	200	401	0.581	reviewed by expert panel
+CV_0180	CV_0180	coding	NON_SYNONYMOUS	0	0.0	chr16	68772239	68772239	C	A	200	401	0.6933	criteria provided, multiple submitters, no conflicts
+CV_0181	CV_0181	coding	NON_SYNONYMOUS	0	0.0	chr17	78092473	78092473	G	C	200	401	0.6234	criteria provided, multiple submitters, no conflicts
+CV_0182	CV_0182	coding	NON_SYNONYMOUS	0	0.0	chr18	53128285	53128285	T	C	200	401	0.3741	criteria provided, multiple submitters, no conflicts
+CV_0183	CV_0183	coding	NON_SYNONYMOUS	0	0.0	chr19	38955289	38955289	G	A	200	401	0.6334	criteria provided, multiple submitters, no conflicts
+CV_0184	CV_0184	coding	NON_SYNONYMOUS	0	0.0	chr2	166854631	166854631	T	C	200	401	0.3092	criteria provided, multiple submitters, no conflicts
+CV_0185	CV_0185	coding	NON_SYNONYMOUS	0	0.0	chr20	43030125	43030125	A	C	200	401	0.616	reviewed by expert panel
+CV_0186	CV_0186	coding	NON_SYNONYMOUS	0	0.0	chr21	36164685	36164685	T	C	200	401	0.7157	reviewed by expert panel
+CV_0187	CV_0187	coding	NON_SYNONYMOUS	0	0.0	chr3	128781048	128781048	G	A	200	401	0.6833	criteria provided, multiple submitters, no conflicts
+CV_0188	CV_0188	coding	NON_SYNONYMOUS	0	0.0	chr4	994414	994414	G	A	200	401	0.6384	criteria provided, multiple submitters, no conflicts
+CV_0189	CV_0189	coding	NON_SYNONYMOUS	0	0.0	chr5	112176756	112176756	T	A	200	401	0.3392	reviewed by expert panel
+CV_0190	CV_0190	coding	NON_SYNONYMOUS	0	0.0	chr7	6026865	6026865	T	C	200	401	0.5536	reviewed by expert panel
+CV_0191	CV_0191	coding	NON_SYNONYMOUS	0	0.0	chr9	130588091	130588091	C	T	200	401	0.6883	reviewed by expert panel
+CV_0192	CV_0192	coding	NON_SYNONYMOUS	0	0.0	chrX	138612931	138612931	G	A	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0193	CV_0193	coding	NON_SYNONYMOUS	0	0.0	chr1	171605526	171605526	C	T	200	401	0.5312	criteria provided, multiple submitters, no conflicts
+CV_0194	CV_0194	coding	NON_SYNONYMOUS	0	0.0	chr10	14950592	14950592	C	T	200	401	0.384	reviewed by expert panel
+CV_0195	CV_0195	coding	NON_SYNONYMOUS	0	0.0	chr11	36595760	36595760	C	A	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0196	CV_0196	coding	NON_SYNONYMOUS	0	0.0	chr12	6127891	6127891	C	A	200	401	0.5935	reviewed by expert panel
+CV_0197	CV_0197	coding	NON_SYNONYMOUS	0	0.0	chr13	32893313	32893313	A	C	200	401	0.3441	reviewed by expert panel
+CV_0198	CV_0198	coding	NON_SYNONYMOUS	0	0.0	chr14	23886409	23886409	G	C	200	401	0.6135	criteria provided, multiple submitters, no conflicts
+CV_0199	CV_0199	coding	NON_SYNONYMOUS	0	0.0	chr15	66777482	66777482	C	T	200	401	0.5736	criteria provided, multiple submitters, no conflicts
+CV_0200	CV_0200	coding	NON_SYNONYMOUS	0	0.0	chr16	84203730	84203730	G	C	200	401	0.601	criteria provided, multiple submitters, no conflicts
+CV_0201	CV_0201	coding	NON_SYNONYMOUS	0	0.0	chr17	41223115	41223115	T	C	200	401	0.4514	reviewed by expert panel
+CV_0202	CV_0202	coding	NON_SYNONYMOUS	0	0.0	chr18	52928743	52928743	G	A	200	401	0.3641	criteria provided, multiple submitters, no conflicts
+CV_0203	CV_0203	coding	NON_SYNONYMOUS	0	0.0	chr19	38976612	38976612	C	T	200	401	0.6733	reviewed by expert panel
+CV_0204	CV_0204	coding	NON_SYNONYMOUS	0	0.0	chr2	71791332	71791332	A	G	200	401	0.5411	criteria provided, multiple submitters, no conflicts
+CV_0205	CV_0205	coding	NON_SYNONYMOUS	0	0.0	chr3	37090074	37090074	A	G	200	401	0.4663	criteria provided, multiple submitters, no conflicts
+CV_0206	CV_0206	coding	NON_SYNONYMOUS	0	0.0	chr4	996690	996690	G	A	200	401	0.7681	criteria provided, multiple submitters, no conflicts
+CV_0207	CV_0207	coding	NON_SYNONYMOUS	0	0.0	chr5	13717471	13717471	T	C	200	401	0.5062	criteria provided, multiple submitters, no conflicts
+CV_0208	CV_0208	coding	NON_SYNONYMOUS	0	0.0	chr7	6045627	6045627	C	T	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0209	CV_0209	coding	NON_SYNONYMOUS	0	0.0	chrX	19375782	19375782	A	C	200	401	0.4638	criteria provided, multiple submitters, no conflicts
+CV_0210	CV_0210	coding	NON_SYNONYMOUS	0	0.0	chr1	215799170	215799170	T	C	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0211	CV_0211	coding	NON_SYNONYMOUS	0	0.0	chr10	14976727	14976727	G	C	200	401	0.4339	reviewed by expert panel
+CV_0212	CV_0212	coding	NON_SYNONYMOUS	0	0.0	chr11	120989335	120989335	A	G	200	401	0.5312	criteria provided, multiple submitters, no conflicts
+CV_0213	CV_0213	coding	NON_SYNONYMOUS	0	0.0	chr12	6128443	6128443	T	C	200	401	0.6135	reviewed by expert panel
+CV_0214	CV_0214	coding	NON_SYNONYMOUS	0	0.0	chr13	32929222	32929222	A	C	200	401	0.3392	reviewed by expert panel
+CV_0215	CV_0215	coding	NON_SYNONYMOUS	0	0.0	chr14	95562347	95562347	G	A	200	401	0.4489	reviewed by expert panel
+CV_0216	CV_0216	coding	NON_SYNONYMOUS	0	0.0	chr15	89869919	89869919	G	A	200	401	0.581	criteria provided, multiple submitters, no conflicts
+CV_0217	CV_0217	coding	NON_SYNONYMOUS	0	0.0	chr16	84203939	84203939	C	T	200	401	0.5786	criteria provided, multiple submitters, no conflicts
+CV_0218	CV_0218	coding	NON_SYNONYMOUS	0	0.0	chr17	41246657	41246657	C	A	200	401	0.4239	reviewed by expert panel
+CV_0219	CV_0219	coding	NON_SYNONYMOUS	0	0.0	chr19	17937659	17937659	C	T	200	401	0.5835	reviewed by expert panel
+CV_0220	CV_0220	coding	NON_SYNONYMOUS	0	0.0	chr2	166152389	166152389	G	A	200	401	0.4539	criteria provided, multiple submitters, no conflicts
+CV_0221	CV_0221	coding	NON_SYNONYMOUS	0	0.0	chr3	37053568	37053568	A	G	200	401	0.3491	reviewed by expert panel
+CV_0222	CV_0222	coding	NON_SYNONYMOUS	0	0.0	chr4	980971	980971	T	G	200	401	0.7805	criteria provided, multiple submitters, no conflicts
+CV_0223	CV_0223	coding	NON_SYNONYMOUS	0	0.0	chr5	35874575	35874575	C	T	200	401	0.4214	criteria provided, multiple submitters, no conflicts
+CV_0224	CV_0224	coding	NON_SYNONYMOUS	0	0.0	chr7	6026942	6026942	G	T	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0225	CV_0225	coding	NON_SYNONYMOUS	0	0.0	chrX	153296099	153296099	C	T	200	401	0.6559	criteria provided, multiple submitters, no conflicts
+CV_0226	CV_0226	coding	NON_SYNONYMOUS	0	0.0	chr1	216420214	216420214	G	T	200	401	0.4514	criteria provided, multiple submitters, no conflicts
+CV_0227	CV_0227	coding	NON_SYNONYMOUS	0	0.0	chr10	14987123	14987123	C	G	200	401	0.3516	reviewed by expert panel
+CV_0228	CV_0228	coding	NON_SYNONYMOUS	0	0.0	chr11	108138045	108138045	C	T	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0229	CV_0229	coding	NON_SYNONYMOUS	0	0.0	chr12	6131959	6131959	G	A	200	401	0.5935	reviewed by expert panel
+CV_0230	CV_0230	coding	NON_SYNONYMOUS	0	0.0	chr13	32912582	32912582	A	C	200	401	0.3117	criteria provided, multiple submitters, no conflicts
+CV_0231	CV_0231	coding	NON_SYNONYMOUS	0	0.0	chr14	95582086	95582086	C	A	200	401	0.409	criteria provided, multiple submitters, no conflicts
+CV_0232	CV_0232	coding	NON_SYNONYMOUS	0	0.0	chr15	42652076	42652076	C	T	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0233	CV_0233	coding	NON_SYNONYMOUS	0	0.0	chr16	23647146	23647146	T	C	200	401	0.3815	criteria provided, multiple submitters, no conflicts
+CV_0234	CV_0234	coding	NON_SYNONYMOUS	0	0.0	chr17	4836381	4836381	C	T	200	401	0.5761	criteria provided, multiple submitters, no conflicts
+CV_0235	CV_0235	coding	NON_SYNONYMOUS	0	0.0	chr19	38954162	38954162	G	A	200	401	0.6459	criteria provided, multiple submitters, no conflicts
+CV_0236	CV_0236	coding	NON_SYNONYMOUS	0	0.0	chr2	47635645	47635645	G	A	200	401	0.2918	reviewed by expert panel
+CV_0237	CV_0237	coding	NON_SYNONYMOUS	0	0.0	chr3	37092019	37092019	G	A	200	401	0.4539	criteria provided, multiple submitters, no conflicts
+CV_0238	CV_0238	coding	NON_SYNONYMOUS	0	0.0	chr4	981734	981734	C	T	200	401	0.6883	criteria provided, multiple submitters, no conflicts
+CV_0239	CV_0239	coding	NON_SYNONYMOUS	0	0.0	chr5	13701536	13701536	T	C	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0240	CV_0240	coding	NON_SYNONYMOUS	0	0.0	chr7	107314758	107314758	G	T	200	401	0.3516	criteria provided, multiple submitters, no conflicts
+CV_0241	CV_0241	coding	NON_SYNONYMOUS	0	0.0	chrX	18646540	18646540	C	T	200	401	0.5586	reviewed by expert panel
+CV_0242	CV_0242	coding	NON_SYNONYMOUS	0	0.0	chr10	14974905	14974905	T	C	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0243	CV_0243	coding	NON_SYNONYMOUS	0	0.0	chr11	36596427	36596427	C	T	200	401	0.4988	reviewed by expert panel
+CV_0244	CV_0244	coding	NON_SYNONYMOUS	0	0.0	chr12	6155950	6155950	C	T	200	401	0.5761	criteria provided, multiple submitters, no conflicts
+CV_0245	CV_0245	coding	NON_SYNONYMOUS	0	0.0	chr13	32911190	32911190	A	G	200	401	0.3317	reviewed by expert panel
+CV_0246	CV_0246	coding	NON_SYNONYMOUS	0	0.0	chr14	95570305	95570305	A	G	200	401	0.3815	reviewed by expert panel
+CV_0247	CV_0247	coding	NON_SYNONYMOUS	0	0.0	chr16	84203612	84203612	A	G	200	401	0.5786	criteria provided, multiple submitters, no conflicts
+CV_0248	CV_0248	coding	NON_SYNONYMOUS	0	0.0	chr17	41246512	41246512	G	A	200	401	0.409	reviewed by expert panel
+CV_0249	CV_0249	coding	NON_SYNONYMOUS	0	0.0	chr19	36594853	36594853	G	A	200	401	0.5985	criteria provided, multiple submitters, no conflicts
+CV_0250	CV_0250	coding	NON_SYNONYMOUS	0	0.0	chr2	47656972	47656972	C	T	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0251	CV_0251	coding	NON_SYNONYMOUS	0	0.0	chr3	12641718	12641718	G	A	200	401	0.4214	criteria provided, multiple submitters, no conflicts
+CV_0252	CV_0252	coding	NON_SYNONYMOUS	0	0.0	chr5	13931340	13931340	C	T	200	401	0.3791	criteria provided, multiple submitters, no conflicts
+CV_0253	CV_0253	coding	NON_SYNONYMOUS	0	0.0	chr7	6026530	6026530	C	T	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0254	CV_0254	coding	NON_SYNONYMOUS	0	0.0	chrX	138633280	138633280	A	G	200	401	0.404	criteria provided, multiple submitters, no conflicts
+CV_0255	CV_0255	coding	NON_SYNONYMOUS	0	0.0	chr10	112724126	112724126	A	C	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0256	CV_0256	coding	NON_SYNONYMOUS	0	0.0	chr11	22249100	22249100	A	G	200	401	0.4239	criteria provided, multiple submitters, no conflicts
+CV_0257	CV_0257	coding	NON_SYNONYMOUS	0	0.0	chr12	33031023	33031023	G	A	200	401	0.6459	criteria provided, multiple submitters, no conflicts
+CV_0258	CV_0258	coding	NON_SYNONYMOUS	0	0.0	chr13	32929405	32929405	A	C	200	401	0.3117	reviewed by expert panel
+CV_0259	CV_0259	coding	NON_SYNONYMOUS	0	0.0	chr14	31354707	31354707	G	A	200	401	0.4289	criteria provided, multiple submitters, no conflicts
+CV_0260	CV_0260	coding	NON_SYNONYMOUS	0	0.0	chr16	68856080	68856080	C	G	200	401	0.4738	criteria provided, multiple submitters, no conflicts
+CV_0261	CV_0261	coding	NON_SYNONYMOUS	0	0.0	chr17	78092585	78092585	C	T	200	401	0.6309	criteria provided, multiple submitters, no conflicts
+CV_0262	CV_0262	coding	NON_SYNONYMOUS	0	0.0	chr19	17945696	17945696	C	T	200	401	0.5985	reviewed by expert panel
+CV_0263	CV_0263	coding	NON_SYNONYMOUS	0	0.0	chr2	48026308	48026308	C	G	200	401	0.4539	reviewed by expert panel
+CV_0264	CV_0264	coding	NON_SYNONYMOUS	0	0.0	chr3	37067240	37067240	T	A	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0265	CV_0265	coding	NON_SYNONYMOUS	0	0.0	chr5	35876251	35876251	A	C	200	401	0.4888	reviewed by expert panel
+CV_0266	CV_0266	coding	NON_SYNONYMOUS	0	0.0	chr7	140500166	140500166	T	C	200	401	0.3965	reviewed by expert panel
+CV_0267	CV_0267	coding	NON_SYNONYMOUS	0	0.0	chrX	135067686	135067686	G	T	200	401	0.7382	criteria provided, multiple submitters, no conflicts
+CV_0268	CV_0268	coding	NON_SYNONYMOUS	0	0.0	chr11	121032978	121032978	G	A	200	401	0.5312	criteria provided, multiple submitters, no conflicts
+CV_0269	CV_0269	coding	NON_SYNONYMOUS	0	0.0	chr12	6128170	6128170	C	G	200	401	0.586	criteria provided, multiple submitters, no conflicts
+CV_0270	CV_0270	coding	NON_SYNONYMOUS	0	0.0	chr13	32972771	32972771	C	T	200	401	0.3566	reviewed by expert panel
+CV_0271	CV_0271	coding	NON_SYNONYMOUS	0	0.0	chr14	75513969	75513969	C	T	200	401	0.3915	criteria provided, multiple submitters, no conflicts
+CV_0272	CV_0272	coding	NON_SYNONYMOUS	0	0.0	chr16	84199444	84199444	C	G	200	401	0.4688	criteria provided, multiple submitters, no conflicts
+CV_0273	CV_0273	coding	NON_SYNONYMOUS	0	0.0	chr17	41251876	41251876	G	C	200	401	0.4065	reviewed by expert panel
+CV_0274	CV_0274	coding	NON_SYNONYMOUS	0	0.0	chr19	4099225	4099225	G	A	200	401	0.6908	criteria provided, multiple submitters, no conflicts
+CV_0275	CV_0275	coding	NON_SYNONYMOUS	0	0.0	chr2	165984284	165984284	C	T	200	401	0.3641	criteria provided, multiple submitters, no conflicts
+CV_0276	CV_0276	coding	NON_SYNONYMOUS	0	0.0	chr3	37089077	37089077	A	G	200	401	0.4589	reviewed by expert panel
+CV_0277	CV_0277	coding	NON_SYNONYMOUS	0	0.0	chr5	13944512	13944512	A	C	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0278	CV_0278	coding	NON_SYNONYMOUS	0	0.0	chr7	6013049	6013049	C	G	200	401	0.4115	reviewed by expert panel
+CV_0279	CV_0279	coding	NON_SYNONYMOUS	0	0.0	chrX	138633412	138633412	T	G	200	401	0.4439	reviewed by expert panel
+CV_0280	CV_0280	coding	NON_SYNONYMOUS	0	0.0	chr11	36597492	36597492	G	A	200	401	0.4613	criteria provided, multiple submitters, no conflicts
+CV_0281	CV_0281	coding	NON_SYNONYMOUS	0	0.0	chr12	112915755	112915755	G	A	200	401	0.3691	criteria provided, multiple submitters, no conflicts
+CV_0282	CV_0282	coding	NON_SYNONYMOUS	0	0.0	chr13	32910456	32910456	C	G	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0283	CV_0283	coding	NON_SYNONYMOUS	0	0.0	chr14	95592936	95592936	G	C	200	401	0.3092	reviewed by expert panel
+CV_0284	CV_0284	coding	NON_SYNONYMOUS	0	0.0	chr16	2130190	2130190	C	T	200	401	0.6584	criteria provided, multiple submitters, no conflicts
+CV_0285	CV_0285	coding	NON_SYNONYMOUS	0	0.0	chr17	41223240	41223240	A	G	200	401	0.409	reviewed by expert panel
+CV_0286	CV_0286	coding	NON_SYNONYMOUS	0	0.0	chr19	38983180	38983180	G	T	200	401	0.5162	criteria provided, multiple submitters, no conflicts
+CV_0287	CV_0287	coding	NON_SYNONYMOUS	0	0.0	chr2	47643457	47643457	G	A	200	401	0.3566	criteria provided, multiple submitters, no conflicts
+CV_0288	CV_0288	coding	NON_SYNONYMOUS	0	0.0	chr3	178927410	178927410	A	G	200	401	0.3042	criteria provided, multiple submitters, no conflicts
+CV_0289	CV_0289	coding	NON_SYNONYMOUS	0	0.0	chr5	13788886	13788886	C	A	200	401	0.3865	criteria provided, multiple submitters, no conflicts
+CV_0290	CV_0290	coding	NON_SYNONYMOUS	0	0.0	chr7	6017340	6017340	T	C	200	401	0.5212	reviewed by expert panel
+CV_0291	CV_0291	coding	NON_SYNONYMOUS	0	0.0	chrX	153296153	153296153	G	A	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0292	CV_0292	coding	NON_SYNONYMOUS	0	0.0	chr11	108198391	108198391	T	C	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0293	CV_0293	coding	NON_SYNONYMOUS	0	0.0	chr12	133245032	133245032	A	T	200	401	0.6135	criteria provided, multiple submitters, no conflicts
+CV_0294	CV_0294	coding	NON_SYNONYMOUS	0	0.0	chr13	32914196	32914196	G	A	200	401	0.3292	reviewed by expert panel
+CV_0295	CV_0295	coding	NON_SYNONYMOUS	0	0.0	chr16	68855966	68855966	G	A	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0296	CV_0296	coding	NON_SYNONYMOUS	0	0.0	chr17	41243014	41243014	C	T	200	401	0.4015	reviewed by expert panel
+CV_0297	CV_0297	coding	NON_SYNONYMOUS	0	0.0	chr19	39018347	39018347	G	C	200	401	0.6085	criteria provided, multiple submitters, no conflicts
+CV_0298	CV_0298	coding	NON_SYNONYMOUS	0	0.0	chr2	165947079	165947079	C	A	200	401	0.4214	criteria provided, multiple submitters, no conflicts
+CV_0299	CV_0299	coding	NON_SYNONYMOUS	0	0.0	chr3	142178144	142178144	C	T	200	401	0.3342	criteria provided, multiple submitters, no conflicts
+CV_0300	CV_0300	coding	NON_SYNONYMOUS	0	0.0	chr5	112173767	112173767	T	G	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0301	CV_0301	splice	CANONICAL_SPLICE	1	1.0	chr1	215933187	215933187	T	C	200	401	0.3491	criteria provided, multiple submitters, no conflicts
+CV_0302	CV_0302	splice	CANONICAL_SPLICE	1	1.0	chr10	14995900	14995900	C	A	200	401	0.6584	reviewed by expert panel
+CV_0303	CV_0303	splice	CANONICAL_SPLICE	1	1.0	chr11	66291048	66291048	G	A	200	401	0.5885	criteria provided, multiple submitters, no conflicts
+CV_0304	CV_0304	splice	SPLICE_SITE	1	1.0	chr12	103237426	103237426	T	A	200	401	0.4963	reviewed by expert panel
+CV_0305	CV_0305	splice	CANONICAL_SPLICE	1	1.0	chr13	48562675	48562675	C	T	200	401	0.3017	criteria provided, multiple submitters, no conflicts
+CV_0306	CV_0306	splice	CANONICAL_SPLICE	1	1.0	chr14	23249134	23249134	C	T	200	401	0.4165	criteria provided, multiple submitters, no conflicts
+CV_0307	CV_0307	splice	CANONICAL_SPLICE	1	1.0	chr15	44876011	44876011	C	T	200	401	0.4514	criteria provided, multiple submitters, no conflicts
+CV_0308	CV_0308	splice	CANONICAL_SPLICE	1	1.0	chr16	81390608	81390608	G	A	200	401	0.4289	criteria provided, multiple submitters, no conflicts
+CV_0309	CV_0309	splice	SPLICE_SITE	1	1.0	chr17	41242961	41242961	C	T	200	401	0.414	reviewed by expert panel
+CV_0310	CV_0310	splice	CANONICAL_SPLICE	1	1.0	chr18	59756076	59756076	C	G	200	401	0.3491	criteria provided, multiple submitters, no conflicts
+CV_0311	CV_0311	splice	CANONICAL_SPLICE	1	1.0	chr19	11227676	11227676	T	C	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0312	CV_0312	splice	CANONICAL_SPLICE	1	1.0	chr2	217285020	217285020	A	G	200	401	0.5062	criteria provided, multiple submitters, no conflicts
+CV_0313	CV_0313	splice	CANONICAL_SPLICE	1	1.0	chr20	18505665	18505665	G	A	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0314	CV_0314	splice	CANONICAL_SPLICE	1	1.0	chr21	44479080	44479080	T	G	200	401	0.6808	criteria provided, multiple submitters, no conflicts
+CV_0315	CV_0315	splice	CANONICAL_SPLICE	1	1.0	chr22	31013483	31013483	G	A	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0316	CV_0316	splice	CANONICAL_SPLICE	1	1.0	chr3	33156042	33156042	C	A	200	401	0.6908	criteria provided, multiple submitters, no conflicts
+CV_0317	CV_0317	splice	CANONICAL_SPLICE	1	1.0	chr4	994486	994486	G	C	200	401	0.6559	reviewed by expert panel
+CV_0318	CV_0318	splice	CANONICAL_SPLICE	1	1.0	chr5	125912904	125912904	C	G	200	401	0.419	criteria provided, multiple submitters, no conflicts
+CV_0319	CV_0319	splice	CANONICAL_SPLICE	1	1.0	chr6	24532406	24532406	G	A	200	401	0.4065	criteria provided, multiple submitters, no conflicts
+CV_0320	CV_0320	splice	CANONICAL_SPLICE	1	1.0	chr7	117120202	117120202	G	T	200	401	0.4938	reviewed by expert panel
+CV_0321	CV_0321	splice	CANONICAL_SPLICE	1	1.0	chr8	43014064	43014064	A	G	200	401	0.3441	criteria provided, multiple submitters, no conflicts
+CV_0322	CV_0322	splice	CANONICAL_SPLICE	1	1.0	chr9	133342110	133342110	A	G	200	401	0.6359	criteria provided, multiple submitters, no conflicts
+CV_0323	CV_0323	splice	CANONICAL_SPLICE	1	1.0	chrX	107929360	107929360	G	A	200	401	0.4589	criteria provided, multiple submitters, no conflicts
+CV_0324	CV_0324	splice	CANONICAL_SPLICE	1	1.0	chr1	216420569	216420569	C	G	200	401	0.3791	criteria provided, multiple submitters, no conflicts
+CV_0325	CV_0325	splice	CANONICAL_SPLICE	1	1.0	chr10	50667281	50667281	C	G	200	401	0.4813	criteria provided, multiple submitters, no conflicts
+CV_0326	CV_0326	splice	CANONICAL_SPLICE	1	1.0	chr11	108121800	108121800	G	T	200	401	0.3491	criteria provided, multiple submitters, no conflicts
+CV_0327	CV_0327	splice	CANONICAL_SPLICE	1	1.0	chr12	110002982	110002982	C	T	200	401	0.4364	criteria provided, multiple submitters, no conflicts
+CV_0328	CV_0328	splice	CANONICAL_SPLICE	1	1.0	chr13	31891702	31891702	G	A	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0329	CV_0329	splice	CANONICAL_SPLICE	1	1.0	chr14	51378873	51378873	C	T	200	401	0.4663	criteria provided, multiple submitters, no conflicts
+CV_0330	CV_0330	splice	CANONICAL_SPLICE	1	1.0	chr15	91553029	91553029	A	T	200	401	0.4613	criteria provided, multiple submitters, no conflicts
+CV_0331	CV_0331	splice	CANONICAL_SPLICE	1	1.0	chr16	56912074	56912074	G	T	200	401	0.6085	criteria provided, multiple submitters, no conflicts
+CV_0332	CV_0332	splice	SPLICE_SITE	1	1.0	chr17	41222939	41222939	A	C	200	401	0.3691	reviewed by expert panel
+CV_0333	CV_0333	splice	CANONICAL_SPLICE	1	1.0	chr18	59774218	59774218	C	G	200	401	0.3491	criteria provided, multiple submitters, no conflicts
+CV_0334	CV_0334	splice	CANONICAL_SPLICE	1	1.0	chr19	7591645	7591645	A	G	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0335	CV_0335	splice	CANONICAL_SPLICE	1	1.0	chr2	152530990	152530990	C	T	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0336	CV_0336	splice	CANONICAL_SPLICE	1	1.0	chr20	35532654	35532654	T	C	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0337	CV_0337	splice	CANONICAL_SPLICE	1	1.0	chr21	43906573	43906573	T	G	200	401	0.4589	criteria provided, multiple submitters, no conflicts
+CV_0338	CV_0338	splice	CANONICAL_SPLICE	1	1.0	chr22	51064006	51064006	C	T	200	401	0.6608	criteria provided, multiple submitters, no conflicts
+CV_0339	CV_0339	splice	CANONICAL_SPLICE	1	1.0	chr3	120394711	120394711	C	T	200	401	0.409	criteria provided, multiple submitters, no conflicts
+CV_0340	CV_0340	splice	CANONICAL_SPLICE	1	1.0	chr4	107092429	107092429	T	C	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0341	CV_0341	splice	CANONICAL_SPLICE	1	1.0	chr5	68728504	68728504	T	C	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0342	CV_0342	splice	CANONICAL_SPLICE	1	1.0	chr6	39877578	39877578	C	T	200	401	0.591	criteria provided, multiple submitters, no conflicts
+CV_0343	CV_0343	splice	CANONICAL_SPLICE	1	1.0	chr7	117199516	117199516	A	G	200	401	0.3491	reviewed by expert panel
+CV_0344	CV_0344	splice	CANONICAL_SPLICE	1	1.0	chr8	87679362	87679362	C	G	200	401	0.4339	criteria provided, multiple submitters, no conflicts
+CV_0345	CV_0345	splice	CANONICAL_SPLICE	1	1.0	chr9	123182239	123182239	C	T	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0346	CV_0346	splice	CANONICAL_SPLICE	1	1.0	chrX	32591646	32591646	C	T	200	401	0.3042	criteria provided, multiple submitters, no conflicts
+CV_0347	CV_0347	splice	CANONICAL_SPLICE	1	1.0	chr1	216051224	216051224	T	C	200	401	0.3641	criteria provided, multiple submitters, no conflicts
+CV_0348	CV_0348	splice	CANONICAL_SPLICE	1	1.0	chr10	13337608	13337608	T	C	200	401	0.399	criteria provided, multiple submitters, no conflicts
+CV_0349	CV_0349	splice	CANONICAL_SPLICE	1	1.0	chr11	134014890	134014890	G	T	200	401	0.4539	criteria provided, multiple submitters, no conflicts
+CV_0350	CV_0350	splice	CANONICAL_SPLICE	1	1.0	chr12	32949042	32949042	C	T	200	401	0.4863	criteria provided, multiple submitters, no conflicts
+CV_0351	CV_0351	splice	CANONICAL_SPLICE	1	1.0	chr13	52523797	52523797	C	T	200	401	0.3691	criteria provided, multiple submitters, no conflicts
+CV_0352	CV_0352	splice	CANONICAL_SPLICE	1	1.0	chr14	88434678	88434678	C	T	200	401	0.3242	criteria provided, multiple submitters, no conflicts
+CV_0353	CV_0353	splice	CANONICAL_SPLICE	1	1.0	chr15	28263542	28263542	C	A	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0354	CV_0354	splice	CANONICAL_SPLICE	1	1.0	chr16	68842595	68842595	G	C	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0355	CV_0355	splice	CANONICAL_SPLICE	1	1.0	chr17	41234420	41234420	C	T	200	401	0.4414	reviewed by expert panel
+CV_0356	CV_0356	splice	SPLICE_SITE	1	1.0	chr18	52928697	52928697	C	T	200	401	0.384	reviewed by expert panel
+CV_0357	CV_0357	splice	SPLICE_SITE	1	1.0	chr19	1399792	1399792	C	T	200	401	0.6559	reviewed by expert panel
+CV_0358	CV_0358	splice	CANONICAL_SPLICE	1	1.0	chr2	166611441	166611441	C	T	200	401	0.2793	criteria provided, multiple submitters, no conflicts
+CV_0359	CV_0359	splice	CANONICAL_SPLICE	1	1.0	chr20	44047933	44047933	A	G	200	401	0.596	criteria provided, multiple submitters, no conflicts
+CV_0360	CV_0360	splice	CANONICAL_SPLICE	1	1.0	chr21	45945534	45945534	A	T	200	401	0.5561	criteria provided, multiple submitters, no conflicts
+CV_0361	CV_0361	splice	CANONICAL_SPLICE	1	1.0	chr22	29121230	29121230	C	T	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0362	CV_0362	splice	CANONICAL_SPLICE	1	1.0	chr3	81698005	81698005	A	G	200	401	0.3167	criteria provided, multiple submitters, no conflicts
+CV_0363	CV_0363	splice	CANONICAL_SPLICE	1	1.0	chr4	15517628	15517628	G	A	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0364	CV_0364	splice	CANONICAL_SPLICE	1	1.0	chr5	125880712	125880712	C	A	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0365	CV_0365	splice	CANONICAL_SPLICE	1	1.0	chr6	129381042	129381042	G	T	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0366	CV_0366	splice	SPLICE_SITE	1	1.0	chr7	117267824	117267824	G	A	200	401	0.3691	reviewed by expert panel
+CV_0367	CV_0367	splice	CANONICAL_SPLICE	1	1.0	chr8	133882072	133882072	G	A	200	401	0.5835	criteria provided, multiple submitters, no conflicts
+CV_0368	CV_0368	splice	CANONICAL_SPLICE	1	1.0	chr9	104192036	104192036	C	T	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0369	CV_0369	splice	CANONICAL_SPLICE	1	1.0	chr1	216419926	216419926	C	T	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0370	CV_0370	splice	CANONICAL_SPLICE	1	1.0	chr10	73082812	73082812	G	A	200	401	0.5387	criteria provided, multiple submitters, no conflicts
+CV_0371	CV_0371	splice	CANONICAL_SPLICE	1	1.0	chr11	108115754	108115754	G	A	200	401	0.3292	criteria provided, multiple submitters, no conflicts
+CV_0372	CV_0372	splice	CANONICAL_SPLICE	1	1.0	chr12	45795577	45795577	G	T	200	401	0.3865	criteria provided, multiple submitters, no conflicts
+CV_0373	CV_0373	splice	CANONICAL_SPLICE	1	1.0	chr13	100809539	100809539	A	C	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0374	CV_0374	splice	CANONICAL_SPLICE	1	1.0	chr14	68192873	68192873	G	C	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0375	CV_0375	splice	CANONICAL_SPLICE	1	1.0	chr15	91290721	91290721	G	T	200	401	0.3791	criteria provided, multiple submitters, no conflicts
+CV_0376	CV_0376	splice	CANONICAL_SPLICE	1	1.0	chr16	8898702	8898702	T	C	200	401	0.3192	criteria provided, multiple submitters, no conflicts
+CV_0377	CV_0377	splice	CANONICAL_SPLICE	1	1.0	chr17	78063562	78063562	G	T	200	401	0.5411	criteria provided, multiple submitters, no conflicts
+CV_0378	CV_0378	splice	CANONICAL_SPLICE	1	1.0	chr19	18171930	18171930	A	C	200	401	0.5212	criteria provided, multiple submitters, no conflicts
+CV_0379	CV_0379	splice	CANONICAL_SPLICE	1	1.0	chr2	182468562	182468562	A	C	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0380	CV_0380	splice	CANONICAL_SPLICE	1	1.0	chr20	3195926	3195926	G	A	200	401	0.5137	criteria provided, multiple submitters, no conflicts
+CV_0381	CV_0381	splice	CANONICAL_SPLICE	1	1.0	chr21	45194641	45194641	C	G	200	401	0.5212	criteria provided, multiple submitters, no conflicts
+CV_0382	CV_0382	splice	CANONICAL_SPLICE	1	1.0	chr22	24919586	24919586	G	A	200	401	0.5611	criteria provided, multiple submitters, no conflicts
+CV_0383	CV_0383	splice	SPLICE_SITE	1	1.0	chr3	37061954	37061954	G	A	200	401	0.4713	reviewed by expert panel
+CV_0384	CV_0384	splice	CANONICAL_SPLICE	1	1.0	chr4	5566983	5566983	A	G	200	401	0.5137	criteria provided, multiple submitters, no conflicts
+CV_0385	CV_0385	splice	CANONICAL_SPLICE	1	1.0	chr5	78181405	78181405	A	G	200	401	0.4638	criteria provided, multiple submitters, no conflicts
+CV_0386	CV_0386	splice	CANONICAL_SPLICE	1	1.0	chr6	65523270	65523270	C	A	200	401	0.3441	criteria provided, multiple submitters, no conflicts
+CV_0387	CV_0387	splice	CANONICAL_SPLICE	1	1.0	chr7	117246808	117246808	G	A	200	401	0.2943	practice guideline
+CV_0388	CV_0388	splice	CANONICAL_SPLICE	1	1.0	chr8	63985649	63985649	T	C	200	401	0.3691	criteria provided, multiple submitters, no conflicts
+CV_0389	CV_0389	splice	CANONICAL_SPLICE	1	1.0	chr9	77442693	77442693	C	T	200	401	0.5312	criteria provided, multiple submitters, no conflicts
+CV_0390	CV_0390	splice	CANONICAL_SPLICE	1	1.0	chr1	43803600	43803600	T	A	200	401	0.6234	criteria provided, multiple submitters, no conflicts
+CV_0391	CV_0391	splice	CANONICAL_SPLICE	1	1.0	chr10	120917382	120917382	C	T	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0392	CV_0392	splice	CANONICAL_SPLICE	1	1.0	chr11	67287263	67287263	C	A	200	401	0.596	criteria provided, multiple submitters, no conflicts
+CV_0393	CV_0393	splice	CANONICAL_SPLICE	1	1.0	chr12	89864137	89864137	C	A	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0394	CV_0394	splice	CANONICAL_SPLICE	1	1.0	chr13	32954142	32954142	A	G	200	401	0.3142	reviewed by expert panel
+CV_0395	CV_0395	splice	CANONICAL_SPLICE	1	1.0	chr14	24729019	24729019	T	C	200	401	0.601	criteria provided, multiple submitters, no conflicts
+CV_0396	CV_0396	splice	CANONICAL_SPLICE	1	1.0	chr15	40702998	40702998	T	C	200	401	0.5037	criteria provided, multiple submitters, no conflicts
+CV_0397	CV_0397	splice	CANONICAL_SPLICE	1	1.0	chr16	56920388	56920388	G	A	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0398	CV_0398	splice	CANONICAL_SPLICE	1	1.0	chr17	41203135	41203135	C	A	200	401	0.4414	criteria provided, multiple submitters, no conflicts
+CV_0399	CV_0399	splice	CANONICAL_SPLICE	1	1.0	chr19	11224127	11224127	T	A	200	401	0.6234	criteria provided, multiple submitters, no conflicts
+CV_0400	CV_0400	splice	CANONICAL_SPLICE	1	1.0	chr2	238243533	238243533	C	G	200	401	0.4613	criteria provided, multiple submitters, no conflicts
+CV_0401	CV_0401	splice	CANONICAL_SPLICE	1	1.0	chr21	45712875	45712875	G	A	200	401	0.6808	criteria provided, multiple submitters, no conflicts
+CV_0402	CV_0402	splice	CANONICAL_SPLICE	1	1.0	chr22	51064707	51064707	C	T	200	401	0.6359	criteria provided, multiple submitters, no conflicts
+CV_0403	CV_0403	splice	CANONICAL_SPLICE	1	1.0	chr3	15531031	15531031	C	G	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0404	CV_0404	splice	CANONICAL_SPLICE	1	1.0	chr4	994668	994668	A	G	200	401	0.6658	reviewed by expert panel
+CV_0405	CV_0405	splice	CANONICAL_SPLICE	1	1.0	chr5	149294505	149294505	C	T	200	401	0.3666	criteria provided, multiple submitters, no conflicts
+CV_0406	CV_0406	splice	CANONICAL_SPLICE	1	1.0	chr6	33134289	33134289	C	T	200	401	0.5985	criteria provided, multiple submitters, no conflicts
+CV_0407	CV_0407	splice	CANONICAL_SPLICE	1	1.0	chr7	91851215	91851215	C	T	200	401	0.3616	criteria provided, multiple submitters, no conflicts
+CV_0408	CV_0408	splice	CANONICAL_SPLICE	1	1.0	chr8	68084791	68084791	G	T	200	401	0.3516	criteria provided, multiple submitters, no conflicts
+CV_0409	CV_0409	splice	CANONICAL_SPLICE	1	1.0	chr9	134381841	134381841	G	T	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0410	CV_0410	splice	CANONICAL_SPLICE	1	1.0	chr1	68912545	68912545	T	A	200	401	0.5137	criteria provided, multiple submitters, no conflicts
+CV_0411	CV_0411	splice	CANONICAL_SPLICE	1	1.0	chr10	74167796	74167796	C	G	200	401	0.3915	criteria provided, multiple submitters, no conflicts
+CV_0412	CV_0412	splice	CANONICAL_SPLICE	1	1.0	chr11	47369407	47369407	C	T	200	401	0.6459	criteria provided, multiple submitters, no conflicts
+CV_0413	CV_0413	splice	SPLICE_SITE	1	1.0	chr12	103246590	103246590	C	G	200	401	0.5012	criteria provided, multiple submitters, no conflicts
+CV_0414	CV_0414	splice	CANONICAL_SPLICE	1	1.0	chr13	52539170	52539170	C	G	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0415	CV_0415	splice	CANONICAL_SPLICE	1	1.0	chr14	77765031	77765031	C	T	200	401	0.4963	criteria provided, multiple submitters, no conflicts
+CV_0416	CV_0416	splice	CANONICAL_SPLICE	1	1.0	chr15	44914925	44914925	C	T	200	401	0.2993	criteria provided, multiple submitters, no conflicts
+CV_0417	CV_0417	splice	CANONICAL_SPLICE	1	1.0	chr16	8900172	8900172	G	C	200	401	0.409	criteria provided, multiple submitters, no conflicts
+CV_0418	CV_0418	splice	CANONICAL_SPLICE	1	1.0	chr17	18028546	18028546	G	A	200	401	0.5636	criteria provided, multiple submitters, no conflicts
+CV_0419	CV_0419	splice	SPLICE_SITE	1	1.0	chr19	11211025	11211025	A	T	200	401	0.5262	reviewed by expert panel
+CV_0420	CV_0420	splice	CANONICAL_SPLICE	1	1.0	chr2	189860905	189860905	G	A	200	401	0.3292	criteria provided, multiple submitters, no conflicts
+CV_0421	CV_0421	splice	CANONICAL_SPLICE	1	1.0	chr21	44484009	44484009	C	T	200	401	0.591	criteria provided, multiple submitters, no conflicts
+CV_0422	CV_0422	splice	CANONICAL_SPLICE	1	1.0	chr22	51065261	51065261	C	T	200	401	0.6484	criteria provided, multiple submitters, no conflicts
+CV_0423	CV_0423	splice	SPLICE_SITE	1	1.0	chr3	37083822	37083822	G	A	200	401	0.3367	reviewed by expert panel
+CV_0424	CV_0424	splice	CANONICAL_SPLICE	1	1.0	chr4	103556204	103556204	T	C	200	401	0.4314	criteria provided, multiple submitters, no conflicts
+CV_0425	CV_0425	splice	CANONICAL_SPLICE	1	1.0	chr5	60195555	60195555	C	T	200	401	0.3317	criteria provided, multiple submitters, no conflicts
+CV_0426	CV_0426	splice	CANONICAL_SPLICE	1	1.0	chr6	30892129	30892129	A	G	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0427	CV_0427	splice	CANONICAL_SPLICE	1	1.0	chr7	117171169	117171169	G	T	200	401	0.3616	practice guideline
+CV_0428	CV_0428	splice	CANONICAL_SPLICE	1	1.0	chr8	86377699	86377699	G	A	200	401	0.4763	criteria provided, multiple submitters, no conflicts
+CV_0429	CV_0429	splice	CANONICAL_SPLICE	1	1.0	chr9	133376362	133376362	G	C	200	401	0.4813	criteria provided, multiple submitters, no conflicts
+CV_0430	CV_0430	splice	CANONICAL_SPLICE	1	1.0	chr1	46657769	46657769	C	T	200	401	0.5337	criteria provided, multiple submitters, no conflicts
+CV_0431	CV_0431	splice	CANONICAL_SPLICE	1	1.0	chr10	79753126	79753126	C	T	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0432	CV_0432	splice	CANONICAL_SPLICE	1	1.0	chr11	59612847	59612847	C	T	200	401	0.4564	criteria provided, multiple submitters, no conflicts
+CV_0433	CV_0433	splice	CANONICAL_SPLICE	1	1.0	chr12	106821138	106821138	T	C	200	401	0.3167	criteria provided, multiple submitters, no conflicts
+CV_0434	CV_0434	splice	CANONICAL_SPLICE	1	1.0	chr13	48947629	48947629	G	A	200	401	0.2668	criteria provided, multiple submitters, no conflicts
+CV_0435	CV_0435	splice	CANONICAL_SPLICE	1	1.0	chr14	58923419	58923419	G	C	200	401	0.3042	criteria provided, multiple submitters, no conflicts
+CV_0436	CV_0436	splice	CANONICAL_SPLICE	1	1.0	chr15	72638575	72638575	C	G	200	401	0.5387	criteria provided, multiple submitters, no conflicts
+CV_0437	CV_0437	splice	CANONICAL_SPLICE	1	1.0	chr16	57937725	57937725	C	T	200	401	0.611	criteria provided, multiple submitters, no conflicts
+CV_0438	CV_0438	splice	CANONICAL_SPLICE	1	1.0	chr17	41267797	41267797	C	T	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0439	CV_0439	splice	CANONICAL_SPLICE	1	1.0	chr19	11323851	11323851	C	T	200	401	0.6135	criteria provided, multiple submitters, no conflicts
+CV_0440	CV_0440	splice	CANONICAL_SPLICE	1	1.0	chr2	110904413	110904413	C	T	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0441	CV_0441	splice	CANONICAL_SPLICE	1	1.0	chr3	10115047	10115047	G	A	200	401	0.389	criteria provided, multiple submitters, no conflicts
+CV_0442	CV_0442	splice	CANONICAL_SPLICE	1	1.0	chr4	155508663	155508663	C	A	200	401	0.384	criteria provided, multiple submitters, no conflicts
+CV_0443	CV_0443	splice	CANONICAL_SPLICE	1	1.0	chr5	42699925	42699925	G	A	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0444	CV_0444	splice	CANONICAL_SPLICE	1	1.0	chr6	39893421	39893421	C	T	200	401	0.5436	criteria provided, multiple submitters, no conflicts
+CV_0445	CV_0445	splice	CANONICAL_SPLICE	1	1.0	chr7	107344831	107344831	G	A	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0446	CV_0446	splice	CANONICAL_SPLICE	1	1.0	chr8	87638210	87638210	C	T	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0447	CV_0447	splice	CANONICAL_SPLICE	1	1.0	chr9	35075275	35075275	C	G	200	401	0.5062	criteria provided, multiple submitters, no conflicts
+CV_0448	CV_0448	splice	CANONICAL_SPLICE	1	1.0	chr1	216011332	216011332	C	G	200	401	0.3367	criteria provided, multiple submitters, no conflicts
+CV_0449	CV_0449	splice	CANONICAL_SPLICE	1	1.0	chr10	74236931	74236931	C	T	200	401	0.3192	criteria provided, multiple submitters, no conflicts
+CV_0450	CV_0450	splice	CANONICAL_SPLICE	1	1.0	chr11	71146886	71146886	C	G	200	401	0.6259	criteria provided, multiple submitters, no conflicts
+CV_0451	CV_0451	splice	CANONICAL_SPLICE	0	0.0	chr1	39719812	39719812	G	A	200	401	0.4688	criteria provided, multiple submitters, no conflicts
+CV_0452	CV_0452	splice	SPLICE_SITE	0	0.0	chr10	112769464	112769464	C	T	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0453	CV_0453	splice	SPLICE_SITE	0	0.0	chr11	85977117	85977117	G	A	200	401	0.2868	criteria provided, multiple submitters, no conflicts
+CV_0454	CV_0454	splice	SPLICE_SITE	0	0.0	chr12	80661027	80661027	G	A	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0455	CV_0455	splice	SPLICE_SITE	0	0.0	chr13	110859069	110859069	G	C	200	401	0.3915	criteria provided, multiple submitters, no conflicts
+CV_0456	CV_0456	splice	SPLICE_SITE	0	0.0	chr14	94844975	94844975	G	A	200	401	0.5586	criteria provided, multiple submitters, no conflicts
+CV_0457	CV_0457	splice	SPLICE_SITE	0	0.0	chr15	59399869	59399869	G	A	200	401	0.404	criteria provided, multiple submitters, no conflicts
+CV_0458	CV_0458	splice	SPLICE_SITE	0	0.0	chr16	89862434	89862434	T	C	200	401	0.5362	criteria provided, multiple submitters, no conflicts
+CV_0459	CV_0459	splice	CANONICAL_SPLICE	0	0.0	chr17	33269927	33269927	T	C	200	401	0.3292	criteria provided, multiple submitters, no conflicts
+CV_0460	CV_0460	splice	SPLICE_SITE	0	0.0	chr18	71928150	71928150	C	T	200	401	0.3441	criteria provided, multiple submitters, no conflicts
+CV_0461	CV_0461	splice	SPLICE_SITE	0	0.0	chr19	39408360	39408360	A	G	200	401	0.6185	criteria provided, multiple submitters, no conflicts
+CV_0462	CV_0462	splice	SPLICE_SITE	0	0.0	chr2	242149878	242149878	G	A	200	401	0.6484	criteria provided, multiple submitters, no conflicts
+CV_0463	CV_0463	splice	SPLICE_SITE	0	0.0	chr20	3682292	3682292	T	C	200	401	0.5985	criteria provided, multiple submitters, no conflicts
+CV_0464	CV_0464	splice	SPLICE_SITE	0	0.0	chr21	47766650	47766650	G	A	200	401	0.6085	criteria provided, multiple submitters, no conflicts
+CV_0465	CV_0465	splice	SPLICE_SITE	0	0.0	chr22	23653880	23653880	G	A	200	401	0.611	criteria provided, multiple submitters, no conflicts
+CV_0466	CV_0466	splice	SPLICE_SITE	0	0.0	chr3	170789119	170789119	T	A	200	401	0.3067	criteria provided, multiple submitters, no conflicts
+CV_0467	CV_0467	splice	SPLICE_SITE	0	0.0	chr4	76842283	76842283	G	A	200	401	0.4838	criteria provided, multiple submitters, no conflicts
+CV_0468	CV_0468	splice	SPLICE_SITE	0	0.0	chr5	178557107	178557107	T	C	200	401	0.616	criteria provided, multiple submitters, no conflicts
+CV_0469	CV_0469	splice	SPLICE_SITE	0	0.0	chr6	112435273	112435273	A	C	200	401	0.3915	criteria provided, multiple submitters, no conflicts
+CV_0470	CV_0470	splice	SPLICE_SITE	0	0.0	chr7	6022626	6022626	C	T	200	401	0.399	reviewed by expert panel
+CV_0471	CV_0471	splice	SPLICE_SITE	0	0.0	chr8	100493820	100493820	C	T	200	401	0.3865	criteria provided, multiple submitters, no conflicts
+CV_0472	CV_0472	splice	SPLICE_SITE	0	0.0	chr9	103015184	103015184	T	C	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0473	CV_0473	splice	SPLICE_SITE	0	0.0	chrX	153296907	153296907	G	C	200	401	0.5536	reviewed by expert panel
+CV_0474	CV_0474	splice	SPLICE_SITE	0	0.0	chr1	9307017	9307017	C	T	200	401	0.581	criteria provided, multiple submitters, no conflicts
+CV_0475	CV_0475	splice	CANONICAL_SPLICE	0	0.0	chr10	73405409	73405409	G	A	200	401	0.591	criteria provided, multiple submitters, no conflicts
+CV_0476	CV_0476	splice	SPLICE_SITE	0	0.0	chr11	69486591	69486591	T	G	200	401	0.4439	criteria provided, multiple submitters, no conflicts
+CV_0477	CV_0477	splice	SPLICE_SITE	0	0.0	chr12	53819467	53819467	C	T	200	401	0.6135	criteria provided, multiple submitters, no conflicts
+CV_0478	CV_0478	splice	SPLICE_SITE	0	0.0	chr13	31821992	31821992	T	C	200	401	0.3192	criteria provided, multiple submitters, no conflicts
+CV_0479	CV_0479	splice	CANONICAL_SPLICE	0	0.0	chr14	102467693	102467693	C	T	200	401	0.4314	criteria provided, multiple submitters, no conflicts
+CV_0480	CV_0480	splice	SPLICE_SITE	0	0.0	chr15	101169643	101169643	T	C	200	401	0.4314	criteria provided, multiple submitters, no conflicts
+CV_0481	CV_0481	splice	SPLICE_SITE	0	0.0	chr16	89828437	89828437	A	G	200	401	0.4389	criteria provided, multiple submitters, no conflicts
+CV_0482	CV_0482	splice	SPLICE_SITE	0	0.0	chr17	7918177	7918177	G	T	200	401	0.5761	criteria provided, multiple submitters, no conflicts
+CV_0483	CV_0483	splice	SPLICE_SITE	0	0.0	chr18	67817837	67817837	G	A	200	401	0.3042	criteria provided, multiple submitters, no conflicts
+CV_0484	CV_0484	splice	SPLICE_SITE	0	0.0	chr19	10472933	10472933	A	G	200	401	0.6509	criteria provided, multiple submitters, no conflicts
+CV_0485	CV_0485	splice	CANONICAL_SPLICE	0	0.0	chr2	159477634	159477634	G	T	200	401	0.3791	criteria provided, multiple submitters, no conflicts
+CV_0486	CV_0486	splice	SPLICE_SITE	0	0.0	chr20	60856943	60856943	C	T	200	401	0.4788	criteria provided, multiple submitters, no conflicts
+CV_0487	CV_0487	splice	SPLICE_SITE	0	0.0	chr21	46685550	46685550	C	T	200	401	0.586	criteria provided, multiple submitters, no conflicts
+CV_0488	CV_0488	splice	SPLICE_SITE	0	0.0	chr22	31011280	31011280	A	C	200	401	0.5586	criteria provided, multiple submitters, no conflicts
+CV_0489	CV_0489	splice	SPLICE_SITE	0	0.0	chr3	45813993	45813993	G	A	200	401	0.6035	criteria provided, multiple submitters, no conflicts
+CV_0490	CV_0490	splice	SPLICE_SITE	0	0.0	chr4	25127309	25127309	T	C	200	401	0.3616	criteria provided, multiple submitters, no conflicts
+CV_0491	CV_0491	splice	SPLICE_SITE	0	0.0	chr5	110461298	110461298	T	G	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0492	CV_0492	splice	SPLICE_SITE	0	0.0	chr6	70981794	70981794	A	G	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0493	CV_0493	splice	SPLICE_SITE	0	0.0	chr7	147964118	147964118	C	T	200	401	0.419	criteria provided, multiple submitters, no conflicts
+CV_0494	CV_0494	splice	SPLICE_SITE	0	0.0	chr8	120800692	120800692	T	A	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0495	CV_0495	splice	SPLICE_SITE	0	0.0	chr9	114842453	114842453	G	A	200	401	0.3242	criteria provided, multiple submitters, no conflicts
+CV_0496	CV_0496	splice	SPLICE_SITE	0	0.0	chrX	80064802	80064802	C	T	200	401	0.5711	criteria provided, multiple submitters, no conflicts
+CV_0497	CV_0497	splice	SPLICE_SITE	0	0.0	chr1	186055371	186055371	A	G	200	401	0.3741	criteria provided, multiple submitters, no conflicts
+CV_0498	CV_0498	splice	SPLICE_SITE	0	0.0	chr10	90762788	90762788	T	A	200	401	0.4239	criteria provided, multiple submitters, no conflicts
+CV_0499	CV_0499	splice	SPLICE_SITE	0	0.0	chr11	48171536	48171536	A	G	200	401	0.3342	criteria provided, multiple submitters, no conflicts
+CV_0500	CV_0500	splice	SPLICE_SITE	0	0.0	chr12	125621418	125621418	C	G	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0501	CV_0501	splice	SPLICE_SITE	0	0.0	chr13	25466774	25466774	T	C	200	401	0.5062	criteria provided, multiple submitters, no conflicts
+CV_0502	CV_0502	splice	SPLICE_SITE	0	0.0	chr14	23899120	23899120	G	A	200	401	0.5112	criteria provided, multiple submitters, no conflicts
+CV_0503	CV_0503	splice	SPLICE_SITE	0	0.0	chr15	45656996	45656996	G	A	200	401	0.3641	reviewed by expert panel
+CV_0504	CV_0504	splice	SPLICE_SITE	0	0.0	chr16	68771372	68771372	C	T	200	401	0.7132	criteria provided, multiple submitters, no conflicts
+CV_0505	CV_0505	splice	SPLICE_SITE	0	0.0	chr17	42454463	42454463	G	C	200	401	0.581	reviewed by expert panel
+CV_0506	CV_0506	splice	SPLICE_SITE	0	0.0	chr18	34465512	34465512	T	A	200	401	0.3367	criteria provided, multiple submitters, no conflicts
+CV_0507	CV_0507	splice	SPLICE_SITE	0	0.0	chr19	36575645	36575645	G	A	200	401	0.606	criteria provided, multiple submitters, no conflicts
+CV_0508	CV_0508	splice	SPLICE_SITE	0	0.0	chr2	238990484	238990484	C	T	200	401	0.5187	criteria provided, multiple submitters, no conflicts
+CV_0509	CV_0509	splice	SPLICE_SITE	0	0.0	chr20	34095686	34095686	C	G	200	401	0.5885	criteria provided, multiple submitters, no conflicts
+CV_0510	CV_0510	splice	SPLICE_SITE	0	0.0	chr21	46323273	46323273	G	A	200	401	0.6334	criteria provided, multiple submitters, no conflicts
+CV_0511	CV_0511	splice	CANONICAL_SPLICE	0	0.0	chr22	27019197	27019197	G	C	200	401	0.5661	criteria provided, multiple submitters, no conflicts
+CV_0512	CV_0512	splice	SPLICE_SITE	0	0.0	chr3	145838895	145838895	C	T	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0513	CV_0513	splice	SPLICE_SITE	0	0.0	chr4	119736176	119736176	T	C	200	401	0.4638	criteria provided, multiple submitters, no conflicts
+CV_0514	CV_0514	splice	SPLICE_SITE	0	0.0	chr5	112170650	112170650	A	G	200	401	0.3516	criteria provided, multiple submitters, no conflicts
+CV_0515	CV_0515	splice	SPLICE_SITE	0	0.0	chr6	112522893	112522893	A	C	200	401	0.394	criteria provided, multiple submitters, no conflicts
+CV_0516	CV_0516	splice	SPLICE_SITE	0	0.0	chr7	135300818	135300818	G	C	200	401	0.3441	criteria provided, multiple submitters, no conflicts
+CV_0517	CV_0517	splice	SPLICE_SITE	0	0.0	chr8	51571149	51571149	A	C	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0518	CV_0518	splice	SPLICE_SITE	0	0.0	chr9	14824988	14824988	C	T	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0519	CV_0519	splice	SPLICE_SITE	0	0.0	chrX	135115570	135115570	C	T	200	401	0.3317	criteria provided, multiple submitters, no conflicts
+CV_0520	CV_0520	splice	SPLICE_SITE	0	0.0	chr1	27428321	27428321	T	C	200	401	0.6683	criteria provided, multiple submitters, no conflicts
+CV_0521	CV_0521	splice	SPLICE_SITE	0	0.0	chr10	60573753	60573753	G	T	200	401	0.4514	criteria provided, multiple submitters, no conflicts
+CV_0522	CV_0522	splice	SPLICE_SITE	0	0.0	chr11	20676253	20676253	T	C	200	401	0.5112	criteria provided, multiple submitters, no conflicts
+CV_0523	CV_0523	splice	SPLICE_SITE	0	0.0	chr12	52940063	52940063	C	T	200	401	0.5736	criteria provided, multiple submitters, no conflicts
+CV_0524	CV_0524	splice	SPLICE_SITE	0	0.0	chr13	32893207	32893207	T	A	200	401	0.3267	criteria provided, multiple submitters, no conflicts
+CV_0525	CV_0525	splice	SPLICE_SITE	0	0.0	chr14	23895169	23895169	C	T	200	401	0.5761	criteria provided, multiple submitters, no conflicts
+CV_0526	CV_0526	splice	SPLICE_SITE	0	0.0	chr15	28231793	28231793	T	C	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0527	CV_0527	splice	SPLICE_SITE	0	0.0	chr16	88908306	88908306	G	A	200	401	0.6384	criteria provided, multiple submitters, no conflicts
+CV_0528	CV_0528	splice	SPLICE_SITE	0	0.0	chr17	75483502	75483502	C	T	200	401	0.6284	criteria provided, multiple submitters, no conflicts
+CV_0529	CV_0529	splice	SPLICE_SITE	0	0.0	chr18	53252586	53252586	A	G	200	401	0.3566	criteria provided, multiple submitters, no conflicts
+CV_0530	CV_0530	splice	SPLICE_SITE	0	0.0	chr19	3589435	3589435	C	T	200	401	0.5561	criteria provided, multiple submitters, no conflicts
+CV_0531	CV_0531	splice	SPLICE_SITE	0	0.0	chr2	26703883	26703883	G	A	200	401	0.6185	criteria provided, multiple submitters, no conflicts
+CV_0532	CV_0532	splice	SPLICE_SITE	0	0.0	chr20	5924683	5924683	G	A	200	401	0.2843	criteria provided, multiple submitters, no conflicts
+CV_0533	CV_0533	splice	SPLICE_SITE	0	0.0	chr21	36231763	36231763	G	A	200	401	0.4963	reviewed by expert panel
+CV_0534	CV_0534	splice	SPLICE_SITE	0	0.0	chr22	24135882	24135882	C	T	200	401	0.5162	criteria provided, multiple submitters, no conflicts
+CV_0535	CV_0535	splice	SPLICE_SITE	0	0.0	chr3	53856668	53856668	G	A	200	401	0.6234	criteria provided, multiple submitters, no conflicts
+CV_0536	CV_0536	splice	SPLICE_SITE	0	0.0	chr4	1803271	1803271	C	G	200	401	0.6883	criteria provided, multiple submitters, no conflicts
+CV_0537	CV_0537	splice	SPLICE_SITE	0	0.0	chr5	126734365	126734365	C	T	200	401	0.4713	criteria provided, multiple submitters, no conflicts
+CV_0538	CV_0538	splice	SPLICE_SITE	0	0.0	chr6	26091336	26091336	T	C	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0539	CV_0539	splice	SPLICE_SITE	0	0.0	chr7	103389954	103389954	A	G	200	401	0.3416	criteria provided, multiple submitters, no conflicts
+CV_0540	CV_0540	splice	SPLICE_SITE	0	0.0	chr8	119941173	119941173	A	G	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0541	CV_0541	splice	SPLICE_SITE	0	0.0	chr9	432330	432330	C	G	200	401	0.384	criteria provided, multiple submitters, no conflicts
+CV_0542	CV_0542	splice	SPLICE_SITE	0	0.0	chrX	149905063	149905063	G	A	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0543	CV_0543	splice	SPLICE_SITE	0	0.0	chr1	197055925	197055925	T	C	200	401	0.3017	criteria provided, multiple submitters, no conflicts
+CV_0544	CV_0544	splice	SPLICE_SITE	0	0.0	chr10	74773975	74773975	G	A	200	401	0.3242	criteria provided, multiple submitters, no conflicts
+CV_0545	CV_0545	splice	SPLICE_SITE	0	0.0	chr11	64523035	64523035	G	C	200	401	0.5935	criteria provided, multiple submitters, no conflicts
+CV_0546	CV_0546	splice	SPLICE_SITE	0	0.0	chr12	102147142	102147142	G	T	200	401	0.4015	criteria provided, multiple submitters, no conflicts
+CV_0547	CV_0547	splice	SPLICE_SITE	0	0.0	chr13	31821240	31821240	C	T	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0548	CV_0548	splice	SPLICE_SITE	0	0.0	chr14	31349945	31349945	C	T	200	401	0.3666	criteria provided, multiple submitters, no conflicts
+CV_0549	CV_0549	splice	SPLICE_SITE	0	0.0	chr15	27271976	27271976	G	A	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0550	CV_0550	splice	SPLICE_SITE	0	0.0	chr16	89999994	89999994	C	T	200	401	0.5586	criteria provided, multiple submitters, no conflicts
+CV_0551	CV_0551	splice	CANONICAL_SPLICE	0	0.0	chr17	66872845	66872845	C	G	200	401	0.4963	criteria provided, multiple submitters, no conflicts
+CV_0552	CV_0552	splice	SPLICE_SITE	0	0.0	chr18	21511172	21511172	G	C	200	401	0.3741	criteria provided, multiple submitters, no conflicts
+CV_0553	CV_0553	splice	SPLICE_SITE	0	0.0	chr19	36220864	36220864	G	A	200	401	0.611	criteria provided, multiple submitters, no conflicts
+CV_0554	CV_0554	splice	SPLICE_SITE	0	0.0	chr2	25967343	25967343	G	T	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0555	CV_0555	splice	CANONICAL_SPLICE	0	0.0	chr20	34064501	34064501	C	G	200	401	0.4913	criteria provided, multiple submitters, no conflicts
+CV_0556	CV_0556	splice	SPLICE_SITE	0	0.0	chr21	47859993	47859993	C	T	200	401	0.5711	criteria provided, multiple submitters, no conflicts
+CV_0557	CV_0557	splice	SPLICE_SITE	0	0.0	chr22	41537234	41537234	G	T	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0558	CV_0558	splice	SPLICE_SITE	0	0.0	chr3	167745630	167745630	C	A	200	401	0.4439	criteria provided, multiple submitters, no conflicts
+CV_0559	CV_0559	splice	CANONICAL_SPLICE	0	0.0	chr4	15471718	15471718	G	C	200	401	0.4489	criteria provided, multiple submitters, no conflicts
+CV_0560	CV_0560	splice	SPLICE_SITE	0	0.0	chr5	488590	488590	G	A	200	401	0.6933	criteria provided, multiple submitters, no conflicts
+CV_0561	CV_0561	splice	CANONICAL_SPLICE	0	0.0	chr6	15533469	15533469	G	A	200	401	0.5611	criteria provided, multiple submitters, no conflicts
+CV_0562	CV_0562	splice	SPLICE_SITE	0	0.0	chr7	116339121	116339121	G	A	200	401	0.4289	criteria provided, multiple submitters, no conflicts
+CV_0563	CV_0563	splice	SPLICE_SITE	0	0.0	chr8	133150129	133150129	C	T	200	401	0.4539	criteria provided, multiple submitters, no conflicts
+CV_0564	CV_0564	splice	SPLICE_SITE	0	0.0	chr9	433978	433978	A	G	200	401	0.3865	criteria provided, multiple submitters, no conflicts
+CV_0565	CV_0565	splice	SPLICE_SITE	0	0.0	chrX	135122231	135122231	G	A	200	401	0.4439	criteria provided, multiple submitters, no conflicts
+CV_0566	CV_0566	splice	SPLICE_SITE	0	0.0	chr1	237666583	237666583	C	T	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0567	CV_0567	splice	SPLICE_SITE	0	0.0	chr10	115412687	115412687	C	T	200	401	0.4214	criteria provided, multiple submitters, no conflicts
+CV_0568	CV_0568	splice	SPLICE_SITE	0	0.0	chr11	64519062	64519062	T	C	200	401	0.5711	criteria provided, multiple submitters, no conflicts
+CV_0569	CV_0569	splice	SPLICE_SITE	0	0.0	chr12	103246735	103246735	T	A	200	401	0.5212	criteria provided, multiple submitters, no conflicts
+CV_0570	CV_0570	splice	SPLICE_SITE	0	0.0	chr13	32973748	32973748	A	G	200	401	0.3117	reviewed by expert panel
+CV_0571	CV_0571	splice	SPLICE_SITE	0	0.0	chr14	23900794	23900794	G	A	200	401	0.5661	criteria provided, multiple submitters, no conflicts
+CV_0572	CV_0572	splice	SPLICE_SITE	0	0.0	chr15	49044538	49044538	C	G	200	401	0.3965	criteria provided, multiple submitters, no conflicts
+CV_0573	CV_0573	splice	SPLICE_SITE	0	0.0	chr16	75665494	75665494	G	A	200	401	0.5012	criteria provided, multiple submitters, no conflicts
+CV_0574	CV_0574	splice	SPLICE_SITE	0	0.0	chr17	78022378	78022378	C	G	200	401	0.5786	criteria provided, multiple submitters, no conflicts
+CV_0575	CV_0575	splice	SPLICE_SITE	0	0.0	chr18	72186176	72186176	C	A	200	401	0.5786	criteria provided, multiple submitters, no conflicts
+CV_0576	CV_0576	splice	SPLICE_SITE	0	0.0	chr19	7506655	7506655	T	C	200	401	0.5087	criteria provided, multiple submitters, no conflicts
+CV_0577	CV_0577	splice	SPLICE_SITE	0	0.0	chr2	158630593	158630593	G	A	200	401	0.3815	criteria provided, multiple submitters, no conflicts
+CV_0578	CV_0578	splice	SPLICE_SITE	0	0.0	chr20	6096695	6096695	C	T	200	401	0.4713	criteria provided, multiple submitters, no conflicts
+CV_0579	CV_0579	splice	SPLICE_SITE	0	0.0	chr21	47850416	47850416	C	T	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0580	CV_0580	splice	SPLICE_SITE	0	0.0	chr22	30740914	30740914	C	G	200	401	0.5012	criteria provided, multiple submitters, no conflicts
+CV_0581	CV_0581	splice	SPLICE_SITE	0	0.0	chr3	148859174	148859174	A	G	200	401	0.404	criteria provided, multiple submitters, no conflicts
+CV_0582	CV_0582	splice	SPLICE_SITE	0	0.0	chr4	119736607	119736607	C	T	200	401	0.4938	criteria provided, multiple submitters, no conflicts
+CV_0583	CV_0583	splice	SPLICE_SITE	0	0.0	chr5	127616014	127616014	A	G	200	401	0.3192	criteria provided, multiple submitters, no conflicts
+CV_0584	CV_0584	splice	SPLICE_SITE	0	0.0	chr6	24828529	24828529	C	T	200	401	0.4788	criteria provided, multiple submitters, no conflicts
+CV_0585	CV_0585	splice	SPLICE_SITE	0	0.0	chr7	98522893	98522893	C	T	200	401	0.5162	criteria provided, multiple submitters, no conflicts
+CV_0586	CV_0586	splice	SPLICE_SITE	0	0.0	chr8	94794620	94794620	C	T	200	401	0.2918	criteria provided, multiple submitters, no conflicts
+CV_0587	CV_0587	splice	CANONICAL_SPLICE	0	0.0	chr9	139635287	139635287	C	T	200	401	0.6534	criteria provided, multiple submitters, no conflicts
+CV_0588	CV_0588	splice	SPLICE_SITE	0	0.0	chrX	138623355	138623355	A	G	200	401	0.3392	reviewed by expert panel
+CV_0589	CV_0589	splice	SPLICE_SITE	0	0.0	chr1	3747603	3747603	T	C	200	401	0.5237	criteria provided, multiple submitters, no conflicts
+CV_0590	CV_0590	splice	SPLICE_SITE	0	0.0	chr10	75854218	75854218	C	T	200	401	0.4963	criteria provided, multiple submitters, no conflicts
+CV_0591	CV_0591	splice	SPLICE_SITE	0	0.0	chr11	68133035	68133035	T	C	200	401	0.6484	criteria provided, multiple submitters, no conflicts
+CV_0592	CV_0592	splice	SPLICE_SITE	0	0.0	chr12	133220418	133220418	G	A	200	401	0.5761	criteria provided, multiple submitters, no conflicts
+CV_0593	CV_0593	splice	SPLICE_SITE	0	0.0	chr13	32910403	32910403	T	C	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0594	CV_0594	splice	SPLICE_SITE	0	0.0	chr15	66782048	66782048	C	T	200	401	0.4514	criteria provided, multiple submitters, no conflicts
+CV_0595	CV_0595	splice	SPLICE_SITE	0	0.0	chr16	56917953	56917953	T	C	200	401	0.6259	criteria provided, multiple submitters, no conflicts
+CV_0596	CV_0596	splice	SPLICE_SITE	0	0.0	chr17	72338765	72338765	G	A	200	401	0.6135	criteria provided, multiple submitters, no conflicts
+CV_0597	CV_0597	splice	SPLICE_SITE	0	0.0	chr19	42848815	42848815	T	C	200	401	0.6933	criteria provided, multiple submitters, no conflicts
+CV_0598	CV_0598	splice	SPLICE_SITE	0	0.0	chr2	44101538	44101538	C	T	200	401	0.4339	criteria provided, multiple submitters, no conflicts
+CV_0599	CV_0599	splice	CANONICAL_SPLICE	0	0.0	chr20	61588316	61588316	T	C	200	401	0.6509	criteria provided, multiple submitters, no conflicts
+CV_0600	CV_0600	splice	SPLICE_SITE	0	0.0	chr21	47855812	47855812	A	C	200	401	0.5661	criteria provided, multiple submitters, no conflicts
+CV_0601	CV_0601	noncoding	INTRONIC	1	1.0	chr1	216040521	216040521	T	C	200	401	0.3716	criteria provided, multiple submitters, no conflicts
+CV_0602	CV_0602	noncoding	INTRONIC	1	1.0	chr10	79769273	79769273	C	T	200	401	0.5037	criteria provided, multiple submitters, no conflicts
+CV_0603	CV_0603	noncoding	INTRONIC	1	1.0	chr11	108128198	108128198	T	G	200	401	0.3142	criteria provided, multiple submitters, no conflicts
+CV_0604	CV_0604	noncoding	INTRONIC	1	1.0	chr12	977863	977863	C	T	200	401	0.4489	criteria provided, multiple submitters, no conflicts
+CV_0605	CV_0605	noncoding	INTRONIC	1	1.0	chr15	55632800	55632800	A	G	200	401	0.3865	criteria provided, multiple submitters, no conflicts
+CV_0606	CV_0606	noncoding	REGULATORY	1	1.0	chr16	1822657	1822657	C	T	200	401	0.6658	criteria provided, multiple submitters, no conflicts
+CV_0607	CV_0607	noncoding	INTRONIC	1	1.0	chr17	78078341	78078341	T	G	200	401	0.6509	reviewed by expert panel
+CV_0608	CV_0608	noncoding	REGULATORY	1	1.0	chr19	11223944	11223944	G	A	200	401	0.616	criteria provided, multiple submitters, no conflicts
+CV_0609	CV_0609	noncoding	INTRONIC	1	1.0	chr2	47606078	47606078	A	G	200	401	0.2918	criteria provided, multiple submitters, no conflicts
+CV_0610	CV_0610	noncoding	REGULATORY	1	1.0	chr20	21117104	21117104	C	T	200	401	0.3392	criteria provided, multiple submitters, no conflicts
+CV_0611	CV_0611	noncoding	INTRONIC	1	1.0	chr21	34954370	34954370	T	C	200	401	0.3591	criteria provided, multiple submitters, no conflicts
+CV_0612	CV_0612	noncoding	INTRONIC	1	1.0	chr22	21349779	21349779	C	T	200	401	0.606	criteria provided, multiple submitters, no conflicts
+CV_0613	CV_0613	noncoding	INTRONIC	1	1.0	chr3	48921567	48921567	A	C	200	401	0.4564	criteria provided, multiple submitters, no conflicts
+CV_0614	CV_0614	noncoding	REGULATORY	1	1.0	chr5	118788316	118788316	G	A	200	401	0.6509	criteria provided, multiple submitters, no conflicts
+CV_0615	CV_0615	noncoding	INTRONIC	1	1.0	chr6	152643033	152643033	T	C	200	401	0.3541	criteria provided, multiple submitters, no conflicts
+CV_0616	CV_0616	noncoding	INTRONIC	1	1.0	chr7	117251619	117251619	T	A	200	401	0.3441	criteria provided, multiple submitters, no conflicts
+CV_0617	CV_0617	noncoding	REGULATORY	1	1.0	chr9	35657945	35657945	T	C	200	401	0.5436	criteria provided, multiple submitters, no conflicts
+CV_0618	CV_0618	noncoding	INTRONIC	1	1.0	chr1	173797455	173797455	C	A	200	401	0.2993	criteria provided, multiple submitters, no conflicts
+CV_0619	CV_0619	noncoding	REGULATORY	1	1.0	chr10	73550924	73550924	C	T	200	401	0.5985	criteria provided, multiple submitters, no conflicts
+CV_0620	CV_0620	noncoding	INTRONIC	1	1.0	chr11	61719380	61719380	C	T	200	401	0.596	criteria provided, multiple submitters, no conflicts
+CV_0621	CV_0621	noncoding	INTRONIC	1	1.0	chr12	103237568	103237568	C	T	200	401	0.4838	reviewed by expert panel
+CV_0622	CV_0622	noncoding	INTRONIC	1	1.0	chr15	42691681	42691681	A	G	200	401	0.5162	criteria provided, multiple submitters, no conflicts
+CV_0623	CV_0623	noncoding	INTRONIC	1	1.0	chr16	2333457	2333457	G	A	200	401	0.6484	criteria provided, multiple submitters, no conflicts
+CV_0624	CV_0624	noncoding	REGULATORY	1	1.0	chr17	3563518	3563518	G	A	200	401	0.6185	criteria provided, multiple submitters, no conflicts
+CV_0625	CV_0625	noncoding	REGULATORY	1	1.0	chr2	122288468	122288468	C	T	200	401	0.4663	criteria provided, multiple submitters, no conflicts
+CV_0626	CV_0626	noncoding	INTRONIC	1	1.0	chr5	147484503	147484503	G	A	200	401	0.404	criteria provided, multiple submitters, no conflicts
+CV_0627	CV_0627	noncoding	INTRONIC	1	1.0	chr6	32006858	32006858	C	G	200	401	0.606	criteria provided, multiple submitters, no conflicts
+CV_0628	CV_0628	noncoding	REGULATORY	1	1.0	chr9	21974860	21974860	C	A	200	401	0.7007	criteria provided, multiple submitters, no conflicts
+CV_0629	CV_0629	noncoding	INTRONIC	1	1.0	chr1	156104586	156104586	A	G	200	401	0.5935	criteria provided, multiple submitters, no conflicts
+CV_0630	CV_0630	noncoding	INTRONIC	1	1.0	chr11	47364709	47364709	C	T	200	401	0.616	criteria provided, multiple submitters, no conflicts
+CV_0631	CV_0631	noncoding	INTRONIC	1	1.0	chr15	42682142	42682142	G	A	200	401	0.5062	criteria provided, multiple submitters, no conflicts
+CV_0632	CV_0632	noncoding	REGULATORY	1	1.0	chr16	56903992	56903992	G	A	200	401	0.6434	criteria provided, multiple submitters, no conflicts
+CV_0633	CV_0633	noncoding	INTRONIC	1	1.0	chr17	41256984	41256984	A	C	200	401	0.3466	criteria provided, multiple submitters, no conflicts
+CV_0634	CV_0634	noncoding	INTRONIC	1	1.0	chr2	98354447	98354447	G	A	200	401	0.6085	criteria provided, multiple submitters, no conflicts
+CV_0635	CV_0635	noncoding	5PRIME_UTR	1	1.0	chr5	52404459	52404459	A	C	200	401	0.3017	criteria provided, multiple submitters, no conflicts
+CV_0636	CV_0636	noncoding	INTRONIC	1	1.0	chr6	49419437	49419437	T	C	200	401	0.3566	criteria provided, multiple submitters, no conflicts
+CV_0637	CV_0637	noncoding	REGULATORY	1	1.0	chr9	35658011	35658011	G	A	200	401	0.5087	criteria provided, multiple submitters, no conflicts
+CV_0638	CV_0638	noncoding	INTRONIC	1	1.0	chr1	46655129	46655129	C	A	200	401	0.5686	criteria provided, multiple submitters, no conflicts
+CV_0639	CV_0639	noncoding	INTRONIC	1	1.0	chr11	5248050	5248050	C	T	200	401	0.5287	criteria provided, multiple submitters, no conflicts
+CV_0640	CV_0640	noncoding	INTRONIC	1	1.0	chr17	78082266	78082266	T	G	200	401	0.6708	reviewed by expert panel
+CV_0641	CV_0641	noncoding	INTRONIC	1	1.0	chr2	71776479	71776479	G	A	200	401	0.5561	criteria provided, multiple submitters, no conflicts
+CV_0642	CV_0642	noncoding	INTRONIC	1	1.0	chr5	138283171	138283171	C	T	200	401	0.616	criteria provided, multiple submitters, no conflicts
+CV_0643	CV_0643	noncoding	INTRONIC	1	1.0	chr6	123957870	123957870	T	C	200	401	0.414	criteria provided, multiple submitters, no conflicts
+CV_0644	CV_0644	noncoding	INTRONIC	1	1.0	chr9	137686903	137686903	T	G	200	401	0.5835	criteria provided, multiple submitters, no conflicts
+CV_0645	CV_0645	noncoding	INTRONIC	1	1.0	chr1	156843392	156843392	T	A	200	401	0.5486	criteria provided, multiple submitters, no conflicts
+CV_0646	CV_0646	noncoding	5PRIME_UTR	1	1.0	chr11	5248301	5248301	T	G	200	401	0.5312	criteria provided, multiple submitters, no conflicts
+CV_0647	CV_0647	noncoding	INTRONIC	1	1.0	chr17	37829913	37829913	C	T	200	401	0.6359	criteria provided, multiple submitters, no conflicts
+CV_0648	CV_0648	noncoding	REGULATORY	1	1.0	chr2	31805954	31805954	G	A	200	401	0.7132	criteria provided, multiple submitters, no conflicts
+CV_0649	CV_0649	noncoding	INTRONIC	1	1.0	chr6	56485462	56485462	G	A	200	401	0.404	criteria provided, multiple submitters, no conflicts
+CV_0650	CV_0650	noncoding	REGULATORY	1	1.0	chr9	136220806	136220806	A	C	200	401	0.5536	criteria provided, multiple submitters, no conflicts
+CV_0651	CV_0651	noncoding	INTRONIC	1	1.0	chr1	94476951	94476951	A	G	200	401	0.5985	criteria provided, multiple submitters, no conflicts
+CV_0652	CV_0652	noncoding	INTRONIC	1	1.0	chr11	17418602	17418602	C	T	200	401	0.6334	criteria provided, multiple submitters, no conflicts
+CV_0653	CV_0653	noncoding	INTRONIC	1	1.0	chr2	31754486	31754486	C	T	200	401	0.4589	criteria provided, multiple submitters, no conflicts
+CV_0654	CV_0654	noncoding	INTRONIC	1	1.0	chr11	61719316	61719316	G	A	200	401	0.601	criteria provided, multiple submitters, no conflicts
+CV_0655	CV_0655	noncoding	REGULATORY	1	1.0	chr2	31805871	31805871	C	G	200	401	0.6883	criteria provided, multiple submitters, no conflicts
+CV_0656	CV_0656	noncoding	INTRONIC	1	1.0	chr2	228560811	228560811	T	C	200	401	0.4115	criteria provided, multiple submitters, no conflicts
+CV_0657	CV_0657	noncoding	INTRONIC	1	1.0	chr2	31754396	31754396	G	A	200	401	0.4239	criteria provided, multiple submitters, no conflicts
+CV_0658	CV_0658	noncoding	INTRONIC	1	1.0	chr2	31758741	31758741	T	C	200	401	0.4863	criteria provided, multiple submitters, no conflicts
+CV_0659	CV_0659	noncoding	REGULATORY	0	0.0	chr1	229569804	229569804	G	A	200	401	0.6883	criteria provided, multiple submitters, no conflicts
+CV_0660	CV_0660	noncoding	REGULATORY	0	0.0	chr10	89623167	89623167	C	G	200	401	0.7282	criteria provided, multiple submitters, no conflicts
+CV_0661	CV_0661	noncoding	INTRONIC	0	0.0	chr12	103249164	103249164	C	T	200	401	0.4364	criteria provided, multiple submitters, no conflicts
+CV_0662	CV_0662	noncoding	INTRONIC	0	0.0	chr13	32942715	32942715	C	T	200	401	0.3317	reviewed by expert panel
+CV_0663	CV_0663	noncoding	3PRIME_UTR	0	0.0	chr15	45653367	45653367	G	A	200	401	0.2843	reviewed by expert panel
+CV_0664	CV_0664	noncoding	3PRIME_UTR	0	0.0	chr16	68869237	68869237	T	C	200	401	0.3342	reviewed by expert panel
+CV_0665	CV_0665	noncoding	REGULATORY	0	0.0	chr17	7919170	7919170	C	T	200	401	0.6808	criteria provided, multiple submitters, no conflicts
+CV_0666	CV_0666	noncoding	3PRIME_UTR	0	0.0	chr19	4090588	4090588	G	A	200	401	0.6933	criteria provided, multiple submitters, no conflicts
+CV_0667	CV_0667	noncoding	INTRONIC	0	0.0	chr2	47672475	47672475	T	A	200	401	0.2943	reviewed by expert panel
+CV_0668	CV_0668	noncoding	REGULATORY	0	0.0	chr21	36420875	36420875	G	A	200	401	0.4813	criteria provided, multiple submitters, no conflicts
+CV_0669	CV_0669	noncoding	REGULATORY	0	0.0	chr22	19712094	19712094	C	T	200	401	0.6883	criteria provided, multiple submitters, no conflicts
+CV_0670	CV_0670	noncoding	INTRONIC	0	0.0	chr3	37074668	37074668	A	G	200	401	0.4738	reviewed by expert panel
+CV_0671	CV_0671	noncoding	REGULATORY	0	0.0	chr7	6048973	6048973	C	A	200	401	0.6484	reviewed by expert panel
+CV_0672	CV_0672	noncoding	INTRONIC	0	0.0	chrX	138613086	138613086	A	G	200	401	0.3616	reviewed by expert panel
+CV_0673	CV_0673	noncoding	REGULATORY	0	0.0	chr12	103310979	103310979	T	G	200	401	0.611	criteria provided, multiple submitters, no conflicts
+CV_0674	CV_0674	noncoding	INTRONIC	0	0.0	chr13	32905272	32905272	C	T	200	401	0.4314	reviewed by expert panel
+CV_0675	CV_0675	noncoding	3PRIME_UTR	0	0.0	chr15	45653707	45653707	T	C	200	401	0.2768	reviewed by expert panel
+CV_0676	CV_0676	noncoding	3PRIME_UTR	0	0.0	chr16	68868578	68868578	T	G	200	401	0.4414	reviewed by expert panel
+CV_0677	CV_0677	noncoding	INTRONIC	0	0.0	chr17	41260808	41260808	A	G	200	401	0.5137	reviewed by expert panel
+CV_0678	CV_0678	noncoding	INTRONIC	0	0.0	chr2	47666838	47666838	T	C	200	401	0.4364	reviewed by expert panel
+CV_0679	CV_0679	noncoding	REGULATORY	0	0.0	chr21	36260953	36260953	G	A	200	401	0.616	reviewed by expert panel
+CV_0680	CV_0680	noncoding	INTRONIC	0	0.0	chr3	37078506	37078506	A	G	200	401	0.394	reviewed by expert panel
+CV_0681	CV_0681	noncoding	REGULATORY	0	0.0	chr7	6035507	6035507	C	T	200	401	0.4514	reviewed by expert panel
+CV_0682	CV_0682	noncoding	REGULATORY	0	0.0	chrX	152959078	152959078	G	A	200	401	0.5935	reviewed by expert panel
+CV_0683	CV_0683	noncoding	REGULATORY	0	0.0	chr13	32955789	32955789	G	T	200	401	0.4913	reviewed by expert panel
+CV_0684	CV_0684	noncoding	3PRIME_UTR	0	0.0	chr15	45654280	45654280	G	C	200	401	0.4314	reviewed by expert panel
+CV_0685	CV_0685	noncoding	3PRIME_UTR	0	0.0	chr16	68867456	68867456	C	T	200	401	0.4589	criteria provided, multiple submitters, no conflicts
+CV_0686	CV_0686	noncoding	INTRONIC	0	0.0	chr17	41203676	41203676	C	T	200	401	0.4688	reviewed by expert panel
+CV_0687	CV_0687	noncoding	REGULATORY	0	0.0	chr2	47630213	47630213	T	C	200	401	0.6334	reviewed by expert panel
+CV_0688	CV_0688	noncoding	3PRIME_UTR	0	0.0	chr21	36161958	36161958	A	G	200	401	0.3791	reviewed by expert panel
+CV_0689	CV_0689	noncoding	5PRIME_UTR	0	0.0	chr3	128780351	128780351	C	T	200	401	0.6309	reviewed by expert panel
+CV_0690	CV_0690	noncoding	INTRONIC	0	0.0	chr13	32898864	32898864	A	G	200	401	0.4663	reviewed by expert panel
+CV_0691	CV_0691	noncoding	INTRONIC	0	0.0	chr15	89871499	89871499	T	C	200	401	0.4963	criteria provided, multiple submitters, no conflicts
+CV_0692	CV_0692	noncoding	REGULATORY	0	0.0	chr16	68771248	68771248	C	G	200	401	0.7282	criteria provided, multiple submitters, no conflicts
+CV_0693	CV_0693	noncoding	INTRONIC	0	0.0	chr17	41261233	41261233	C	T	200	401	0.4364	reviewed by expert panel
+CV_0694	CV_0694	noncoding	INTRONIC	0	0.0	chr2	47704027	47704027	G	C	200	401	0.3491	reviewed by expert panel
+CV_0695	CV_0695	noncoding	REGULATORY	0	0.0	chr21	36164311	36164311	C	G	200	401	0.7631	reviewed by expert panel
+CV_0696	CV_0696	noncoding	INTRONIC	0	0.0	chr3	37072627	37072627	A	C	200	401	0.3716	reviewed by expert panel
+CV_0697	CV_0697	noncoding	INTRONIC	0	0.0	chr13	32934658	32934658	G	A	200	401	0.5037	reviewed by expert panel
+CV_0698	CV_0698	noncoding	3PRIME_UTR	0	0.0	chr15	45653460	45653460	C	T	200	401	0.2868	reviewed by expert panel
+CV_0699	CV_0699	noncoding	3PRIME_UTR	0	0.0	chr16	68869064	68869064	G	C	200	401	0.389	reviewed by expert panel
+CV_0700	CV_0700	noncoding	INTRONIC	0	0.0	chr17	41205008	41205008	C	T	200	401	0.4963	reviewed by expert panel
+CV_0701	CV_0701	noncoding	REGULATORY	0	0.0	chr2	47630639	47630639	T	C	200	401	0.6559	reviewed by expert panel
+CV_0702	CV_0702	noncoding	3PRIME_UTR	0	0.0	chr21	36161052	36161052	T	C	200	401	0.3042	reviewed by expert panel
+CV_0703	CV_0703	noncoding	REGULATORY	0	0.0	chr3	128781154	128781154	C	T	200	401	0.606	reviewed by expert panel
+CV_0704	CV_0704	noncoding	INTRONIC	0	0.0	chr13	32903927	32903927	T	A	200	401	0.2993	reviewed by expert panel
+CV_0705	CV_0705	noncoding	3PRIME_UTR	0	0.0	chr16	68867812	68867812	A	T	200	401	0.4165	reviewed by expert panel
+CV_0706	CV_0706	noncoding	INTRONIC	0	0.0	chr17	41226033	41226033	T	G	200	401	0.4314	reviewed by expert panel
+CV_0707	CV_0707	noncoding	INTRONIC	0	0.0	chr2	47663845	47663845	G	A	200	401	0.419	reviewed by expert panel
+CV_0708	CV_0708	noncoding	REGULATORY	0	0.0	chr21	36421540	36421540	C	A	200	401	0.4389	reviewed by expert panel
+CV_0709	CV_0709	noncoding	INTRONIC	0	0.0	chr3	37083505	37083505	C	T	200	401	0.419	reviewed by expert panel
+CV_0710	CV_0710	noncoding	INTRONIC	0	0.0	chr13	32944056	32944056	G	T	200	401	0.4214	reviewed by expert panel
+CV_0711	CV_0711	noncoding	INTRONIC	0	0.0	chr17	41248561	41248561	C	G	200	401	0.419	reviewed by expert panel
+CV_0712	CV_0712	noncoding	INTRONIC	0	0.0	chr2	47654844	47654844	G	T	200	401	0.4514	reviewed by expert panel
+CV_0713	CV_0713	noncoding	REGULATORY	0	0.0	chr21	36163294	36163294	G	T	200	401	0.4015	reviewed by expert panel
+CV_0714	CV_0714	noncoding	INTRONIC	0	0.0	chr13	32920651	32920651	C	T	200	401	0.3042	reviewed by expert panel
+CV_0715	CV_0715	noncoding	INTRONIC	0	0.0	chr17	41208216	41208216	A	C	200	401	0.414	reviewed by expert panel
+CV_0716	CV_0716	noncoding	INTRONIC	0	0.0	chr2	48018656	48018656	T	C	200	401	0.404	reviewed by expert panel
+CV_0717	CV_0717	noncoding	3PRIME_UTR	0	0.0	chr21	36163948	36163948	A	G	200	401	0.3441	reviewed by expert panel
+CV_0718	CV_0718	noncoding	INTRONIC	0	0.0	chr13	32966080	32966080	T	C	200	401	0.2818	reviewed by expert panel
+CV_0719	CV_0719	noncoding	INTRONIC	0	0.0	chr17	41216344	41216344	G	A	200	401	0.3791	reviewed by expert panel
+CV_0720	CV_0720	noncoding	INTRONIC	0	0.0	chr2	47692281	47692281	C	T	200	401	0.3741	reviewed by expert panel
+CV_0721	CV_0721	noncoding	3PRIME_UTR	0	0.0	chr21	36163819	36163819	T	A	200	401	0.3192	reviewed by expert panel
+CV_0722	CV_0722	noncoding	INTRONIC	0	0.0	chr13	32902777	32902777	G	A	200	401	0.3167	reviewed by expert panel
+CV_0723	CV_0723	noncoding	REGULATORY	0	0.0	chr17	41277996	41277996	T	C	200	401	0.4888	reviewed by expert panel
+CV_0724	CV_0724	noncoding	REGULATORY	0	0.0	chr2	71693805	71693805	T	C	200	401	0.7506	criteria provided, multiple submitters, no conflicts
+CV_0725	CV_0725	noncoding	3PRIME_UTR	0	0.0	chr21	36163873	36163873	A	G	200	401	0.3267	reviewed by expert panel
+CV_0726	CV_0726	noncoding	INTRONIC	0	0.0	chr13	32939286	32939286	T	G	200	401	0.399	reviewed by expert panel
+CV_0727	CV_0727	noncoding	INTRONIC	0	0.0	chr17	41218237	41218237	T	C	200	401	0.3915	reviewed by expert panel
+CV_0728	CV_0728	noncoding	INTRONIC	0	0.0	chr2	47665697	47665697	T	G	200	401	0.3466	reviewed by expert panel
+CV_0729	CV_0729	noncoding	3PRIME_UTR	0	0.0	chr21	36160858	36160858	T	C	200	401	0.2893	reviewed by expert panel
+CV_0730	CV_0730	noncoding	REGULATORY	0	0.0	chr13	32898238	32898238	G	A	200	401	0.3541	reviewed by expert panel
+CV_0731	CV_0731	noncoding	INTRONIC	0	0.0	chr17	41205721	41205721	G	A	200	401	0.5436	reviewed by expert panel
+CV_0732	CV_0732	noncoding	INTRONIC	0	0.0	chr2	48019485	48019485	T	C	200	401	0.4115	reviewed by expert panel
+CV_0733	CV_0733	noncoding	REGULATORY	0	0.0	chr21	36163420	36163420	G	A	200	401	0.3666	reviewed by expert panel
+CV_0734	CV_0734	noncoding	INTRONIC	0	0.0	chr13	32935641	32935641	G	A	200	401	0.414	reviewed by expert panel
+CV_0735	CV_0735	noncoding	INTRONIC	0	0.0	chr17	41270355	41270355	T	C	200	401	0.4539	reviewed by expert panel
+CV_0736	CV_0736	noncoding	REGULATORY	0	0.0	chr21	36165041	36165041	T	C	200	401	0.6434	criteria provided, multiple submitters, no conflicts
+CV_0737	CV_0737	noncoding	REGULATORY	0	0.0	chr13	32965651	32965651	T	C	200	401	0.4963	reviewed by expert panel
+CV_0738	CV_0738	noncoding	INTRONIC	0	0.0	chr17	41212064	41212064	A	G	200	401	0.4938	reviewed by expert panel
+CV_0739	CV_0739	noncoding	REGULATORY	0	0.0	chr21	36164405	36164405	G	T	200	401	0.7781	criteria provided, multiple submitters, no conflicts
+CV_0740	CV_0740	noncoding	INTRONIC	0	0.0	chr13	32902080	32902080	T	C	200	401	0.399	reviewed by expert panel
+CV_0741	CV_0741	noncoding	INTRONIC	0	0.0	chr17	41239628	41239628	A	G	200	401	0.4838	reviewed by expert panel
+CV_0742	CV_0742	noncoding	3PRIME_UTR	0	0.0	chr21	36162966	36162966	C	T	200	401	0.4539	reviewed by expert panel
+CV_0743	CV_0743	noncoding	INTRONIC	0	0.0	chr13	32928202	32928202	A	G	200	401	0.3691	reviewed by expert panel
+CV_0744	CV_0744	noncoding	INTRONIC	0	0.0	chr17	41242398	41242398	T	C	200	401	0.4688	reviewed by expert panel
+CV_0745	CV_0745	noncoding	INTRONIC	0	0.0	chr21	36193871	36193871	T	C	200	401	0.4613	criteria provided, multiple submitters, no conflicts
+CV_0746	CV_0746	noncoding	INTRONIC	0	0.0	chr13	32951115	32951115	C	T	200	401	0.3641	reviewed by expert panel
+CV_0747	CV_0747	noncoding	INTRONIC	0	0.0	chr17	41239980	41239980	T	C	200	401	0.4738	reviewed by expert panel
+CV_0748	CV_0748	noncoding	REGULATORY	0	0.0	chr21	36421116	36421116	T	C	200	401	0.4439	criteria provided, multiple submitters, no conflicts
+CV_0749	CV_0749	noncoding	INTRONIC	0	0.0	chr13	32902394	32902394	T	C	200	401	0.399	reviewed by expert panel
+CV_0750	CV_0750	noncoding	INTRONIC	0	0.0	chr17	41250441	41250441	T	C	200	401	0.4389	reviewed by expert panel
+CV_0751	CV_0751	noncoding	REGULATORY	0	0.0	chr21	36163513	36163513	T	C	200	401	0.3267	reviewed by expert panel
+CV_0752	CV_0752	noncoding	REGULATORY	0	0.0	chr13	32894944	32894944	G	A	200	401	0.3416	reviewed by expert panel
+CV_0753	CV_0753	noncoding	INTRONIC	0	0.0	chr17	41216933	41216933	T	C	200	401	0.4638	reviewed by expert panel
+CV_0754	CV_0754	noncoding	REGULATORY	0	0.0	chr21	36421036	36421036	T	C	200	401	0.4389	criteria provided, multiple submitters, no conflicts
+CV_0755	CV_0755	noncoding	INTRONIC	0	0.0	chr13	32899606	32899606	C	T	200	401	0.3516	reviewed by expert panel
+CV_0756	CV_0756	noncoding	INTRONIC	0	0.0	chr17	41265173	41265173	T	G	200	401	0.4489	reviewed by expert panel
+CV_0757	CV_0757	noncoding	REGULATORY	0	0.0	chr21	36206521	36206521	G	A	200	401	0.5237	criteria provided, multiple submitters, no conflicts
+CV_0758	CV_0758	noncoding	INTRONIC	0	0.0	chr13	32916362	32916362	A	G	200	401	0.4464	reviewed by expert panel
+CV_0759	CV_0759	noncoding	INTRONIC	0	0.0	chr17	41269743	41269743	T	C	200	401	0.4264	reviewed by expert panel
+CV_0760	CV_0760	noncoding	REGULATORY	0	0.0	chr21	36421331	36421331	T	C	200	401	0.4738	criteria provided, multiple submitters, no conflicts
+CV_0761	CV_0761	noncoding	INTRONIC	0	0.0	chr13	32935010	32935010	C	T	200	401	0.4264	reviewed by expert panel
+CV_0762	CV_0762	noncoding	INTRONIC	0	0.0	chr17	41222723	41222723	T	C	200	401	0.3092	reviewed by expert panel
+CV_0763	CV_0763	noncoding	3PRIME_UTR	0	0.0	chr21	36161664	36161664	T	G	200	401	0.4015	reviewed by expert panel
+CV_0764	CV_0764	noncoding	3PRIME_UTR	0	0.0	chr13	32973762	32973762	C	A	200	401	0.3192	reviewed by expert panel
+CV_0765	CV_0765	noncoding	INTRONIC	0	0.0	chr17	41211368	41211368	C	A	200	401	0.4963	reviewed by expert panel
+CV_0766	CV_0766	noncoding	INTRONIC	0	0.0	chr13	32940279	32940279	G	A	200	401	0.2643	reviewed by expert panel
+CV_0767	CV_0767	noncoding	INTRONIC	0	0.0	chr17	41208305	41208305	C	T	200	401	0.4613	reviewed by expert panel
+CV_0768	CV_0768	noncoding	INTRONIC	0	0.0	chr13	32946420	32946420	A	G	200	401	0.3766	reviewed by expert panel
+CV_0769	CV_0769	noncoding	INTRONIC	0	0.0	chr17	41211224	41211224	C	T	200	401	0.4813	reviewed by expert panel
+CV_0770	CV_0770	noncoding	INTRONIC	0	0.0	chr13	32905915	32905915	T	C	200	401	0.2818	reviewed by expert panel
+CV_0771	CV_0771	noncoding	INTRONIC	0	0.0	chr17	41209578	41209578	T	C	200	401	0.5212	reviewed by expert panel
+CV_0772	CV_0772	noncoding	INTRONIC	0	0.0	chr13	32916789	32916789	A	G	200	401	0.404	reviewed by expert panel
+CV_0773	CV_0773	noncoding	INTRONIC	0	0.0	chr17	41218333	41218333	G	A	200	401	0.404	reviewed by expert panel
+CV_0774	CV_0774	noncoding	INTRONIC	0	0.0	chr13	32968283	32968283	G	A	200	401	0.3317	reviewed by expert panel
+CV_0775	CV_0775	noncoding	INTRONIC	0	0.0	chr17	41218467	41218467	C	T	200	401	0.4564	reviewed by expert panel
+CV_0776	CV_0776	noncoding	INTRONIC	0	0.0	chr13	32938613	32938613	T	G	200	401	0.3641	reviewed by expert panel
+CV_0777	CV_0777	noncoding	INTRONIC	0	0.0	chr17	41261105	41261105	G	C	200	401	0.4788	reviewed by expert panel
+CV_0778	CV_0778	noncoding	INTRONIC	0	0.0	chr13	32931629	32931629	G	A	200	401	0.3342	reviewed by expert panel
+CV_0779	CV_0779	noncoding	INTRONIC	0	0.0	chr17	41225839	41225839	T	C	200	401	0.4264	reviewed by expert panel
+CV_0780	CV_0780	noncoding	INTRONIC	0	0.0	chr13	32967466	32967466	A	G	200	401	0.3142	reviewed by expert panel
+CV_0781	CV_0781	noncoding	INTRONIC	0	0.0	chr17	41270666	41270666	C	A	200	401	0.4788	reviewed by expert panel
+CV_0782	CV_0782	noncoding	INTRONIC	0	0.0	chr13	32952446	32952446	G	C	200	401	0.3541	reviewed by expert panel
+CV_0783	CV_0783	noncoding	INTRONIC	0	0.0	chr17	41219360	41219360	C	T	200	401	0.4663	reviewed by expert panel
+CV_0784	CV_0784	noncoding	INTRONIC	0	0.0	chr13	32925475	32925475	T	C	200	401	0.4688	reviewed by expert panel
+CV_0785	CV_0785	noncoding	INTRONIC	0	0.0	chr17	41216206	41216206	T	C	200	401	0.3791	reviewed by expert panel
+CV_0786	CV_0786	noncoding	INTRONIC	0	0.0	chr13	32924969	32924969	C	T	200	401	0.4539	reviewed by expert panel
+CV_0787	CV_0787	noncoding	INTRONIC	0	0.0	chr17	41263845	41263845	A	C	200	401	0.4339	reviewed by expert panel
+CV_0788	CV_0788	noncoding	INTRONIC	0	0.0	chr13	32909860	32909860	T	C	200	401	0.2569	reviewed by expert panel
+CV_0789	CV_0789	noncoding	REGULATORY	0	0.0	chr17	41276758	41276758	C	T	200	401	0.5212	reviewed by expert panel
+CV_0790	CV_0790	noncoding	INTRONIC	0	0.0	chr13	32940522	32940522	T	C	200	401	0.3317	reviewed by expert panel
+CV_0791	CV_0791	noncoding	INTRONIC	0	0.0	chr17	41210394	41210394	A	C	200	401	0.4264	reviewed by expert panel
+CV_0792	CV_0792	noncoding	INTRONIC	0	0.0	chr13	32896289	32896289	C	T	200	401	0.404	reviewed by expert panel
+CV_0793	CV_0793	noncoding	INTRONIC	0	0.0	chr17	41205632	41205632	C	T	200	401	0.5387	reviewed by expert panel
+CV_0794	CV_0794	noncoding	INTRONIC	0	0.0	chr13	32947854	32947854	C	G	200	401	0.5387	reviewed by expert panel
+CV_0795	CV_0795	noncoding	INTRONIC	0	0.0	chr17	41258148	41258148	A	G	200	401	0.4214	reviewed by expert panel
+CV_0796	CV_0796	noncoding	INTRONIC	0	0.0	chr13	32922136	32922136	C	T	200	401	0.3217	reviewed by expert panel
+CV_0797	CV_0797	noncoding	INTRONIC	0	0.0	chr17	41198270	41198270	G	A	200	401	0.4938	reviewed by expert panel
+CV_0798	CV_0798	noncoding	INTRONIC	0	0.0	chr13	32926944	32926944	A	G	200	401	0.3541	reviewed by expert panel
+CV_0799	CV_0799	noncoding	REGULATORY	0	0.0	chr17	8191938	8191938	C	T	200	401	0.611	criteria provided, multiple submitters, no conflicts
+CV_0800	CV_0800	noncoding	INTRONIC	0	0.0	chr13	32926654	32926654	T	G	200	401	0.3342	reviewed by expert panel
+CV_0801	CV_0801	noncoding	INTRONIC	0	0.0	chr17	41208467	41208467	A	G	200	401	0.5262	reviewed by expert panel
+CV_0802	CV_0802	noncoding	INTRONIC	0	0.0	chr13	32896846	32896846	G	A	200	401	0.4264	reviewed by expert panel
+CV_0803	CV_0803	noncoding	INTRONIC	0	0.0	chr17	41206056	41206056	T	C	200	401	0.4165	reviewed by expert panel
+CV_0804	CV_0804	noncoding	INTRONIC	0	0.0	chr13	32949667	32949667	C	G	200	401	0.4289	reviewed by expert panel
+CV_0805	CV_0805	noncoding	INTRONIC	0	0.0	chr17	41214620	41214620	T	A	200	401	0.419	reviewed by expert panel
+CV_0806	CV_0806	noncoding	INTRONIC	0	0.0	chr13	32919768	32919768	A	T	200	401	0.2818	reviewed by expert panel
+CV_0807	CV_0807	noncoding	INTRONIC	0	0.0	chr17	41255102	41255102	A	G	200	401	0.4988	reviewed by expert panel
+CV_0808	CV_0808	noncoding	INTRONIC	0	0.0	chr13	32943749	32943749	C	A	200	401	0.4663	reviewed by expert panel

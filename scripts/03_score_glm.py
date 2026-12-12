@@ -35,19 +35,26 @@ ap.add_argument("--K", type=int, default=32)
 ap.add_argument("--elements", nargs="*", default=PRIMARY_ELEMENTS)
 ap.add_argument("--batch", type=int, default=64)
 ap.add_argument("--fp16", action="store_true")
+ap.add_argument("--half-width", type=int, default=None,
+                help="Override fixed half-width w (e.g. --half-width 5 to match 6-mer tokenisers, "
+                     "or --half-width 0 for mono-only core ablation).")
+ap.add_argument("--out-tag", default=None,
+                help="Optional subdirectory name under results/deltas/ instead of --model.")
 ap.add_argument("--device", default="cuda")
 ap.add_argument("--seed", type=int, default=2026)
 a = ap.parse_args()
 
 seqs = read_fasta(ROOT / "data" / "elements.fa")
-out = ROOT / "results" / "deltas" / a.model
-out.mkdir(parents=True, exist_ok=True)
 scorer = load_scorer(a.model, device=a.device, batch_size=a.batch, fp16=a.fp16)
+default_w = getattr(scorer, "required_half_width", 2)
+w = default_w if a.half_width is None else a.half_width
+tag = a.out_tag or (a.model if a.half_width is None else f"{a.model}_w{w}")
+out = ROOT / "results" / "deltas" / tag
+out.mkdir(parents=True, exist_ok=True)
 # The window the shuffle holds fixed is a property of the tokeniser, not a free
 # choice, so record it: a k-mer model needs a wider one and the two are then not
-# directly comparable across models.
-print(f"model={a.model} kind={scorer.kind} K={a.K} "
-      f"fixed_half_width={getattr(scorer, 'required_half_width', 2)}", flush=True)
+# directly comparable across models unless matched via --half-width.
+print(f"model={a.model} tag={tag} kind={scorer.kind} K={a.K} fixed_half_width={w}", flush=True)
 
 log = open(out / "timing.tsv", "a")
 for n, el in enumerate(a.elements):
@@ -57,8 +64,8 @@ for n, el in enumerate(a.elements):
         continue
     print(f"[{n + 1}/{len(a.elements)}] {el} (L={len(seqs[el])}) ...", flush=True)
     t0 = time.time()
-    D = element_deltas(scorer, seqs[el], a.K, seed=a.seed + n)
+    D = element_deltas(scorer, seqs[el], a.K, seed=a.seed + n, half_width=w)
     dt = time.time() - t0
-    np.savez_compressed(f, D=D, K=a.K, seq=seqs[el])
+    np.savez_compressed(f, D=D, K=a.K, half_width=w, seq=seqs[el])
     log.write(f"{el}\t{len(seqs[el])}\t{a.K}\t{dt:.1f}\n"); log.flush()
     print(f"{el:15s} L={len(seqs[el])}  {dt/60:.1f} min", flush=True)

@@ -1,0 +1,35 @@
+{
+  "n_total": 600,
+  "window_len": 401,
+  "flank": 200,
+  "counts": [
+    {
+      "tissue": "GTEx_blood",
+      "label": 0,
+      "n": 150,
+      "gc_mean": 0.4400346666666667,
+      "pip_mean": 0.007980439224165008
+    },
+    {
+      "tissue": "GTEx_blood",
+      "label": 1,
+      "n": 150,
+      "gc_mean": 0.5290126666666667,
+      "pip_mean": 0.9821602751373888
+    },
+    {
+      "tissue": "GTEx_liver",
+      "label": 0,
+      "n": 150,
+      "gc_mean": 0.42882866666666664,
+      "pip_mean": 0.008301399618461379
+    },
+    {
+      "tissue": "GTEx_liver",
+      "label": 1,
+      "n": 150,
+      "gc_mean": 0.5238926666666667,
+      "pip_mean": 0.9809617774502342
+    }
+  ]
+}

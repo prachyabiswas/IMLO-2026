@@ -1,0 +1,6 @@
+baseline	auroc_median	auprc_median	w_auroc	w_auprc	precision_top10	auroc_promoter	auroc_enhancer
+phylop100_abs	0.5693	0.2408	0.565	0.3646	0.254	0.5705	0.5465
+phylop100_pos	0.5693	0.2408	0.565	0.3646	0.254	0.5705	0.5465
+phastcons100_score	0.5656	0.2948	0.5979	0.4255	0.3647	0.6227	0.5565
+loeo_seq_only	0.5611	0.2106	0.5439	0.3281	0.1811	0.5823	0.5381
+loeo_cons_seq	0.6011	0.2236	0.6008	0.3894	0.1905	0.6189	0.5533

@@ -95,7 +95,9 @@ def variant_scores(snv: pd.DataFrame, D: np.ndarray, K: int, seed: int = 0) -> p
     g["mono_null"] = (g.strand - m_mo[ii, ai]) / s_mo[ii, ai]
     g["tri_null"] = (g.strand - m_tr[ii, ai]) / s_tr[ii, ai]
 
-    # random-shift control: null of another position with the same ref base
+    # random-shift control: matched to same element & same (Ref -> Alt) class
+    # (preserving element GC and gc_change), but evaluated at another site j != i
+    # so local [i-w, i+w] context and junction dinucleotides do not match.
     seq_ref = {int(i): r for i, r in zip(g.i, g.Ref)}
     by_base = {b: [i for i, r in seq_ref.items() if r == b] for b in BASES}
     jj = np.array([rng.choice([j for j in by_base[r] if j != i] or [i]) for i, r in zip(ii, g.Ref)])
@@ -111,3 +113,46 @@ def variant_scores(snv: pd.DataFrame, D: np.ndarray, K: int, seed: int = 0) -> p
     for c in PART_COLUMNS:
         g[c] = parts[c]
     return g
+
+
+def window_variant_score(scorer, seq: str, pos: int, alt: str, K: int,
+                         seed: int = 0, half_width: int | None = None) -> dict[str, float]:
+    """Score a single SNP centered at `pos` in a sequence window using NullCal."""
+    ref = seq[pos]
+    D = element_deltas(scorer, seq, K, seed=seed, positions=[pos], half_width=half_width)
+    D_pos = D[pos: pos + 1]
+    sym = D_pos.mean(axis=2)
+    stats = level_stats(sym, K)
+    (m_mo, s_mo), (m_di, s_di), (m_tr, s_tr) = stats["mono"], stats["di"], stats["tri"]
+    ai = alts_of(ref).index(alt)
+
+    raw = float(D_pos[0, 0, 0, ai])
+    raw_rc = float(D_pos[0, 0, 1, ai])
+    strand = float(sym[0, 0, ai])
+    nullcal_diff = strand - float(m_di[0, ai])
+    nullcal = nullcal_diff / float(s_di[0, ai])
+    mono_null = (strand - float(m_mo[0, ai])) / float(s_mo[0, ai])
+    tri_null = (strand - float(m_tr[0, ai])) / float(s_tr[0, ai])
+
+    parts = decompose(
+        np.array([strand]),
+        np.array([m_mo[0, ai]]),
+        np.array([m_di[0, ai]]),
+        np.array([m_tr[0, ai]]),
+    )
+    check_sums(np.array([strand]), parts)
+    out = {
+        "raw": raw,
+        "raw_rc": raw_rc,
+        "strand": strand,
+        "nullcal_diff": nullcal_diff,
+        "nullcal": nullcal,
+        "mono_null": mono_null,
+        "tri_null": tri_null,
+        "null_mean": float(m_di[0, ai]),
+        "null_sd": float(s_di[0, ai]),
+        "null_sd_tri": float(s_tr[0, ai]),
+    }
+    for c in PART_COLUMNS:
+        out[c] = float(parts[c][0])
+    return out
